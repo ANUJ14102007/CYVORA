@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030809">
+<meta name="description" content="Explore defensive cybersecurity with Anuj Goyal. Check links and file integrity, practise incident response, and explore maps and 3D scenes.">
+<title>CYVORA — Anuj Goyal</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="fonts/SpaceGrotesk_700Bold.woff" as="font" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="pulse.css">
+<link rel="stylesheet" href="visual.css">
+<link rel="stylesheet" href="learn.css">
+<link rel="stylesheet" href="intel.css">
+<link rel="stylesheet" href="protect.css">
+<link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="motion.css">
+</head>
+<body class="hub">
+<a href="#hub-content" class="skip-link">Skip to tools</a>
+<header class="hub-top">
+ <div>
+  <a class="hub-word" href="#directory"><img src="assets/mark.svg" width="28" height="32" alt="">CYVORA</a>
+  <nav aria-label="Workspace">
+   <a href="#directory">All tools</a><a href="#academy">Academy</a><a href="#command">Command</a><a href="#studio">3D Studio</a>
+  </nav>
+  <div class="hub-controls">
+   <button id="palette-open" aria-label="Find a tool" title="Search tools (Ctrl or Command + K)"><i data-icon="search"></i><kbd>⌘ K</kbd></button>
+   <button id="prefs-open" aria-label="Workspace preferences" title="Preferences"><i data-icon="sliders"></i></button>
+   <a class="hub-home" href="index.html#cyvora" aria-label="Return to Anuj’s portfolio">Portfolio <i data-icon="arrow"></i></a>
+  </div>
+ </div>
+</header>
+<main id="hub-content" tabindex="-1">
+ <section id="directory-view" aria-labelledby="directory-title">
+  <div class="hub-feature">
+   <div class="hub-copy">
+    <div class="hub-micro"><b></b> Cybersecurity workspace</div>
+    <h1 id="directory-title">See the Unseen.<br><span>Secure the Future.</span></h1>
+    <p>Learn to spot a scam, check a file or walk through an incident. Choose a tool and try it in your browser.</p>
+    <div class="actions"><a class="btn primary" id="continue" href="#academy">Start learning <i data-icon="arrow"></i></a><a class="btn" href="#sentinel"><i data-icon="chat"></i> Ask Sentinel</a></div>
+   </div>
+   <div class="hub-art"><canvas id="ribbon" aria-hidden="true"></canvas><button id="art-motion" type="button">Ⅱ Pause</button></div>
+  </div>
+  <div class="progress-line">
+    <a href="#academy" id="course-stat">Explore the Academy</a>
+    <a href="#arena" id="drill-stat">Practise in the Arena</a>
+    <a id="last-tool" href="#verify">Check a suspicious link ↗</a>
+  </div>
+  <div class="hub-find"><h2>Tool directory</h2><label><i data-icon="search"></i><input type="search" placeholder="Find a tool or topic" aria-label="Filter tools" id="filter" maxlength="100"></label></div>
+  <div id="categories" role="group" aria-label="Tool categories"></div>
+  <div id="tool-grid"></div>
+  <p id="nothing" role="status" hidden></p>
+ </section>
+ <section id="inside" hidden>
+  <div class="hub-crumb"><a href="#directory">← All tools</a><span>/</span><span id="tool-path"></span></div>
+  <div class="hub-heading"><h1 id="tool-title" tabindex="-1"></h1><button id="pin-current"></button></div>
+  <div id="tool-area"></div>
+ </section>
+ <div id="hub-status" role="status" hidden></div>
+ <noscript>CYVORA needs JavaScript for the interactive tools. <a href="index.html">Return to the portfolio</a>.</noscript>
+</main>
+<div class="hub-base"><a href="index.html#home">Powered by <strong>ANUJ GOYAL</strong></a><a href="index.html#showcase">Original security lab ↗</a></div>
+<dialog id="finder" aria-label="Quick launch">
+ <div class="hub-search"><i data-icon="search"></i><input type="search" placeholder="Jump to a tool…" id="find" autofocus maxlength="100" aria-label="Search tools"><button aria-label="Close search" data-dismiss><i data-icon="x"></i></button></div>
+ <div id="matches"></div>
+</dialog>
+<dialog id="prefs" aria-labelledby="prefs-title">
+ <div class="hub-heading"><h2 id="prefs-title">Preferences</h2><button aria-label="Close preferences" data-dismiss><i data-icon="x"></i></button></div>
+ <label>Accent<select id="accent"><option value="mint">Mint</option><option value="sky">Glacier</option><option value="gold">Gold</option></select></label>
+ <label>Text size<select id="type-size"><option value="100">Default</option><option value="112">Large</option><option value="125">Extra large</option></select></label>
+ <label>Motion<select id="motion"><option value="auto">Use device setting</option><option value="off">Reduced</option><option value="on">Full</option></select></label>
+ <div class="scene-row">Background<button type="button" data-scene>✧ Aurora</button></div>
+ <label><input id="remember" type="checkbox"> Remember recently opened tools</label>
+ <p>Preferences, favourites and course progress stay in this browser. Use each tool’s controls to manage its saved data.</p>
+ <button class="btn small" id="reset-prefs">Reset preferences &amp; recent tools</button>
+</dialog>
+<script type="module" src="hub.js"></script>
+<script type="module" src="motion.js"></script>
+</body></html>

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030809">
+  <meta name="description" content="Anuj Goyal's interactive portfolio. Explore a 3D cyber globe, try a hands-on security lab and see web and AI projects from a B.Tech CSE student in Delhi NCR.">
+  <title>Anuj Goyal — Cybersecurity &amp; Web Development</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/SpaceGrotesk_700Bold.woff" as="font" crossorigin>
+  <link rel="preload" href="assets/posts/anuj.jpg" as="image">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="journal.css">
+  <script>try{if(!location.hash&&!sessionStorage.getItem("agIntro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("greeting")}catch{}</script>
+  <link rel="stylesheet" href="motion.css">
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="hello">
+    <svg viewBox="0 0 540 190" role="img" aria-label="Hello"><path d="M12 144Q77 116 93 64C119-1 61-11 56 75L49 162C55 97 122 73 109 137C93 208 221 141 205 100C185 60 143 102 165 145C197 214 288 92 304 43C322-16 247-1 252 123C254 221 349 126 380 42C402-14 330-13 329 118C329 184 389 179 406 122C421 68 478 82 472 125C467 182 393 179 409 116C431 55 485 148 526 88" pathLength="1"/></svg>
+  </div>
+  <div class="namaste" lang="hi">नमस्ते</div>
+  <button id="skip" type="button">Skip intro</button>
+</div>
+<a class="skip-link" href="#home">Skip to content</a>
+<div id="space" aria-hidden="true"><canvas id="starfield"></canvas><div class="mesh"></div></div>
+<header id="bar">
+  <div class="topbar">
+    <a class="brand" href="#home" aria-label="Anuj Goyal home"><img src="assets/mark.svg" alt="" width="31" height="34">Anuj Goyal</a>
+    <nav class="mainnav" id="navigation" aria-label="Primary">
+      <a href="#home" aria-current="location">Home</a><a href="#cyvora">CYVORA</a><a href="#about">About</a><a href="#journal">Stories</a><a href="#showcase">Live</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#github">GitHub</a><a href="#journey">Journey</a><a href="#hobbies">Hobbies</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="controls">
+      <button id="sound" aria-label="Enable sound" aria-pressed="false" title="Toggle interface sounds"><i data-icon="mute"></i><span>Sound off</span></button>
+      <button id="mode" role="switch" aria-checked="true" aria-label="Immersive mode" title="Toggle immersive view"><b class="switch"></b><span>Immersive</span></button>
+      <button class="terminal-btn" data-terminal aria-label="Open terminal" title="Inspect system"><i data-icon="terminal"></i><span>Inspect system</span></button>
+      <button id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><i data-icon="menu"></i></button>
+    </div>
+  </div><div id="progress"></div>
+</header>
+<main>
+  <section id="home" aria-label="Home">
+    <div class="hero">
+      <div class="bio">
+        <div class="eyebrow">Interactive portfolio <span class="bar-dash"></span> Cybersecurity</div>
+        <div class="identity">
+          <button type="button" class="portrait" aria-label="Switch to cyber portrait" title="Switch portrait"><img src="assets/posts/anuj.jpg" width="400" height="400" alt="Anuj Goyal" fetchpriority="high"><b></b><span><i data-icon="refresh"></i></span></button>
+          <h1>Anuj<br><span>Goyal</span></h1>
+        </div>
+        <p class="tagline">I build for the web. <span class="glowtext">I think about security.</span></p>
+        <div class="roles"><span><i data-icon="shield"></i>Cybersecurity</span><span><i data-icon="code"></i>Developer</span><span><i data-icon="cap"></i>Student</span></div>
+        <p class="aboutline">I study computer science at IITM College of Engineering, Janakpuri. My team’s AI career platform took second place at CircuitFeed’s Build Anything Hackathon 2026.</p>
+        <div class="actions heroactions">
+          <a class="btn primary" href="#cyvora">Explore CYVORA</a>
+          <a class="btn" href="#projects">View projects</a>
+          <button class="btn terminal-btn" data-terminal><i data-icon="terminal"></i>Inspect system</button>
+        </div>
+        <div class="ag-links">
+          <a href="https://www.linkedin.com/in/anuj-goyal-458a61434/" target="_blank" rel="noopener noreferrer"><i data-icon="linkedin"></i>LinkedIn</a>
+          <a class="btn primary" href="https://www.linkedin.com/in/anuj-goyal-458a61434/" target="_blank" rel="noopener noreferrer"><i data-icon="linkedin"></i>LinkedIn profile</a>
+        <a href="https://github.com/ANUJ14102007" target="_blank" rel="noopener noreferrer"><i data-icon="github"></i>GitHub</a>
+          <a href="#journal">Highlights <i data-icon="arrow"></i></a>
+          <button type="button" data-scene>✧ Aurora</button>
+        </div>
+      </div>
+      <div id="scene">
+        <div id="planet">
+          <canvas id="globe" tabindex="0" aria-label="3D network globe. Drag to rotate or use arrow keys. Press space to pause rotation." role="group"></canvas>
+          <div id="satellites"></div>
+        </div>
+        <button id="swapScene" type="button">◉ View lens</button>
+        <button type="button" id="spin" title="Pause rotation" aria-label="Pause globe rotation"><i data-icon="drag"></i><span>Drag to rotate</span></button>
+      </div>
+    </div>
+    <a href="#cyvora" class="travel"><span class="mouse"></span>Scroll to travel</a>
+  </section>
+  <section class="screen" id="cyvora" aria-labelledby="cy-title">
+    <div class="wrap cy-layout">
+      <div class="cy-cinema">
+        <canvas id="ag-lens" role="img" aria-label="Anuj Goyal’s monogram surrounded by a flowing gravitational lens"></canvas>
+        <button type="button" id="ag-play" aria-pressed="false">Ⅱ &nbsp; Pause lens</button>
+      </div>
+      <div class="cy-intro">
+        <div class="eyebrow">Featured project &nbsp; / &nbsp; NEXUS 3D</div>
+        <h2 id="cy-title">CYVORA</h2>
+        <h3>See the Unseen. <span class="glowtext">Secure the Future.</span></h3>
+        <p>How do you tell a real sign‑in page from a convincing fake? I built a cybersecurity workspace where you can practise decisions like this and see why they matter.</p>
+        <div class="actions">
+          <a class="btn primary" href="cyvora.html">Open workspace <i data-icon="arrow"></i></a>
+          <a class="btn" href="cyvora.html#studio">3D Studio</a>
+        </div>
+        <nav aria-label="CYVORA shortcuts">
+          <a href="cyvora.html#academy"><i data-icon="book"></i>Academy</a>
+          <a href="cyvora.html#verify"><i data-icon="shield"></i>Verify a link</a>
+          <a href="cyvora.html#atlas"><i data-icon="globe"></i>Atlas</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+  <section class="screen" id="about">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">About — Personnel file</div>
+        <h2>Behind the <span class="glowtext">keyboard</span></h2>
+        <p class="lead">I’m Anuj Goyal, a first-year B.Tech student in New Delhi. My favourite part of a project is the moment I can hand it to a friend and watch them try it.</p>
+        <p>Building a résumé analyser gave me a new question to think about. When someone uploads their résumé, where does that personal information go? That’s what draws me to web security and privacy.</p>
+        <p>I’m exploring that question through small experiments, hackathons and projects like NEXUS 3D. Off screen, you’ll find me playing football.</p>
+        <dl class="facts">
+          <div><dt>Based in</dt><dd>New Delhi, India</dd></div>
+          <div><dt>Degree</dt><dd>B.Tech · CSE, 2026–30</dd></div>
+          <div><dt>Building</dt><dd>Web apps &amp; AI tools</dd></div>
+          <div><dt>Learning</dt><dd>Application security</dd></div>
+        </dl>
+        <div class="ag-links"><a href="#journal"><i data-icon="linkedin"></i> Campus roles &amp; awards ↗</a><a href="#journey">Education ↗</a></div>
+      </div>
+      <div class="about-side">
+        <a href="https://www.linkedin.com/in/anuj-goyal-458a61434/" class="ag-banner" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/posts/banner.jpg" alt="Anuj Goyal — AI, full-stack development, cybersecurity and cloud computing on LinkedIn" width="800" height="200"></a>
+        <button class="print" type="button" data-terminal aria-label="Open Anuj’s portfolio terminal">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="ridge" x1="0" y1="0" x2=".82" y2="1"><stop stop-color="#91ffc5"/><stop offset=".45" stop-color="#26fca0"/><stop offset="1" stop-color="#02cce0"/></linearGradient></defs>
+          <g id="ridges" fill="none" stroke="url(#ridge)" stroke-width="3.4" stroke-linecap="round"></g></svg>
+          <i></i>
+        </button>
+        <div class="panel note"><h3><i data-icon="terminal"></i> Portfolio terminal</h3><p>Try <button class="inline" data-command="whoami">whoami</button> for a quick introduction or <button class="inline" data-command="help">help</button> to see the commands.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="screen" id="journal" aria-label="LinkedIn stories">
+    <div class="wrap">
+      <div class="eyebrow">LinkedIn &nbsp; / &nbsp; Field notes</div>
+      <div class="jr-title"><h2>Beyond the <span class="glowtext">build</span></h2><a class="btn small" href="https://www.linkedin.com/in/anuj-goyal-458a61434/" rel="noopener noreferrer" target="_blank"><i data-icon="linkedin"></i>View profile <i data-icon="arrow"></i></a></div>
+      <div class="jr-filter" aria-label="Select a story category" role="group"></div>
+      <div class="jr-stage">
+        <div class="jr-display">
+          <button class="jr-art" aria-label="Open image viewer"></button>
+          <div class="jr-images" role="group" aria-label="Story photos"></div>
+        </div>
+        <div class="jr-editorial">
+          <div class="jr-text" aria-live="polite"></div>
+          <div class="jr-nav"><button data-step="-1" aria-label="Previous story">←</button><span></span><button data-step="1" aria-label="Next story">→</button></div>
+        </div>
+      </div>
+      <div class="jr-strip" role="group" aria-label="Choose a LinkedIn story"></div>
+    </div>
+  </section>
+  <section class="screen" id="showcase">
+    <div class="wrap">
+      <div class="eyebrow">Live — Security lab</div>
+      <h2>Try a <span class="glowtext">security check</span></h2>
+      <div class="switches" id="labs" aria-label="Experiments">
+        <button aria-pressed="true" data-lab="integrity"><i data-icon="fingerprint"></i>File integrity</button>
+        <button aria-pressed="false" data-lab="inbox"><i data-icon="mail"></i>Inbox challenge</button>
+        <button aria-pressed="false" data-lab="access"><i data-icon="lock"></i>Access control</button>
+      </div>
+      <div class="panel lab">
+        <div class="panelbar"><span><i data-icon="shield"></i> Anuj’s security lab</span><span>Runs locally</span></div>
+        <div class="experiment" id="integrity">
+          <div><h3>Change one character</h3>
+          <p>Compare two versions of a text file. Each has a SHA-256 fingerprint. Watch how many bits change when you edit the second version.</p>
+          <label for="source">Original text</label><input id="source" value="Meet at the library at 5." maxlength="160" autocomplete="off" spellcheck="false">
+          <label for="modified">Edited text</label><input id="modified" value="Meet at the library at 6." maxlength="160" autocomplete="off" spellcheck="false">
+          <div class="actions"><button class="btn small primary" id="match">Make identical</button><button class="btn small" id="reset">Reset</button></div>
+          </div>
+          <div class="hashview">
+            <div class="hashresult" aria-live="polite" id="hashstatus">Calculating…</div>
+            <div id="bits" aria-label="Changed bits in the two fingerprints"></div>
+            <div class="bitkey"><span>Changed</span><span>Unchanged</span></div>
+            <div class="digests"><label>Original SHA-256</label><output id="hash1"></output><label>Edited SHA-256</label><output id="hash2"></output></div>
+          </div>
+        </div>
+        <div id="inbox" class="experiment decision" hidden></div>
+        <div id="access" class="experiment decision" hidden></div>
+      </div>
+    </div>
+  </section>
+  <section class="screen" id="projects">
+    <div class="wrap">
+      <div class="eyebrow">Selected work</div>
+      <h2>What I’ve <span class="glowtext">built</span></h2>
+      <p class="sectiondesc">Explore the projects that got me interested in security, AI and the way people use software.</p>
+      <div id="project-grid" class="cards"></div>
+      <div class="ag-links">More on GitHub
+        <a href="https://github.com/ANUJ14102007/OpenStudio-AI" target="_blank" rel="noopener noreferrer">OpenStudio-AI <i data-icon="arrow"></i></a>
+        <a href="https://github.com/ANUJ14102007/Memori" target="_blank" rel="noopener noreferrer">Memori (fork) <i data-icon="arrow"></i></a>
+      </div>
+    </div>
+  </section>
+  <section class="screen" id="skills">
+    <div class="wrap">
+      <div class="eyebrow">Skill orbits</div>
+      <h2>My <span class="glowtext">toolkit</span></h2>
+      <p class="sectiondesc">Pick an orbit to see what I use in projects and what I’m still learning.</p>
+      <div class="switches" id="skill-select" aria-label="Skill categories"></div>
+      <div class="skill-panel" id="skill-list"></div>
+    </div>
+  </section>
+  <section class="screen" id="github">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">GitHub — Source code</div>
+        <h2>Inside my <span class="glowtext">repos</span></h2>
+        <p class="lead">Follow a project from its first commit to its latest changes. These are the two student tools I’ve been working on.</p>
+        <a class="btn primary" href="https://github.com/ANUJ14102007" rel="noopener noreferrer" target="_blank"><i data-icon="github"></i> GitHub profile</a>
+      </div>
+      <div class="panel repo">
+        <div class="panelbar"><span><i data-icon="github"></i>ANUJ14102007</span><span>Public repos</span></div>
+        <div id="repos"></div>
+      </div>
+    </div>
+  </section>
+  <section class="screen" id="journey">
+    <div class="wrap journey-wrap">
+      <div><div class="eyebrow">Journey — Timeline</div><h2>How I got <span class="glowtext">here</span></h2></div>
+      <ol class="timeline">
+        <li><time>2026</time><div><h3>From physics to programming</h3><p>After studying physics, chemistry and maths, I started a B.Tech in Computer Science and Engineering at IITM College of Engineering, Janakpuri, affiliated with Maharshi Dayanand University, Rohtak. My degree runs from July 2026 to November 2030.</p></div></li>
+        <li><time>First semester</time><div><h3>My first web projects</h3><p>Between C programming labs and maths classes, I started building React apps and learning to work with Git and APIs.</p></div></li>
+        <li><time>November 2026</time><div><h3>AWS Student Builder Group</h3><p>I received a certificate for outstanding participation in a technical workshop at Delhi Institute of Technology &amp; Management. <a href="#journal" data-post="gruXPvmj">View certificate ↗</a></p></div></li>
+        <li><time>December 2026</time><div><h3>Building for students</h3><p>I worked on NICO Career Hub and built GradLaunch AI for the CircuitFeed hackathon. Our team finished second. Connecting the frontend and backend got me interested in API security. <a href="#journal" data-post="gcVNVDgA">See the result ↗</a></p></div></li>
+        <li><time>Since Dec 2026</time><div><h3>Campus ambassador</h3><p>For <a href="#journal" data-post="guiCQ5sn">E-Summit ’27, IIT Roorkee</a>, I share entrepreneurship opportunities and business case challenges. At <a href="#journal" data-post="gYJ35apa">TRYST ’27, IIT Delhi</a>, I connect students with technical workshops and competitions through campus outreach and digital campaigns.</p></div></li>
+        <li><time>Now</time><div><h3>Exploring cybersecurity</h3><p>I’m building CYVORA, the next step for NEXUS 3D, and experimenting with ways to make web security concepts easier to see and understand.</p></div></li>
+      </ol>
+    </div>
+  </section>
+  <section class="screen" id="hobbies">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">Hobbies — Beyond the code</div>
+        <h2>Off the <span class="glowtext">clock</span></h2>
+        <p class="lead">Football is my favourite way to take a break from a screen. I couldn’t resist putting a little pitch on this one.</p>
+        <p>Tap the pitch to pass the ball. Aim for the opening in the right-hand goal.</p>
+        <div class="actions"><button class="btn small" id="resetball"><i data-icon="refresh"></i>Reset ball</button><span id="goals" role="status">Goals · 0</span></div>
+      </div>
+      <div class="pitch" id="pitch" tabindex="0" role="group" aria-label="Football pitch. Use arrow keys to move the ball into the goal on the right.">
+        <svg viewBox="0 0 490 290" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="17" y="14" width="456" height="262" rx="2"/><path d="M245 14V276M17 74h73v142H17M473 74h-73v142h73M17 114h30v62H17M473 114h-30v62h30M17 125H5v40h12M90 112q40 33 0 66M400 112q-40 33 0 66"/>
+          <circle cx="245" cy="145" r="44"/><path d="M17 25q12 0 12-11M17 265q12 0 12 11M473 25q-12 0-12-11M473 265q-12 0-12 11"/></g><path d="M473 118h13v54h-13" stroke="#55ffad" stroke-width="3" fill="none"/>
+        </svg>
+        <span id="ball" aria-hidden="true"><i data-icon="ball"></i></span><span id="goal-message"></span>
+      </div>
+    </div>
+  </section>
+  <section class="screen" id="contact">
+    <div class="wrap">
+      <div class="eyebrow">Contact — Open channel</div>
+      <h2>Let’s <span class="glowtext">connect</span></h2>
+      <p class="lead">I’m open to internships, hackathons, open-source contributions and technical collaborations. Connect with me on LinkedIn or follow my code on GitHub.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.linkedin.com/in/anuj-goyal-458a61434/" target="_blank" rel="noopener noreferrer"><i data-icon="linkedin"></i>LinkedIn profile</a>
+        <a href="https://github.com/ANUJ14102007" target="_blank" rel="noopener noreferrer" class="btn primary"><i data-icon="github"></i>GitHub profile</a>
+        <a href="https://github.com/ANUJ14102007/gradlaunch-ai/issues" target="_blank" rel="noopener noreferrer" class="btn"><i data-icon="chat"></i>Project feedback</a>
+        <button class="btn" id="copy-profile"><i data-icon="copy"></i><span>Copy GitHub link</span></button>
+      </div>
+      <span class="copyinfo" role="status"></span>
+      <div class="outro">
+        <button id="gateway" aria-label="Return home through the cyber portal" title="Return home"><span></span><span></span><span></span><span></span><i data-icon="shield"></i></button>
+        <p class="micro">Return to orbit</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <a href="#home" class="brand"><img src="assets/mark.svg" alt="" width="25" height="28">Anuj Goyal</a>
+  <span>© 2026 · Delhi NCR, India</span>
+  <button id="replay">Replay intro</button>
+</footer>
+<aside id="orbits" aria-label="Interactive skill orbits">
+  <span class="orbits-label"><i data-icon="orbit"></i> Orbits</span>
+  <div id="orbit-keys"></div>
+</aside>
+<dialog id="modal" aria-labelledby="modaltitle">
+  <div class="panelbar"><span id="modaltitle"></span><button class="close" aria-label="Close dialog"><i data-icon="x"></i></button></div>
+  <div id="modal-body"></div>
+</dialog>
+<dialog id="terminal" aria-labelledby="term-heading">
+  <div class="panelbar"><span id="term-heading"><b class="lights"><b></b><b></b><b></b></b>anuj@portfolio — inspect system</span><button class="close" aria-label="Close terminal"><i data-icon="x"></i></button></div>
+  <div id="history" role="log" aria-live="polite"></div>
+  <div class="quick" id="quick"><button>help</button><button>whoami</button><button>projects</button><button>skills</button><button>contact</button><button>clear</button></div>
+  <form id="prompt"><label for="cmd">anuj@portfolio:~$</label><input id="cmd" type="text" placeholder="type 'help'" autofocus maxlength="100" spellcheck="false" autocapitalize="off" autocomplete="off"></form>
+</dialog>
+<dialog id="exhibit" aria-label="Full photo viewer">
+  <div class="jr-rail"><span aria-live="polite"></span><button id="zoom">Zoom in</button><button id="dismiss" aria-label="Close image viewer"><i data-icon="x"></i></button></div>
+  <div class="jr-paper"><img alt=""></div>
+  <div class="jr-rail"><button id="back-photo" aria-label="Previous photo">←</button><a target="_blank" rel="noopener noreferrer">LinkedIn post ↗</a><button id="next-photo" aria-label="Next photo">→</button></div>
+</dialog>
+<script type="module" src="journal.js"></script>
+<script type="module" src="main.js"></script>
+<script type="module" src="motion.js"></script>
+</body>
+</html>

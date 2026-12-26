@@ -1,0 +1,11 @@
+{
+  "name": "anuj-goyal-cybersecurity-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Original static portfolio export; no npm dependencies or build required.",
+  "scripts": {
+    "build": "node -e \"require('node:fs').accessSync('dist/index.html'); console.log('Static output ready: dist/')\""
+  },
+  "dependencies": {}
+}
