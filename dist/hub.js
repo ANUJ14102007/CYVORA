@@ -1,3 +1,4 @@
+import {accepted,confirmUse} from './consent.js';
 import {routes} from './directory.js';
 import {icon,paintIcons} from './icons.js';
 import {getProgress} from './learn.js';
@@ -129,14 +130,18 @@ function panel(name){
   }
   return panels.get(name)
 }
-const modules={visual:()=>import('./visual.js'),learn:()=>import('./learn.js'),intel:()=>import('./intel.js'),guide:()=>import('./guide.js'),protect:()=>import('./protect.js')};
+const modules={library:()=>import('./library.js'),path:()=>import('./path.js'),visual:()=>import('./visual.js'),learn:()=>import('./learn.js'),intel:()=>import('./intel.js'),guide:()=>import('./guide.js'),protect:()=>import('./protect.js')};
 const signal=id=>window.dispatchEvent(new CustomEvent('cyvora:module',{detail:id}));
 let navigation=0;
 async function route(){
   const generation=++navigation;
-  current=byId(location.hash.slice(1));
+  current=byId(location.hash.slice(1).split('/')[0]);
   const id=current?.id||'directory';
   for(const d of all('dialog[open]'))d.close();
+  if(current&&id!=='library'&&!accepted()){
+    signal('directory');$('#inside').hidden=true;$('#directory-view').hidden=false;list()
+    confirmUse(route);return
+  }
   for(const a of all('.hub-top nav a')){
     if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
   }
@@ -162,7 +167,7 @@ async function route(){
   p.textContent='Opening '+current.name+'…';
   const ready=modules[m]().then(api=>{
     p.replaceChildren();
-    return api.mount(p,byId(location.hash.slice(1))?.module===m?location.hash.slice(1):id)
+    return api.mount(p,byId(location.hash.slice(1).split('/')[0])?.module===m?location.hash.slice(1).split('/')[0]:id)
   }).then(()=>{
     if(generation!==navigation)signal(current?.id||'directory');
     else if(m==='protect')signal(id)
@@ -174,5 +179,8 @@ async function route(){
   loaded.set(m,ready);
 }
 measure(panel('pulse'),'directory');
+window.addEventListener('storage',e=>{
+  if((e.key==='cyvora.terms.1'||e.key===null)&&!accepted()&&current&&current.id!=='library')route()
+});
 window.addEventListener('hashchange',route);
 route();

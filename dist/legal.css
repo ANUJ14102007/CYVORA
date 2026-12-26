@@ -14,3 +14,5 @@
 .legal-panel .legal-date{font: .8rem/1.5 var(--mono);color:var(--dim)}
 .legal-panel .legal-notice{border-top:1px solid var(--edge);margin-top:2rem;padding-top:1rem;font-weight:700}
 .legal-wrap .legal-back{display:inline-block;color:var(--mint);margin-top:1.4rem}
+
+.legal-panel section{margin:1.5rem 0;padding:0}.legal-panel section h3{font-size:1rem;margin:1rem 0 .35rem}.legal-panel section p+p{margin-top:.65rem}.legal-panel #withdraw{margin-top:.75rem}.legal-panel #consent-status{margin-top:.8rem;color:var(--mint)}

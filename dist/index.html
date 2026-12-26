@@ -11,8 +11,9 @@
   <link rel="preload" href="assets/posts/anuj.jpg" as="image">
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="journal.css">
-  <script>try{if(!location.hash&&!sessionStorage.getItem("agIntro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("greeting")}catch{}</script>
+  <script src="intro.js"></script>
   <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="path.css">
   <link rel="stylesheet" href="legal.css">
   <meta name="copyright" content="© 2026 Anuj Goyal. All rights reserved.">
 </head>
@@ -92,7 +93,7 @@
           <a class="btn" href="cyvora.html#studio">3D Studio</a>
         </div>
         <nav aria-label="CYVORA shortcuts">
-          <a href="cyvora.html#academy"><i data-icon="book"></i>Academy</a>
+          <a href="cyvora.html#library"><i data-icon="book"></i>Field guide</a><a href="cyvora.html#path"><i data-icon="network"></i>Skill map</a><a href="cyvora.html#academy"><i data-icon="book"></i>Academy</a>
           <a href="cyvora.html#verify"><i data-icon="shield"></i>Verify a link</a>
           <a href="cyvora.html#atlas"><i data-icon="globe"></i>Atlas</a>
         </nav>
@@ -113,7 +114,7 @@
           <div><dt>Building</dt><dd>Web apps &amp; AI tools</dd></div>
           <div><dt>Learning</dt><dd>Application security</dd></div>
         </dl>
-        <div class="ag-links"><a href="#journal"><i data-icon="linkedin"></i> Campus roles &amp; awards ↗</a><a href="#journey">Education ↗</a></div>
+        <div class="ag-links"><a href="#journal"><i data-icon="linkedin"></i> Campus roles &amp; awards ↗</a><a href="#journey">Education ↗</a><a href="#security">Security practice ↓</a></div>
       </div>
       <div class="about-side">
         <a href="https://www.linkedin.com/in/anuj-goyal-458a61434/" class="ag-banner" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/posts/banner.jpg" alt="Anuj Goyal — AI, full-stack development, cybersecurity and cloud computing on LinkedIn" width="800" height="200"></a>
@@ -124,6 +125,16 @@
         </button>
         <div class="panel note"><h3><i data-icon="terminal"></i> Portfolio terminal</h3><p>Try <button class="inline" data-command="whoami">whoami</button> for a quick introduction or <button class="inline" data-command="help">help</button> to see the commands.</p></div>
       </div>
+    </div>
+  </section>
+  <section class="screen security-focus" id="security" aria-labelledby="sec-heading">
+    <div class="wrap split">
+      <div><div class="eyebrow">My security practice</div>
+      <h2 id="sec-heading">Where does your <span class="glowtext">data go?</span></h2>
+      <p class="lead">Building GradLaunch AI made me look at a résumé twice. A career tool needs to understand skills. Does it need a home address?</p>
+      <p>I’m learning to trace what an app collects, who can access a result and what an AI assistant can do on someone’s behalf. Try changing one decision in this model.</p>
+      <div class="actions"><a class="btn primary" href="cyvora.html#path">My skill map ↗</a><a class="btn" href="cyvora.html#cases">Try an incident ↗</a></div>
+      </div><div id="security-story"></div>
     </div>
   </section>
   <section class="screen" id="journal" aria-label="LinkedIn stories">
@@ -261,8 +272,7 @@
 </main>
 <footer>
   <a href="#home" class="brand"><img src="assets/mark.svg" alt="" width="25" height="28">Anuj Goyal</a>
-  <div class="site-legal-links"><small>© 2026 Anuj Goyal. All rights reserved. · Delhi NCR, India</small><a href="terms.html">Terms &amp; Conditions</a></div>
-  <button id="replay">Replay intro</button>
+  <div class="site-legal-links"><small>© 2026 Anuj Goyal. All rights reserved. · Delhi NCR, India</small><a href="terms.html">Terms &amp; Conditions · Privacy</a></div><button id="replay">Replay intro</button>
 </footer>
 <aside id="orbits" aria-label="Interactive skill orbits">
   <span class="orbits-label"><i data-icon="orbit"></i> Orbits</span>
@@ -283,6 +293,7 @@
   <div class="jr-paper"><img alt=""></div>
   <div class="jr-rail"><button id="back-photo" aria-label="Previous photo">←</button><a target="_blank" rel="noopener noreferrer">LinkedIn post ↗</a><button id="next-photo" aria-label="Next photo">→</button></div>
 </dialog>
+<script type="module" src="architecture.js"></script>
 <script type="module" src="journal.js"></script>
 <script type="module" src="main.js"></script>
 <script type="module" src="motion.js"></script>

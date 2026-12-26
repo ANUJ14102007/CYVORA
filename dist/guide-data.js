@@ -8,7 +8,7 @@ export const routes = {
 }
 
 const sources = {
-  phishing: ['FTC · Phishing', 'https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams'],
+  phishing: ['FTC · Phishing', 'https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams'],
   hacked: ['FTC · Account recovery', 'https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account'],
   safety: ['CISA · Secure Our World', 'https://www.cisa.gov/secure-our-world'],
   mfa: ['CISA · MFA', 'https://www.cisa.gov/secure-our-world/turn-mfa'],
@@ -94,7 +94,7 @@ function normalize(s) {
 export function matchTopic(query, previous) {
   const q=normalize(query)
   if (/^(again|more|repeat|explain|explain more|steps|next steps|फिर से|dobara|aur batao)$/.test(q)) return previous
-  if(/(?:\bhacked\b|account hack|हैक|account stolen|खाता चोरी)/.test(q))return topics[1]
+  if(!q.includes('एथिकल')&&/(?:\bhacked\b|account hack|हैक|account stolen|खाता चोरी)/.test(q))return topics[1]
   let best=null, score=0
   for(const item of topics){
     for(const word of item.terms){
@@ -110,3 +110,84 @@ export function routeFor(query) {
   const alias = new Map([['3d studio','studio'],['dashboard','command'],['ai hub','ai'],['live monitor','command'],['latest advisories','intel'],['advisories','intel'],['security hub','directory'],['cybersecurity hub','directory'],['learning','academy'],['एटलस','atlas'],['अकादमी','academy'],['एआई हब','ai']])
   return alias.get(q) || (Object.hasOwn(routes,q)?q:null)
 }
+
+Object.assign(routes,{path:'Skill map',blueprint:'App blueprint',cases:'Decision room',library:'Field guide'})
+const reference={
+ ethics:['OWASP · Disclosure','https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html'],
+ response:['NIST · Incident response','https://csrc.nist.gov/pubs/sp/800/61/r3/final'],
+ privacy:['NIST · Privacy Framework','https://www.nist.gov/privacy-framework'],
+ access:['OWASP · Authorisation','https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html'],
+ logs:['OWASP · Logging','https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html'],
+ session:['OWASP · Session management','https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html'],
+ cloud:['AWS · Shared responsibility','https://aws.amazon.com/compliance/shared-responsibility-model/'],
+ ai:['NIST · AI risk','https://www.nist.gov/itl/ai-risk-management-framework'],
+ patch:['GitHub · Advisory Database','https://github.com/advisories'],
+ continuity:['NIST · Continuity planning','https://csrc.nist.gov/pubs/sp/800/34/r1/final']
+}
+export const extended=[
+ ['Ethical hacking','ethical hacker|ethical hacking|permission|एथिकल हैकिंग','ethics','library',
+ 'Start with written permission from the system owner. Agree on the exact environment, activities, time window and emergency contact. Practise in isolated lessons when permission is missing.',
+ 'पहले मालिक की लिखित अनुमति लें। सिस्टम, काम, समय और आपात संपर्क तय करें। अनुमति के बिना अभ्यास को सिमुलेशन तक रखें।',
+ 'Pehle owner ki written permission lo. System, kaam, time aur emergency contact clear karo. Permission na ho toh simulation mein hi practice karo.'],
+ ['Scope boundaries','scope|bug bounty|rules of engagement|दायरा','ethics','library',
+ 'An invitation covering a training app does not include its payment provider. Treat every third-party service as outside the agreement unless the responsible owner explicitly includes it.',
+ 'ट्रेनिंग ऐप की अनुमति उसके भुगतान प्रदाता पर लागू नहीं होती। हर बाहरी सेवा के लिए अलग मंज़ूरी जाँचें।',
+ 'Training app ki permission payment provider ko cover nahi karti. External service ke owner ki alag permission check karo.'],
+ ['Responsible disclosure','coordinated disclosure|report a bug|report vulnerability|security report|रिपोर्ट करना','ethics','library',
+ 'If you unexpectedly see someone else’s record, stop. Use the owner’s private reporting channel. Give the time, page, expected behaviour and observed impact. Exclude personal records and wait for guidance.',
+ 'किसी और का रिकॉर्ड दिखे तो रुकें। निजी चैनल से समय, पेज और असर बताएं। निजी रिकॉर्ड साझा न करें।',
+ 'Kisi aur ka record dikhe toh ruk jao. Private channel se time, page aur impact batao. Personal records mat bhejo.'],
+ ['Evidence handling','redaction|evidence|chain of custody|सबूत','response','trace',
+ 'Keep an authorised original in restricted storage. Record who handled it and when. Share a separate redacted summary so the original remains intact.',
+ 'मूल साक्ष्य सुरक्षित रखें। किसने कब देखा, दर्ज करें। संवेदनशील जानकारी हटाकर अलग सारांश साझा करें।',
+ 'Authorised original secure rakho. Kisne kab dekha record karo. Sensitive details hata kar alag summary share karo.'],
+ ['Least privilege','least privilege|rbac|role based access|भूमिका','access','blueprint',
+ 'Give a reviewer read access to the assigned folder only. Set an expiry and review inherited group permissions. A broad parent role can undo a narrow direct grant.',
+ 'समीक्षक को सिर्फ़ तय फ़ोल्डर पढ़ने दें। अवधि और समूह से मिली अनुमतियाँ जाँचें।',
+ 'Reviewer ko sirf assigned folder ka read access do. Expiry aur inherited group permissions check karo.'],
+ ['Session expiry','session timeout|sign out|cookies|सत्र','session','cases',
+ 'On a shared computer, sign out and close the browser. For a sensitive application, end the session on the server and set an idle limit. Closing a tab alone may leave the account signed in.',
+ 'साझा कंप्यूटर पर साइन आउट करें। सर्वर पर सत्र समाप्त करें और निष्क्रियता की सीमा रखें। केवल टैब बंद करना काफ़ी नहीं।',
+ 'Shared computer par sign out karo. Server session end karo aur idle limit rakho. Sirf tab band karna kaafi nahi.'],
+ ['Data retention','retention|data minimization|डेटा हटाना','privacy','blueprint',
+ 'Give each stored field a purpose, an owner and a deletion date. For example, a résumé tool can remove the raw upload after generating a summary. Check backups and logs too.',
+ 'हर डेटा फ़ील्ड का उद्देश्य और हटाने की तारीख तय करें। सारांश बनने पर मूल फ़ाइल हटाएँ। लॉग और बैकअप भी जाँचें।',
+ 'Har field ka purpose aur deletion date set karo. Summary ke baad raw file hatao. Logs aur backups bhi check karo.'],
+ ['Safe logging','audit trail|security logs|log hygiene|लॉग','logs','trace',
+ 'Record the event category, time, outcome and a random request identifier. Keep passwords, tokens and full messages out. Give access only to people who need the records.',
+ 'समय, घटना, परिणाम और अनुरोध आईडी दर्ज करें। पासवर्ड, टोकन और पूरे संदेश लॉग में न रखें।',
+ 'Time, event, result aur request ID record karo. Passwords, tokens aur full messages logs mein mat rakho.'],
+ ['Cloud responsibility','shared responsibility|cloud provider|aws|क्लाउड','cloud','shield',
+ 'A cloud provider can secure physical hardware while the customer manages who can read a shared file. Check responsibilities for the specific service and assign a person to each control.',
+ 'क्लाउड प्रदाता हार्डवेयर की सुरक्षा कर सकता है। फ़ाइल किसे दिखेगी, यह ग्राहक की ज़िम्मेदारी हो सकती है। सेवा के नियम पढ़ें।',
+ 'Provider hardware secure karta hai. File ka access customer ki responsibility ho sakta hai. Service ki exact policy padho.'],
+ ['AI oversight','human review|ai agent|ai safety|मानव समीक्षा','ai','blueprint',
+ 'Separate drafting from action. A study assistant can suggest a message while a person reviews recipients and content before sending it. Test the boundary with fictional records.',
+ 'सहायक को मसौदा बनाने दें। भेजने से पहले व्यक्ति प्राप्तकर्ता और सामग्री जाँचे। काल्पनिक डेटा से अभ्यास करें।',
+ 'Assistant ko draft banane do. Send karne se pehle person recipients aur content review kare. Fictional data se practice karo.'],
+ ['Patch priority','patch management|patch priority|ghsa|security update|पैच','patch','intel',
+ 'Match a vendor advisory to your maintained package and version. Consider exposure and business impact, prepare a rollback, test the supported fix and verify the installed version afterwards.',
+ 'पैकेज और संस्करण का मिलान करें। असर और वापसी योजना पर विचार करके आधिकारिक अपडेट जाँचें और नया संस्करण सत्यापित करें।',
+ 'Package aur version match karo. Impact aur rollback plan dekho. Official fix ko test karke installed version verify karo.'],
+ ['Incident triage','triage|incident response|soc analyst|घटना','response','cases',
+ 'Separate observations from guesses. Record what changed, which service is affected and when it started. Notify the designated owner and agree on the next update time.',
+ 'तथ्य और अनुमान अलग रखें। क्या बदला, किस सेवा पर असर पड़ा और कब, यह दर्ज करके ज़िम्मेदार व्यक्ति को बताएँ।',
+ 'Facts aur guesses alag rakho. Kya badla, kaunsi service affect hui aur kab, record karke owner ko batao.'],
+ ['Recovery targets','rpo|rto|disaster recovery|रिकवरी','continuity','cases',
+ 'RTO is the target time to restore service. RPO is the acceptable gap in recovered data. A two-hour restoration goal and a fifteen-minute data gap require separate checks in a recovery rehearsal.',
+ 'RTO सेवा बहाली का लक्षित समय है। RPO बताता है कि कितने समय तक के डेटा का नुकसान सहन हो सकता है। दोनों को अलग जाँचें।',
+ 'RTO service wapas laane ka target time hai. RPO acceptable data loss ka time gap hai. Restore drill mein dono check karo.'],
+ ['False positives','false positive|alert fatigue|anomaly|अलर्ट','response','cortex',
+ 'An unusual delay might come from an update or a slow connection. Compare several samples with a normal period. Record the reason for closing an alert before changing its threshold.',
+ 'असामान्य देरी अपडेट या धीमे कनेक्शन से हो सकती है। कई नमूने सामान्य अवधि से मिलाएँ और निर्णय का कारण दर्ज करें।',
+ 'Delay update ya slow connection se bhi ho sakta hai. Multiple samples normal period se compare karo aur conclusion ka reason likho.'],
+ ['Account lifecycle','offboarding|unused accounts|access review|खाता बंद','access','shield',
+ 'When a teammate leaves, transfer ownership of shared work, revoke sessions and memberships, and review shared credentials. Confirm continuity with the new owner.',
+ 'सदस्य के जाने पर काम का स्वामित्व बदलें। सत्र और सदस्यता हटाकर नए मालिक की पहुँच जाँचें।',
+ 'Member jaaye toh ownership transfer karo, sessions aur group access revoke karo aur new owner ka access check karo.'],
+ ['AI reliability','hallucination|ai accuracy|fact checking|तथ्य','ai','sentinel',
+ 'Pick one claim from an AI answer. Open the primary source and compare the date, scope and wording. If you cannot verify it, mark it uncertain before making a decision.',
+ 'एआई के दावे का मूल स्रोत देखें। तारीख और संदर्भ मिलाएँ। सत्यापन न हो तो दावे को अनिश्चित मानें।',
+ 'AI claim ka primary source kholo. Date aur context match karo. Verify na ho toh claim ko uncertain maano.']
+].map(([name,words,ref,route,...answers])=>({name,terms:[name.toLowerCase(),...words.split('|')],route,answers,ref:reference[ref]}))
+topics.push(...extended)

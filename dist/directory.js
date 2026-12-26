@@ -1,5 +1,9 @@
 // Routes and copy are static. User search terms are never interpreted as HTML.
 export const routes=[
+ ['library','Field guide','Learn','book','Explore security concepts, ethics, permission and private reporting.','library','ethical hacking intelligence glossary privacy reference cyber safety'],
+ ['path','Skill map','Learn','network','Find your next lesson from your progress and missed decisions.','path','personalised review assessment recommendation'],
+ ['cases','Decision room','Learn','branch','Work through a three-step security incident and review each choice.','path','scenario response practice simulation'],
+ ['blueprint','App blueprint','Explore','layers','Switch design controls on and off in a model of a résumé assistant.','path','privacy architecture data flow model'],
  ['academy','Academy','Learn','book','Study identity, privacy, web security and incident response.','learn','quiz phishing course lessons fundamentals'],
  ['verify','Verify','Protect','shield','Inspect a URL, QR code or suspicious message before you click.','protect','links fraud phishing email'],
  ['atlas','Atlas','Explore','globe','Spin a 3D Earth and plan a handoff across time zones.','visual','map country globe clocks'],

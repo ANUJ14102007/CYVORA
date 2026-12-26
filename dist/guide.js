@@ -121,7 +121,7 @@ export function mount(root, initial) {
     ui.help.textContent=tell('Choose a guide or ask a question. Topic matching finds a written answer and an official reference. Try “Open Atlas” to find a tool.','कोई विषय चुनें या सवाल पूछें। विषय से मिलती जानकारी और आधिकारिक संदर्भ मिलेंगे। टूल के लिए “Atlas खोलो” लिखें।','Topic chuno ya sawaal poocho. Matching guide ke saath official reference milega. Tool dhoondhne ke liye “Atlas kholo” likho.')
     ui.ask.placeholder=tell('How do I spot phishing?','फ़िशिंग कैसे पहचानें?','Phishing kaise pehchane?')
     ui.chips.replaceChildren()
-    for(const i of (ai?[13,12,3]:[0,1,4])){
+    for(const i of (ai?[24,30,12]:[15,17,0,4])){
       const chip=element('button',topics[i].name)
       chip.onclick=()=>ask(topics[i].name,topics[i])
       ui.chips.append(chip)

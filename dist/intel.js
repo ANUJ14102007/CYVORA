@@ -99,6 +99,7 @@ export async function mount(root){
       <button type="button" class="ci-refresh" data-refresh>↻ &nbsp; Refresh from GitHub</button>
     </div>
     <div class="ci-source"><span data-source>Loading saved catalog…</span><details><summary>Sync history</summary><div data-log></div></details></div>
+    <div class="ci-ticker"><button data-sync type="button" disabled aria-pressed="false">Start 30 min sync</button><span data-cycle>Manual refresh only</span></div>
     <p class="ci-feedback" role="status" data-feedback></p>
     <p class="ci-feedback" data-privacy hidden>Local storage is unavailable. New changes last only while this page stays open.</p>
     <div class="ci-meter" data-meter></div>
@@ -240,4 +241,23 @@ export async function mount(root){
       note.textContent='GitHub refresh unavailable. Your library is unchanged. Try again later.'
     }finally{refresh.disabled=false}
   }
+  const opt=$('[data-sync]'),cycle=$('[data-cycle]')
+  let interval=0,enabled=false,visible=!root.hidden
+  opt.disabled=false
+  function schedule(immediate=false){
+    clearInterval(interval)
+    opt.setAttribute('aria-pressed',String(enabled))
+    opt.textContent=enabled?'Stop auto-sync':'Start 30 min sync'
+    if(!enabled){cycle.textContent='Manual refresh only';return}
+    if(!visible||root.hidden||document.hidden){cycle.textContent='Auto-sync paused';return}
+    const sync=()=>{if(!document.hidden&&!root.hidden&&!refresh.disabled)refresh.click()}
+    if(immediate)sync()
+    cycle.textContent='GitHub · Every 30 minutes while open'
+    interval=setInterval(sync,1800000)
+  }
+  opt.onclick=()=>{enabled=!enabled;schedule(enabled)}
+  window.addEventListener('cyvora:module',e=>{visible=e.detail==='intel';schedule()})
+  document.addEventListener('visibilitychange',()=>schedule())
+  window.addEventListener('pagehide',()=>{enabled=false;schedule()})
+
 }

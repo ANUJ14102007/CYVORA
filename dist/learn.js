@@ -188,6 +188,11 @@ export function mount(root, initial='academy'){
   }
   function home(id,auto=false){
     if(!Object.hasOwn(tabs,id))return clearInterval(timer)
+    const target=location.hash.split('/')[1]
+    const source=id==='academy'?lessons:id==='arena'?scenarios:[]
+    if(target&&!auto&&source.some(l=>l.id===target)){
+      tab=id;showItem(target,id==='arena');return
+    }
     ;({academy,arena,awareness})[id](auto)
   }
   host.addEventListener('input',e=>{
@@ -221,7 +226,7 @@ export function mount(root, initial='academy'){
         announce();home(tab,true)
         if(volatile)$('.cl-note').textContent='This session has reset. Browser storage could not be cleared.'
         break
-      case 'back':home(tab,true);break
+      case 'back':if(location.hash.includes('/'))history.replaceState(null,'','#'+tab);home(tab,true);break
       case 'read':
       case 'drill':showItem(id,cmd==='drill');break
       case 'answer':score(Number(id));break

@@ -1,0 +1,50 @@
+.px,.arch,.px-call{--line:1px solid #a6e4ce30;--mist:linear-gradient(135deg,#113331a8,#071318ed 52%,#0b1a27cb);color:#ecfffa}
+.px-call,.px-box,.px-grid a,.arch{position:relative;isolation:isolate;border:var(--line);background:var(--mist);border-radius:1.35rem;padding:clamp(1rem,2.4vw,2.3rem);box-shadow:inset 0 1px 1px #e3fff719,0 16px 48px #0003;backdrop-filter:blur(17px)}
+.px-call,.px nav,.arch-head,.arch-actions,.arch-change,.px-topics button{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.px-call{margin:-1rem 0 2.5rem;padding:1.25rem 1.5rem}
+.px-call div{margin-right:auto}.px-call strong{font-size:1.2rem;letter-spacing:-.03em}
+.px-call p,.px p,.arch p{color:var(--soft);line-height:1.6}
+.px nav,.px>p{margin-bottom:1.25rem}
+.px button,.arch button,.px nav a,.px-primary,.px-more,.arch-actions a{display:inline-flex;align-items:center;justify-content:center;padding:.7rem 1rem;color:#cde9e4;border:var(--line);border-radius:.9rem;background:#02141699;line-height:1.32;font-weight:600;font-size:.92rem;min-height:2.75rem}
+.px button:hover,.arch button:hover,.px a:hover,.arch a:hover,.px [aria-pressed=true],.arch [aria-pressed=true],.px .right{border-color:var(--mint);color:var(--mint);background:#0d302c}
+.px .px-primary,.arch [data-toggle]{margin:1rem .6rem 1rem 0;background:var(--mint);color:#04181a}
+.px .px-primary:hover,.arch [data-toggle]:hover{background:#b6ffe0;color:#042231}
+.px-split,.px-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin-bottom:1.5rem}
+.px-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.px small,.arch small,.arch-head,.arch strong{font:.74rem/1.45 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--mint)}
+.px h2,.px h3,.arch h3{margin:.85rem 0}
+.px-grid b{display:block;color:var(--mint);margin-top:1.1rem}
+.px svg{display:block;margin:auto;width:min(100%,21rem);overflow:visible}
+.px polygon{stroke:#9af7de47;fill:#44f8c305}
+.px .px-area{fill:#35ffa827;stroke:var(--mint);stroke-width:2}
+.px circle{fill:var(--mint);filter:drop-shadow(0 0 6px var(--mint))}
+.px text{fill:#abdfd7;font:12px var(--mono);text-anchor:middle;dominant-baseline:middle}
+.px-topics,.px-list,.px-choices{display:grid;gap:.48rem}
+.px-topics button{justify-content:space-between}
+.px-list a{display:grid;grid-template-columns:5.3rem 1fr;border-top:var(--line);padding:.72rem .3rem}
+.px-more{margin:.7rem .7rem .7rem 0}
+.px-case{max-width:54rem;margin:auto}
+.px-choices button{text-align:left;justify-content:flex-start;min-height:4rem}
+.px-choices button:disabled{cursor:default}
+.px-choices button:disabled:not(.right){opacity:.65}
+.px-case [role=status] p{margin-top:1rem}
+.arch-head{justify-content:space-between}
+.arch-head output{color:#bcdbff}
+.arch-stream{position:relative;display:grid;grid-template-columns:repeat(var(--nodes),minmax(0,1fr));gap:.6rem;margin:1.45rem 0}
+.arch-stream:before{content:'';position:absolute;inset:50% 0 auto;height:2px;z-index:-1;background:linear-gradient(90deg,#004e5b,#83e7fe,#02ed92,#004e5b);background-size:200% 100%;animation:signalLine 3s linear infinite}
+@keyframes signalLine{to{background-position:-200% 0}}
+.arch-stream button{flex-direction:column;background:#07171a;gap:.42rem;padding:.8rem .1rem;font-size:clamp(.78rem,1.2vw,1rem)}
+.arch-stream [data-on=false] strong{color:#ffc286}
+.arch-stream small{color:#9ebfbb}
+.arch-detail{padding:1rem 0;border-block:var(--line);margin-bottom:1.2rem}
+.arch-detail h3{margin-top:0}.arch-detail p,.screen .arch-detail p{font-size:.98rem}
+.arch-change{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;margin-top:1.25rem}
+.arch-change span{font-size:.88rem;line-height:1.42;padding:.82rem;border:var(--line);border-radius:.8rem;color:#a1bbb9}
+.arch-change b{align-self:center;color:var(--mint)}
+.arch-change .chosen{background:#53eab517;border-color:#58f8b685;color:white}
+.arch-change .chosen:first-child{background:#ffbc6815;border-color:#ffb86785}
+.arch-actions>*{flex:auto}
+.px-box,.px-grid a,.arch-change .chosen{animation:softIn .42s ease-out backwards}
+.px-box{scroll-margin-top:5rem}
+@media(max-width:980px){.px-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.arch-stream{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:750px){.px-split,.px-grid{grid-template-columns:minmax(0,1fr)}.px nav a,.px-call .btn{padding:.55rem .65rem;font-size:.8rem}.px-call{padding:1rem}.px nav{gap:.35rem}.px-list a{font-size:.95rem}.px-choices button{font-size:1rem}}
