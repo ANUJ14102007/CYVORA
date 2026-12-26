@@ -202,13 +202,23 @@ export async function POST(request: Request) {
   }
 
   const workspaceId = await getWorkspaceId()
-  const forwardedFor = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
-  const rateKey = workspaceId ?? (forwardedFor || 'anonymous')
-  const limit = checkAssistantRateLimit(rateKey)
-  if (!limit.allowed) {
-    return textOnlyResponse(
-      `The assistant accepts a limited number of questions per minute so it stays available for everyone. Please wait about ${limit.retryAfterSeconds} seconds and try again.\n\n**Human review note.** Your question was not sent to the AI model.`,
-    )
+  const clientIp =
+    request.headers.get('x-real-ip')?.trim() ||
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    'unknown'
+  // The workspace cookie is self-issued, so a per-IP limit is the only cap an
+  // anonymous caller cannot reset by clearing cookies.
+  const limits = [
+    { key: `ip:${clientIp}`, limit: 40 },
+    ...(workspaceId ? [{ key: `ws:${workspaceId}`, limit: 20 }] : []),
+  ]
+  for (const { key, limit } of limits) {
+    const result = checkAssistantRateLimit(key, limit)
+    if (!result.allowed) {
+      return textOnlyResponse(
+        `The assistant accepts a limited number of questions per minute so it stays available for everyone. Please wait about ${result.retryAfterSeconds} seconds and try again.\n\n**Human review note.** Your question was not sent to the AI model.`,
+      )
+    }
   }
 
   const dataset = await getAdvisoryDataset()
