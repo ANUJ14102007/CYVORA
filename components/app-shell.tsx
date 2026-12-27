@@ -15,6 +15,7 @@ import { PerfModeProvider, type PerfMode } from '@/components/perf-mode'
 import { PerfToggle } from '@/components/perf-toggle'
 
 const NAV = [
+  { href: '/monitoring', label: 'Live monitoring', hint: 'Website availability', icon: ShieldCheckIcon },
   { href: '/', label: 'Overview', hint: 'Signals & readiness', icon: OverviewIcon },
   { href: '/learn', label: 'Learning lab', hint: 'Synthetic scenarios', icon: LearnIcon },
   { href: '/incidents', label: 'Incidents', hint: 'Document & respond', icon: IncidentsIcon },

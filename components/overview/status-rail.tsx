@@ -89,9 +89,11 @@ export function StatusRail({
     {
       key: 'monitoring',
       icon: LockIcon,
-      title: 'Live monitoring',
-      detail: 'CYVORA does not connect to devices, networks, mailboxes or accounts. No endpoint is watched.',
-      status: 'Not connected',
+      title: 'Website monitoring',
+      detail: 'Open live HTTP checks for CYVORA and your portfolio. Device telemetry is not connected.',
+      status: 'On-demand checks',
+      href: '/monitoring',
+      linkLabel: 'Open live checks',
       tone: 'warning',
     },
   ]

@@ -4,6 +4,7 @@ import { cookies } from 'next/headers'
 import type { ReactNode } from 'react'
 import { AppShell } from '@/components/app-shell'
 import './globals.css'
+import { OrbitalBackground } from '@/components/orbital-background'
 
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' })
 const sora = Sora({
@@ -52,7 +53,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <a href="#main" className="skip-link">
           Skip to main content
         </a>
-        <div className="ambient" aria-hidden="true" />
+        <div className="ambient" aria-hidden="true" /><OrbitalBackground />
         <AppShell initialPerf={perf}>{children}</AppShell>
       </body>
     </html>
