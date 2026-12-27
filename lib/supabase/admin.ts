@@ -12,6 +12,12 @@ export function getAdminClient(): SupabaseClient | null {
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
 
   if (!url || !serviceKey) return null
+  try {
+    const parsed = new URL(url)
+    if (!['https:', 'http:'].includes(parsed.protocol)) return null
+  } catch {
+    return null
+  }
 
   if (!globalThis.__cyvoraSupabaseAdmin) {
     globalThis.__cyvoraSupabaseAdmin = createClient(url, serviceKey, {
