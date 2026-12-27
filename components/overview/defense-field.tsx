@@ -80,7 +80,9 @@ export function DefenseField({
     const wrapper: HTMLDivElement = wrapperNode
     const ctx: CanvasRenderingContext2D = drawingContext
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let reducedMotion = motionPreference.matches
+    let inView = false
     const count = orderedNodes.length
     const goldenAngle = Math.PI * (3 - Math.sqrt(5))
 
@@ -282,24 +284,38 @@ export function DefenseField({
       }
     }
 
+    const visible = () => inView && !document.hidden
+    const redraw = () => { if (visible()) draw(reducedMotion ? 0 : performance.now()) }
+    const loop = (time: number) => {
+      rafId = 0
+      if (!visible() || reducedMotion) return
+      draw(time)
+      rafId = requestAnimationFrame(loop)
+    }
+    const syncAnimation = () => {
+      cancelAnimationFrame(rafId)
+      rafId = 0
+      if (!visible()) return
+      redraw()
+      if (!reducedMotion) rafId = requestAnimationFrame(loop)
+    }
+    const motionChanged = () => { reducedMotion = motionPreference.matches; syncAnimation() }
+    const visibilityChanged = () => syncAnimation()
+    const intersectionObserver = new IntersectionObserver(entries => {
+      inView = entries.some(entry => entry.isIntersecting)
+      syncAnimation()
+    })
+    intersectionObserver.observe(wrapper)
+    document.addEventListener('visibilitychange', visibilityChanged)
+    motionPreference.addEventListener('change', motionChanged)
     const resizeObserver = new ResizeObserver(() => {
       resize()
-      draw(reducedMotion ? 0 : performance.now())
+      redraw()
     })
     resizeObserver.observe(wrapper)
 
     resize()
-    draw(reducedMotion ? 0 : performance.now())
-
-    redrawRef.current = () => draw(reducedMotion ? 0 : performance.now())
-
-    if (!reducedMotion) {
-      const loop = (time: number) => {
-        draw(time)
-        rafId = requestAnimationFrame(loop)
-      }
-      rafId = requestAnimationFrame(loop)
-    }
+    redrawRef.current = redraw
 
     canvas.addEventListener('pointermove', onPointerMove)
     canvas.addEventListener('pointerleave', onPointerLeave)
@@ -308,6 +324,9 @@ export function DefenseField({
     return () => {
       cancelAnimationFrame(rafId)
       resizeObserver.disconnect()
+      intersectionObserver.disconnect()
+      document.removeEventListener('visibilitychange', visibilityChanged)
+      motionPreference.removeEventListener('change', motionChanged)
       canvas.removeEventListener('pointermove', onPointerMove)
       canvas.removeEventListener('pointerleave', onPointerLeave)
       canvas.removeEventListener('click', onClick)

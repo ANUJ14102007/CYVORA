@@ -50,6 +50,10 @@ export default async function AssistantPage({
         </Badge>
       </PageHeader>
 
+      <Link href="/voice" className="glass glass-hover focus-ring flex flex-wrap items-center justify-between gap-3 rounded-glass p-5">
+        <span><strong className="text-primary">CYVORA Voice</strong><span className="ml-3 text-sm text-muted-foreground">Private microphone setup · real input levels · session controls</span></span>
+        <span className="text-sm font-semibold">Open voice workspace ↗</span>
+      </Link>
       <div className="grid gap-5 xl:grid-cols-12">
         <div className="xl:col-span-8">
           <AssistantChat initialQuestion={initialQuestion} suggestedQuestions={suggestedQuestions} />
