@@ -137,7 +137,7 @@ export function AppShell({
       <nav
         data-app-chrome
         aria-label="Primary mobile"
-        className="fixed inset-x-3 bottom-3 z-40 grid grid-cols-4 gap-1 rounded-3xl border border-border/80 bg-[#041018]/85 p-1.5 backdrop-blur-2xl lg:hidden"
+        className="fixed inset-x-3 bottom-3 z-40 grid grid-cols-5 gap-1 rounded-3xl border border-border/80 bg-[#041018]/85 p-1.5 backdrop-blur-2xl lg:hidden"
       >
         {NAV.map((item) => {
           const active = isActive(pathname, item.href)
@@ -152,7 +152,7 @@ export function AppShell({
               }`}
             >
               <Icon className="size-5" />
-              {item.label}
+              {item.href === "/monitoring" ? "Monitor" : item.label}
             </Link>
           )
         })}
