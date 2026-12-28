@@ -1,0 +1,18 @@
+.site-legal-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.45rem 1rem;color:var(--soft)}
+.site-legal-links small{font-size:inherit}
+.site-legal-links a{color:var(--mint);text-decoration:underline;text-underline-offset:.23em;white-space:nowrap}
+.site-legal-links a:hover{color:var(--cyan)}
+.legal-page{min-height:100vh;background:radial-gradient(ellipse at 80% 0%,#0b362a82,transparent 55%),var(--bg)}
+.legal-wrap{width:min(860px,calc(100% - 2rem));margin:0 auto;padding:clamp(1.5rem,5vw,4rem) 0}
+.legal-wrap .brand{margin-bottom:2rem;color:var(--mint)}
+.legal-panel{background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius);padding:clamp(1.25rem,4vw,3rem);box-shadow:0 20px 60px #0006}
+.legal-panel h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.05;margin:.65rem 0 1rem}
+.legal-panel h2{font-size:1.18rem;margin:1.65rem 0 .5rem;color:var(--mint)}
+.legal-panel p,.legal-panel li{color:var(--soft);line-height:1.65}
+.legal-panel ul{padding-left:1.35rem;margin:.6rem 0}
+.legal-panel a{color:var(--mint);text-decoration:underline;text-underline-offset:.18em}
+.legal-panel .legal-date{font: .8rem/1.5 var(--mono);color:var(--dim)}
+.legal-panel .legal-notice{border-top:1px solid var(--edge);margin-top:2rem;padding-top:1rem;font-weight:700}
+.legal-wrap .legal-back{display:inline-block;color:var(--mint);margin-top:1.4rem}
+
+.legal-panel section{margin:1.5rem 0;padding:0}.legal-panel section h3{font-size:1rem;margin:1rem 0 .35rem}.legal-panel section p+p{margin-top:.65rem}.legal-panel #withdraw{margin-top:.75rem}.legal-panel #consent-status{margin-top:.8rem;color:var(--mint)}
