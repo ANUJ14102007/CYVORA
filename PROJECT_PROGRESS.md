@@ -668,3 +668,6 @@ Previous checkpoint CYVORA 7.3. Changes in src/kit, src/views/Home.tsx, Cloud.ts
 
 ## 7.5 · 29 December 2026 UTC
 Restored the on-page Liquid Glass controls without replacing the original globe or hero. Added manually invoked Studio backups with MFA, validated merge and a separate per-account paid request reservation. Vercel production and GitHub source are separate. See SOURCE-RELEASE.md for credentials and authorization requirements. Regression scope remains partial. The 7.4 phase evidence remains a baseline. Never infer provider completion from a synthetic transport check.
+
+## Gallery Liquid Metal containment — 29 December 2026
+Moved the MetalAction button styles into its own stylesheet so Gallery and AI Hub both establish the shader's positioning and clipping context. Files: src/views/MetalAction.tsx, src/views/metal-action.css, src/views/hub.css. The Vengeance design studio remains in Gallery. Production build passed. Chromium checks at 390 and 1366 CSS pixels confirmed the shader stays within the 192 × 60 px button while scrolling and the button opens AI Hub via touch or click. Initial click test was blocked by onboarding; it passed after dismissing onboarding. Further site-wide integration remains open. No dependencies changed.

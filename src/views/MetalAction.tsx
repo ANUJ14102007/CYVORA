@@ -1,5 +1,6 @@
 import {Component,lazy,Suspense,useEffect,useRef,useState,type ReactNode} from 'react'
 import {Orbit} from 'lucide-react'
+import './metal-action.css'
 const Shader=lazy(async()=>({default:(await import('@paper-design/shaders-react')).LiquidMetal}))
 class ChromeFallback extends Component<{children:ReactNode}>{
  state={failed:false}

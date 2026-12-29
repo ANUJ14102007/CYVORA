@@ -50,16 +50,6 @@
 .app-shell:is(.motion-off,.tab-hidden) .speech-wave i{animation:none!important}
 @media(prefers-reduced-motion:reduce){.voice-panel .nx-orbit{transform:none}}
 
-.metal-control{max-width:100%;min-width:0}
-.nx-hub button.metal-action{position:relative;isolation:isolate;border:0;border-radius:99px;color:white;max-width:100%;overflow:hidden;box-shadow:0 6px 24px #02051c44;cursor:pointer}
-.metal-action:focus-visible{outline:3px solid #66dcff;outline-offset:4px}
-.metal-action:disabled{cursor:default;opacity:.72}
-.metal-film{position:absolute;inset:0;pointer-events:none}
-.metal-core{position:relative;background:#050508;border-radius:inherit;display:flex;align-items:center;padding:.4em 1.65em .4em .45em;gap:.85em;letter-spacing:-.02em;font-weight:550}
-.metal-core i{display:grid;place-items:center;background:#252529;border-radius:50%;width:2.3em;height:2.3em}
-.metal-action:enabled:hover i{background:#42434e}
-.metal-control details{margin-top:.6rem;font-size:.8rem}
-.metal-control summary{cursor:pointer;padding:.45rem}
 .nx-hub .metal-control details label{display:flex;align-items:center;justify-content:space-between;text-transform:capitalize;gap:8px;flex-wrap:wrap;margin:.45rem 0}
 .nx-hub .metal-control details input{width:7rem;max-width:100%;min-height:20px;padding:0}
 .nx-hub .metal-control details input[type=checkbox]{width:18px}
