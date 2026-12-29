@@ -1,4 +1,5 @@
 import {CyvoraLogo} from './Brand'
+import icons from '../kit/navigation-icons.js'
 import {
   AudioLines,
   ChevronDown,
@@ -8,7 +9,6 @@ import {
   Menu,
   Search,
   Radio,
-  Settings2,
   User,
   Volume2,
   VolumeX,
@@ -53,6 +53,8 @@ interface NavbarProps {
   voiceSupported: boolean
   onVoiceToggle: () => void
 }
+
+const SettingsIcon = icons['icon-settings']
 
 let lastLink:{center:number;width:number}|undefined
 export function Navbar({
@@ -247,7 +249,7 @@ export function Navbar({
         <FuturisticButton
           className="nav-icon-control"
           variant="icon"
-          icon={<Settings2 size={14} />}
+          icon={<SettingsIcon size={18} />}
           aria-label="Open studio settings"
           title="Settings"
           onClick={() => {closeMenu(); if(route==='home')document.getElementById('studio')?.scrollIntoView({behavior:'smooth'});else go('settings')}}

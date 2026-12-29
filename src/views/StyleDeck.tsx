@@ -1,12 +1,13 @@
 import {lazy,Suspense,useEffect,useRef,useState,type CSSProperties} from 'react'
-import {Palette,LayoutGrid,ShieldCheck,Sparkles,Orbit,SlidersHorizontal} from 'lucide-react'
+import {Palette} from 'lucide-react'
+import icons from '../kit/navigation-icons.js'
 import {palettes,glassFinishes,effects} from '../utils/liquid'
 import type {Workspace} from '../hooks/useWorkspace'
 import Appearance from './Appearance'
 import {applyFinish,finishes} from '../kit/finish'
 import './deck.css'
 const Metal = lazy(() => import('@paper-design/shaders-react').then(({ LiquidMetal }) => ({ default: LiquidMetal })))
-const destinations=[['Explore','explore',Orbit],['Studio','studio',SlidersHorizontal],['Security','security',ShieldCheck],['AI Hub','ai-hub',Sparkles],['Gallery','gallery',LayoutGrid]] as const
+const destinations=[['Explore','explore',icons['icon-home']],['Studio','studio',icons['icon-sliders']],['Security','security',icons['icon-shield']],['AI Hub','ai-hub',icons['icon-sparkles']],['Gallery','gallery',icons['icon-layers']]] as const
 export default function StyleDeck({w}:{w:Workspace}){
  const root=useRef<HTMLElement>(null)
  useEffect(()=>{const ob=new IntersectionObserver(([e])=>e.target.classList.toggle('in-view',e.isIntersecting));ob.observe(root.current!);return ()=>ob.disconnect()},[])

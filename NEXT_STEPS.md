@@ -76,3 +76,5 @@ Use [CYVORA_DEVELOPMENT_DIRECTIVE.md](CYVORA_DEVELOPMENT_DIRECTIVE.md) for every
 The latest verified scope, pending provider work and hardware checks are tracked in CYVORA_NEXT_ACTION.md and TEST_RESULTS.md.
 
 Gallery Liquid Metal containment is implemented and tested locally. Continue integrating VengeanceUI patterns into real CYVORA actions while retaining the Gallery library and validating keyboard, touch, reduced motion and the graphics budget.
+
+Navigation icon integration passed local build and desktop/mobile emulation checks. Continue remaining VengeanceUI workflow integrations and provider-dependent verification. Per latest user instruction publish source to GitHub only and do not deploy.
