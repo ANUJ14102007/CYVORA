@@ -1,0 +1,86 @@
+[
+  {
+    "id": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+    "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+    "link": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+    "publishedAt": "2026-12-23T12:00:00+00:00",
+    "summary": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable"
+  },
+  {
+    "id": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+    "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+    "link": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+    "publishedAt": "2026-12-22T12:00:00+00:00",
+    "summary": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-138442 ServiceNow AI Platform Unsafe Reflection Vulnerability CVE-2026-145459 Apple iOS and iPadOS SQL Injection Vu"
+  },
+  {
+    "id": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+    "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+    "link": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+    "publishedAt": "2026-12-18T12:00:00+00:00",
+    "summary": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-146857 Mitel MiCollab SQL Injection Vulnerability CVE-2026-146859 Mitel MiCollab OS Command Injection Vulnerability "
+  },
+  {
+    "id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
+    "title": "Inductive Automation Ignition",
+    "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
+    "publishedAt": "2026-12-17T12:00:00+00:00",
+    "summary": "View CSAF Summary Successful exploitation of this vulnerability may allow modification of database records within the datasource account's permissions. The following versions of Inductive Automation Ignition are affected: Ignition Gateway >=8.3.0| CVSS Vendor "
+  },
+  {
+    "id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
+    "title": "Lantronix Inc. EDS5000",
+    "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
+    "publishedAt": "2026-12-17T12:00:00+00:00",
+    "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to make the root-privileged service create or overwrite a predictable file with attacker supplied content. The following versions of Lantronix Inc. EDS5000 "
+  },
+  {
+    "id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02",
+    "title": "DPS Telecom NetGuardian832-G5",
+    "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02",
+    "publishedAt": "2026-12-17T12:00:00+00:00",
+    "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to take full control of the device. The following versions of DPS Telecom NetGuardian832-G5 are affected: NetGuardian832-G5 >=v5.0B| CVSS Vendor Equipment v3 9.8 DPS Tel"
+  },
+  {
+    "id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
+    "title": "Crebri Technologies ERP",
+    "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
+    "publishedAt": "2026-12-17T12:00:00+00:00",
+    "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to take over user accounts. The following versions of Crebri Technologies ERP are affected: ERP vers:all/* (CVE-2026-147536) CVSS Vendor Equipment v3 9.8 Cr"
+  },
+  {
+    "id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
+    "title": "Tenda Technology Co. HG15",
+    "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
+    "publishedAt": "2026-12-17T12:00:00+00:00",
+    "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to gain full administrative access to the device, alter firewall rules, and expose a root-owned telnet service. The following versions of Tenda Technology Co. HG15 are a"
+  },
+  {
+    "id": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+    "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+    "link": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+    "publishedAt": "2026-12-17T12:00:00+00:00",
+    "summary": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-133146 Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability CVE-2026-151754 Barracuda Email Se"
+  },
+  {
+    "id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
+    "title": "Tozed Kangwei ZLT X300 5G CPE Router",
+    "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
+    "publishedAt": "2026-12-17T12:00:00+00:00",
+    "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to inject arbitrary commands, which would result in code execution. The following versions of Tozed Kangwei ZLT X300 5G CPE Router are affected: ZLT X300 / X300A 5G CPE Rou"
+  },
+  {
+    "id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
+    "title": "Tycon Systems TPDIN-SC48-20",
+    "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
+    "publishedAt": "2026-12-17T12:00:00+00:00",
+    "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to operate relays and port power without authorization, disclose stored credentials, cause a denial-of-service condition, and execute arbitrary code. The following versi"
+  },
+  {
+    "id": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
+    "title": "OFFIS DCMTK",
+    "link": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
+    "publishedAt": "2026-12-17T12:00:00+00:00",
+    "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to trigger a memory leak or cause a denial-of-service condition. The following versions of OFFIS DCMTK are affected: Toolkit CVSS Vendor Equipment v3 7.5 OFFIS DCMTK Too"
+  }
+]
