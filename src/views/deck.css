@@ -29,3 +29,12 @@
 @keyframes glideDeck{to{transform:translate(-16%,5%) rotate(41deg) scale(.9);border-radius:38% 62% 46% 54%}}
 @keyframes arrivalDeck{from{opacity:.2;transform:translateY(7px) rotateX(26deg)}}
 }
+
+.style-deck .metal-toggle { position: relative; }
+.metal-rim {
+  position: absolute; inset: 0; border-radius: inherit; padding: 2px;
+  overflow: hidden; pointer-events: none;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+@media (prefers-reduced-motion: reduce) { .metal-rim { display: none; } }

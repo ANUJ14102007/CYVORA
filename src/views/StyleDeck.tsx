@@ -1,10 +1,11 @@
-import {useEffect,useRef,useState,type CSSProperties} from 'react'
+import {lazy,Suspense,useEffect,useRef,useState,type CSSProperties} from 'react'
 import {Palette,LayoutGrid,ShieldCheck,Sparkles,Orbit,SlidersHorizontal} from 'lucide-react'
 import {palettes,glassFinishes,effects} from '../utils/liquid'
 import type {Workspace} from '../hooks/useWorkspace'
 import Appearance from './Appearance'
 import {applyFinish,finishes} from '../kit/finish'
 import './deck.css'
+const Metal = lazy(() => import('@paper-design/shaders-react').then(({ LiquidMetal }) => ({ default: LiquidMetal })))
 const destinations=[['Explore','explore',Orbit],['Studio','studio',SlidersHorizontal],['Security','security',ShieldCheck],['AI Hub','ai-hub',Sparkles],['Gallery','gallery',LayoutGrid]] as const
 export default function StyleDeck({w}:{w:Workspace}){
  const root=useRef<HTMLElement>(null)
@@ -13,6 +14,7 @@ export default function StyleDeck({w}:{w:Workspace}){
  const [surface,show]=useState(Number(document.documentElement.dataset.finishKit))
  const [custom,set]=useState(false)
  const [slide,index]=useState(0)
+ const [illuminate, light] = useState(false)
  const colors=p.liquid
  const select=(i:number)=>{
  const {primary,secondary,accent}=palettes[i]
@@ -21,7 +23,10 @@ export default function StyleDeck({w}:{w:Workspace}){
  const active=palettes.find(v=>v.primary===colors.primary&&v.secondary===colors.secondary&&v.accent===colors.accent)
  const style={'--ice':colors.primary,'--rim':colors.secondary,'--shine':colors.accent} as CSSProperties
  return <section ref={root} className="style-deck" id="glass-studio" style={style} aria-label="Liquid Glass studio">
- <div className="deck-top"><div><small><Palette size={15}/> PERSONALIZE CYVORA</small><h2>Liquid Glass</h2></div><button aria-pressed={p.appearance==='Liquid Glass'} onClick={()=>personal({appearance:p.appearance==='Liquid Glass'?'Original':'Liquid Glass'})}>{p.appearance==='Liquid Glass'?'Glass on · turn off':'Enable Liquid Glass'}</button></div>
+ <div className="deck-top"><div><small><Palette size={15}/> PERSONALIZE CYVORA</small><h2>Liquid Glass</h2></div><button className="metal-toggle" onPointerEnter={() => light(true)} onPointerLeave={() => light(false)}
+ onFocus={() => light(true)} onBlur={() => light(false)} aria-pressed={p.appearance==='Liquid Glass'} onClick={()=>personal({appearance:p.appearance==='Liquid Glass'?'Original':'Liquid Glass'})}>{illuminate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+ <span aria-hidden="true" className="metal-rim"><Suspense fallback={null}><Metal speed={0.5} repetition={4} distortion={0.1} colorTint={colors.primary} style={{width:'100%',height:'100%'}} /></Suspense></span>}
+ {p.appearance==='Liquid Glass'?'Glass on · turn off':'Enable Liquid Glass'}</button></div>
  <div className="deck-grid">
  <div className="deck-preview"><div className="deck-orb" aria-hidden="true"/><div className="deck-plaque"><small>{p.appearance} / {colors.mode}</small><strong key={active?.name}>{colors.sync?'Scene colors':active?.name||'Custom mix'}</strong><span>{p.finish}</span></div></div>
  <div className="deck-tools">
