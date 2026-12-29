@@ -240,3 +240,16 @@ footer span{order:3;text-align:center;width:100%}.quick{gap:.35rem;padding:.65re
 }
 @media(max-width:365px){.ag-links,.cy-intro nav{font-size:.67rem;gap:.64rem}}
 @media(prefers-reduced-motion:reduce){.portrait b,#space:before,#space:after{animation:none}}
+
+/* Liquid-metal inspired edge for the CYVORA project links. */
+.project:has(a[href*="cyvora"]) .actions a.btn {
+  border-color: #b2f5e9;
+  background-image: linear-gradient(110deg,#0d2224 5%,#244744 35%,#315c58 49%,#172e30 58%,#071514 90%);
+  background-size: 240% 100%;
+  background-position: 100% 0;
+  color: #f1fffb;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project:has(a[href*="cyvora"]) .actions a.btn { transition: background-position .5s ease, transform .25s ease, box-shadow .25s ease; }
+  .project:has(a[href*="cyvora"]) .actions a.btn:is(:hover,:focus-visible) { background-position: 0 0; }
+}
