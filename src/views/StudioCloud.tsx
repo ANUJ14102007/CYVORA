@@ -30,9 +30,14 @@ export default function StudioCloud({client,w}:{client:SupabaseClient;w:Workspac
    }else if(action==='merge'&&id){
     const r=await table.select('projects').eq('owner',owner).eq('id',id).single()
     if(r.error)throw r.error
+    if(!Array.isArray(r.data.projects)||r.data.projects.length>48)throw Error('Invalid cloud snapshot.')
     const scenes:Project[]=r.data.projects.map(portable)
     const names=new Set(w.projects.map(x=>x.name))
-    const additions=scenes.filter(x=>!names.has(x.name))
+    const additions=scenes.filter(x=>{
+     if(names.has(x.name))return false
+     names.add(x.name)
+     return true
+    })
     if(!additions.length)throw Error('All scene names already exist locally. No changes made.')
     if(!w.available||additions.length+w.projects.length>48)throw Error('Not enough room in the local gallery.')
     if(!confirm('Import '+additions.length+' scenes? '+(scenes.length-additions.length)+' matching names will be skipped.'))return
