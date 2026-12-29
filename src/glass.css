@@ -1,0 +1,87 @@
+/* Shared paint layers only. Original mode uses the V3 cascade. */
+.app-shell[data-look]:not([data-look=original],[data-look=minimal]) {
+ --gl-color:var(--gl-tint);
+ --gl-body:rgb(8 15 32 / var(--glass));
+ --gl-lip:inset 0 var(--gl-thickness) 1px -1px rgb(255 255 255 / var(--gl-edge)),inset 0 -1px rgb(106 150 255 / .19);
+ --gl-shine:linear-gradient(155deg,rgb(245 251 255 / calc(var(--gl-light)*var(--gl-luma))),transparent 29%,transparent 69%,rgba(var(--theme-glow),.08));
+ --gl-border:color-mix(in srgb,var(--gl-color) calc(var(--gl-edge)*100%),transparent);
+ --gl-spot:radial-gradient(ellipse 90% 145% at var(--gl-x,20%) var(--gl-y,0%),rgb(255 255 255 / var(--gl-light)),transparent 67%);
+}
+.app-shell[data-look=holographic]{--gl-color:var(--theme-secondary)!important;--gl-body:rgb(6 14 32 / .8)!important;--gl-shine:repeating-linear-gradient(0deg,transparent 0 3px,rgba(var(--theme-glow),.055) 4px),linear-gradient(115deg,rgba(var(--theme-glow),.16),transparent)!important}
+.app-shell[data-look=cinematic]{--gl-body:rgb(3 6 16 / .96)!important;--gl-color:var(--theme-accent)!important}
+.app-shell[data-look=minimal] :is(.navbar,.controls-panel,.feature-card,.v4,.command-palette,.onboarding-card){background:#080f20;box-shadow:none;backdrop-filter:none}
+.app-shell[data-look=minimal] :is(.ambient,.scan-beam,.custom-cursor,.futuristic-button-sheen){display:none}
+.app-shell.no-cursor .custom-cursor,.app-shell.no-light .ambient{display:none}
+.app-shell[data-look]:not([data-look=original],[data-look=minimal]) {
+ /* LiquidGlassSurface, LiquidGlassPanel, LiquidGlassModal, LiquidGlassDock */
+ & :is(.LiquidGlassSurface,.LiquidGlassPanel,.LiquidGlassModal,.LiquidGlassDock,.navbar,.controls-panel,.v4,.command-palette,.onboarding-card,.nexus-toast,.scene-loading,.performance-popover,.audio-popover,.nav-open,.navbar-menu-open .nav-actions,.workspace-bar,.focus-mode-exit,.studio-live .visual-stage) {
+   background:var(--gl-shine),var(--gl-body);
+   border-color:var(--gl-border);
+   box-shadow:var(--gl-lip),0 14px 42px #01061152;
+ }
+ & :is(.navbar,.nexus-toast){backdrop-filter:blur(var(--gl-blur)) saturate(118%)}
+ & :is(.command-backdrop,.onboarding-backdrop,.audio-popover,.performance-popover,.scene-status,.radial-trigger,.radial-action){backdrop-filter:none}
+ &.compact-glass .navbar{background-color:#060b1def;box-shadow:var(--gl-lip)}
+ & .nav-links a::after{transition:transform var(--gl-speed) ease-out}
+ & .nav-links a[aria-current]::after{transform:scaleX(1)}
+ /* LiquidGlassCard, LiquidGlassInput, LiquidGlassDropdown */
+ & :is(.LiquidGlassCard,.LiquidGlassInput,.LiquidGlassDropdown,.feature-card,.v4 article,.v4 textarea,.v4 input:not([type=range],[type=checkbox],[type=color]),.v4 select,.futuristic-select,.custom-theme-editor input[type=text],.command-search,.v4 details) {
+   background:var(--gl-shine),linear-gradient(140deg,rgba(var(--theme-glow),.055),transparent 80%),#080f20d9;
+   border-color:var(--gl-border);box-shadow:var(--gl-lip);
+ }
+ & select option{color:#edf5ff;background:#0a1227}
+ /* LiquidGlassButton */
+ & :is(.LiquidGlassButton,button,.hero-actions a,.v4 a):not(.theme-swatch){
+   box-shadow:var(--gl-lip),0 4px 12px #01051338;
+   transition:scale 105ms ease-out, translate var(--gl-speed) ease-out, border-color var(--gl-speed), box-shadow var(--gl-speed), background-color var(--gl-speed);
+ }
+ & :is(button,.hero-actions a):not(.theme-swatch,.button-primary,.futuristic-primary,.active,[aria-pressed=true]){background-image:var(--gl-shine)}
+ & :is(button.active,button[aria-pressed=true],.command-option.active){border-color:var(--theme-secondary);box-shadow:var(--gl-lip),0 0 12px rgba(var(--theme-glow),.22)}
+ & :is(.button-primary,.futuristic-primary){text-shadow:0 1px 3px #000b;background-color:#162042}
+ & :focus-visible{outline:2px solid #d6f5ff;outline-offset:3px}
+ & button:disabled{opacity:.52;cursor:default}
+ /* LiquidGlassSlider and LiquidGlassToggle */
+ & :is(.LiquidGlassSlider,input[type=range]){accent-color:var(--theme-secondary);box-shadow:var(--gl-lip)}
+ & input[type=range]::-webkit-slider-thumb{box-shadow:inset 0 1px 2px #fff9,0 1px 10px rgba(var(--theme-glow),.55);border:1px solid #ccf5ff88}
+ & :is(.LiquidGlassToggle,.futuristic-toggle-track){box-shadow:var(--gl-lip);transition:background var(--gl-speed)}
+ & .futuristic-toggle-track i {transition:transform var(--gl-speed) cubic-bezier(.23,1.3,.6,1)}
+ & :is(.v4,.onboarding-card,.command-palette,.controls-panel){color:#ebf3ff}
+ &.high-contrast{--gl-body:#05091a;--gl-light:.04}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .app-shell.dynamic-glass:not([data-liquid]) [data-lit]:hover:not(.theme-swatch,.button-primary,.futuristic-primary,.feature-card,.navbar){background-image:var(--gl-spot),var(--gl-shine);border-color:var(--gl-color)}
+ .dynamic-glass :is(article,.feature-card)[data-lit]:hover{box-shadow:var(--gl-lip),var(--gl-dx) var(--gl-dy) 24px rgba(var(--theme-glow),.24)}
+ .dynamic-glass button:hover>svg{scale:1.06;transition:scale var(--gl-speed)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .dynamic-glass :is(.audio-popover,.performance-popover,.nav-open,details[open]>*:not(summary)){animation:glass-enter 220ms ease-out}
+ .dynamic-glass :is(button,.hero-actions a):active:not(:disabled){scale:1}
+}
+@keyframes glass-enter{from{opacity:0;translate:0 4px}}
+.app-shell.tab-hidden *{animation-play-state:paused!important}
+.app-shell:is([data-graphics-mode=performance],[data-graphics-mode=battery-saver]):not([data-look=original]) *{backdrop-filter:none!important}
+.app-shell.reduce-motion:not([data-look=original]) *{animation:none!important;transition:none!important}
+.nexus-toast {max-width:min(380px,90vw);pointer-events:none;transition:bottom .22s ease}
+.workspace .creator-dock {padding:12px;border:1px solid var(--edge);border-radius:14px}
+.workspace .v4 .creator-dock textarea {min-height:76px;resize:vertical}
+.workspace .v4 .creator-dock .row {margin-bottom:0}
+.workspace .v4 button {white-space:normal;overflow-wrap:anywhere}
+.workspace .v4 input[type=checkbox] {width:auto}
+.workspace .v4 .futuristic-range-heading {flex-wrap:wrap}
+.workspace .v4 .range-stepper {padding:0;min-height:26px;min-width:26px}
+.workspace .v4 .futuristic-range input[type=range] {min-height:0;padding:0}
+.workspace .v4 label.futuristic-toggle {display:flex}
+.workspace .v4 .futuristic-button-label{white-space:normal}
+.app-shell:is([data-look=liquid-glass],[data-look=liquid-crystal]) .navbar {transition:box-shadow .25s,background-color .25s}
+.app-shell:is([data-look=liquid-glass],[data-look=liquid-crystal]) .nav-links a:hover {color:var(--theme-secondary)}
+.app-shell:is([data-look=liquid-glass],[data-look=liquid-crystal]) :is(.button-primary,.futuristic-primary){background-image:var(--gl-shine),linear-gradient(110deg,color-mix(in srgb,var(--theme-primary),#0a1430 40%),color-mix(in srgb,var(--theme-accent),#0a1430 40%))}
+.app-shell:not([data-look=original]) .scene-loading {background-size:180% 100%;animation:glass-load 1.8s ease-in-out infinite alternate}
+@keyframes glass-load {to{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){
+ .app-shell:not([data-look=original]) *{transition:none!important;animation:none!important}
+}
+@media (max-width:680px){
+ .workspace .v4 .row{gap:6px}
+ .workspace .v4 button{max-width:100%}
+ .workspace .creator-dock{position:static}
+}

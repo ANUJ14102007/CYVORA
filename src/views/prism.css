@@ -1,0 +1,270 @@
+.prism,
+.cyber .cy-grid > section,
+.cyber .cy-grid > article {
+  border: 1px solid #b1ddff38;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 4% 0%, #43e4ff15, transparent 46%),
+    linear-gradient(126deg, #152d46cc, #0b1327e8 66%, #221d44b8);
+  box-shadow:
+    inset 0 1px #ffffff26,
+    inset 0 -1px #7deaff11,
+    0 15px 45px #0003;
+}
+.prism {
+  padding: clamp(15px, 3vw, 32px);
+  margin: 18px 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #eef8ff;
+  line-height: 1.55;
+}
+.prism header,
+.pr-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0;
+}
+.prism header strong,
+.prism small {
+  color: var(--ice, #83efff);
+  letter-spacing: 0.07em;
+}
+.prism svg {
+  vertical-align: middle;
+}
+.prism :is(label, summary, p) {
+  font-size: 0.92rem;
+  color: #c6d9ec;
+  margin: 12px 0;
+}
+.prism label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 140px;
+}
+.prism :is(button, select, input, textarea) {
+  max-width: 100%;
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+  background: #081527eb;
+  border: 1px solid #b2deff48;
+  border-radius: 13px;
+  padding: 10px 14px;
+  min-height: 44px;
+}
+.prism textarea {
+  width: 100%;
+  min-height: 140px;
+}
+.prism :is(button, summary, select) {
+  cursor: pointer;
+}
+.prism button {
+  background: linear-gradient(125deg, #54d8ff1c, #9382fc15);
+  margin: 3px 0;
+}
+.prism button:is(:hover, :focus-visible, [aria-pressed='true']) {
+  border-color: var(--ice, #83efff);
+  box-shadow: inset 0 0 22px #45eaff17;
+}
+.prism button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.pr-bars {
+  display: flex;
+  gap: 2px;
+  align-items: end;
+  height: 140px;
+  background: repeating-linear-gradient(
+    0deg,
+    #92cfff20 0 1px,
+    transparent 1px 35px
+  );
+}
+.pr-bars i {
+  flex: 1;
+  max-width: 42px;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(#80ffed, #4898f297);
+}
+@supports (backdrop-filter: blur(10px)) {
+  @media (min-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .prism {
+      backdrop-filter: blur(14px) saturate(130%);
+    }
+  }
+}
+@media print {
+  body:has(.pr-bars) * {
+    visibility: hidden;
+  }
+  .prism:has(.pr-bars),
+  .prism:has(.pr-bars) * {
+    visibility: visible !important;
+    color: #111 !important;
+    box-shadow: none;
+  }
+  .prism:has(.pr-bars) {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    background: white;
+  }
+  .prism button {
+    display: none;
+  }
+}
+.prism {
+  --pr-hue: color-mix(in srgb, var(--theme-secondary, #7af) 35%, #69f5e1);
+  border-color: color-mix(in srgb, var(--pr-hue) 24%, transparent);
+  background:
+    radial-gradient(
+      ellipse at 0 0,
+      color-mix(in srgb, var(--pr-hue) 13%, transparent),
+      transparent 48%
+    ),
+    linear-gradient(123deg, #142941de, #0a1326eb 68%, #211e40ce);
+}
+.prism header strong,
+.prism .pr-controls small {
+  color: var(--pr-hue);
+}
+.prism fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.prism .pr-controls > div {
+  padding: 14px;
+  flex: 1 1 134px;
+  border: 1px solid #c4e4ff1c;
+  background: #ffffff05;
+  border-radius: 16px;
+}
+.prism .pr-controls > div strong {
+  font: 600 1.18rem/1.75 var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+.prism h2 {
+  font: 600 clamp(1.4rem, 3vw, 2.15rem)/1.16 var(--heading);
+  letter-spacing: -0.035em;
+}
+.prism summary {
+  padding: 9px 0;
+}
+.prism :focus-visible {
+  outline: 2px solid var(--pr-hue);
+  outline-offset: 3px;
+}
+.prism .pr-heat {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) repeat(8, minmax(0, 1fr));
+  align-items: center;
+  gap: 5px;
+}
+.prism .pr-heat button {
+  padding: 0;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+.prism .pr-heat button:enabled {
+  background: #13514e;
+}
+.prism .pr-heat button[data-band='4'] {
+  background: #704820;
+}
+.prism .pr-heat button[data-band='5'] {
+  background: #903940;
+}
+.prism .pr-heat button[aria-pressed='true'] {
+  outline: 2px solid white;
+}
+@media (max-width: 650px) {
+  .prism .pr-heat {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .pr-heat span {
+    grid-column: 1/-1;
+  }
+  .prism .pr-heat button {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .prism {
+    backdrop-filter: none;
+    background: #101d30;
+  }
+}
+@media (print) {
+  .prism:has(.pr-bars) {
+    background: white !important;
+  }
+  .pr-bars i {
+    print-color-adjust: exact;
+  }
+}
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 16px;
+  margin-block: 20px;
+}
+.review-grid article {
+  border-radius: 20px;
+  padding: 22px;
+  background: linear-gradient(128deg, #b8e3ff0e, #c5dcff04);
+  border: 1px solid #aadeff30;
+  box-shadow: inset 0 1px #ffffff1c;
+}
+.review-grid article strong {
+  display: block;
+  font: 600 2rem/1.4 var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+.review-grid article span,
+.review-grid a {
+  color: var(--pr-hue);
+}
+.prism button + button {
+  margin-inline-start: 5px;
+}
+@media print {
+  body:has(.report-page)
+    :is(
+      .navbar,
+      .cy-back,
+      .footer-help,
+      .report-page button,
+      .report-page .pr-controls,
+      .motion-mark,
+      footer
+    ) {
+    display: none !important;
+  }
+  body:has(.report-page) :is(.report-page, .report-page *, h1) {
+    background: white !important;
+    color: #151627 !important;
+    box-shadow: none;
+    backdrop-filter: none;
+    transform: none !important;
+  }
+  .review-grid article {
+    break-inside: avoid;
+    border: 1px solid #ccc;
+  }
+}
+@media(min-width:1050px){.report-page .review-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.prism {scroll-margin-top:115px}
+.prism :is(button,input,select,summary){scroll-margin-block:130px 80px}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){[data-motion=full] .review-grid article{transition:transform .2s ease,border-color .2s ease}
+[data-motion=full] .review-grid article:hover{transform:translateY(-3px);border-color:var(--pr-hue)}}

@@ -1,0 +1,50 @@
+.security-practice .practice-item {
+  border-top: 1px solid var(--edge);
+  padding-top: 14px;
+}
+.security-practice blockquote {
+  margin: 14px 0;
+  padding: 10px 16px;
+  border-inline-start: 2px solid var(--ice);
+  background: rgba(var(--theme-glow), .09);
+  line-height: 1.7;
+}
+.security-practice label.practice-permission {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 134px), 1fr));
+  align-items: center;
+}
+.security-practice .practice-permission svg { color: var(--ice) }
+.security-practice .cy-answer { justify-content: flex-start }
+.security-practice .cy-answer[aria-pressed=true] { color: var(--ice) }
+.security-practice .practice-path {
+  display: grid;
+  align-items: center;
+  grid-template-columns: max-content minmax(24px, 1fr) max-content;
+  gap: 8px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--edge);
+}
+.security-practice .practice-gate {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ice);
+}
+.security-practice .practice-gate::before,
+.security-practice .practice-gate::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid currentColor;
+}
+.security-practice .practice-path[data-allowed=false] .practice-gate::after {
+  border-top-style: dashed;
+  opacity: .45;
+}
+.security-practice .practice-path[data-allowed=true] strong { color: var(--ice) }
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion=full][data-paused=false] .security-practice .practice-path[data-allowed=true] .practice-gate::after {
+    transform-origin: left;
+    animation: practice-connect var(--motion-card, .3s) ease-out;
+  }
+}
+@keyframes practice-connect { from { transform: scaleX(0) } }

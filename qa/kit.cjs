@@ -1,0 +1,43 @@
+const {chromium}=require(process.env.CYVORA_BROWSER_DRIVER||'playwright-core')
+const assert=require('node:assert/strict')
+;(async()=>{
+const browser=await chromium.launch({executablePath:process.env.CYVORA_CHROME, args:['--enable-unsafe-swiftshader']})
+try{
+const p=await browser.newPage({ignoreHTTPSErrors:true,viewport:{width:390,height:844}})
+const errors=[]
+p.on('pageerror',e=>errors.push(e.message))
+p.setDefaultTimeout(12000)
+await p.goto((process.argv[2]||'http://127.0.0.1:5173')+'/#/gallery')
+await p.locator('.kit').waitFor()
+if(await p.locator('.onboarding-skip').isVisible())await p.locator('.onboarding-skip').click()
+const kit=p.locator('.kit')
+await kit.locator('.metal-action').scrollIntoViewIfNeeded()
+await p.waitForTimeout(900)
+console.log('shader',await kit.locator('canvas').count())
+for(let i=0;i<9;i++){await kit.locator('.kit-finishes button').nth(i).click();assert.equal(await p.locator('html').getAttribute('data-finish-kit'),String(i))}
+await kit.getByText('Icons 121').click()
+await kit.locator('.kit-list svg').first().waitFor()
+assert.equal(await kit.locator('.kit-list svg').count(),121)
+await kit.getByText('Templates 3').click()
+await kit.getByText('Portfolio V2').waitFor()
+await kit.getByText('Components 81').click()
+const rows=kit.locator('.kit-list button')
+for(let i=0;i<81;i++){
+ const item=rows.nth(i)
+ const label=await item.innerText()
+ await item.click()
+ assert.equal((await kit.locator('h3').textContent()).toLowerCase(),label.toLowerCase())
+ await kit.locator('.kit-source details').filter({hasText:'Copy code'}).first().waitFor({state:'attached'})
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label)
+}
+console.log('81 components opened')
+await kit.locator('input[type=search]').first().fill('solar')
+await kit.getByText('solar system',{exact:true}).first().waitFor()
+await kit.locator('.kit-source details').filter({hasText:'Copy code'}).first().waitFor()
+await kit.getByText('Draft AI prompt').click()
+await p.locator('.nx-hub textarea').waitFor()
+assert.match(await p.locator('.nx-hub textarea').first().inputValue(),/solar system/)
+assert.deepEqual(errors,[])
+console.log('KIT PASS')
+}finally{await browser.close()}
+})()

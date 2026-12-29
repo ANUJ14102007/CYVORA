@@ -1,0 +1,3 @@
+# Deployment
+
+For local use, follow START-HERE.md. To rebuild, use Node 24, npm ci, npm run prepare:local, npm run lint and npm run test:api. The showroom has a separate production build output under dist/play. Keep both applications together. For public hosting, run node deploy/stage.mjs to make a separate folder containing the public build, gateway and shared feed readers. Set the Vercel output directory to public. Do not use the compressed-upload build command with this staged folder. Verify /play/?component=liquid-metal, /legal.html, /api/health and /#/gallery after deployment. The hosted site uses its own gateway and does not expose local providers, database files or credentials.

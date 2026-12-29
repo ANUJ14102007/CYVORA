@@ -1,0 +1,62 @@
+:root{
+ --cv-black:#020408;--cv-navy:#07111f;--cv-cyan:#00f5ff;--cv-mint:#00ff9d;
+ --cv-blue:#2962ff;--cv-purple:#915cff;--cv-white:#e8f1ff;
+ --cv-warning:#ffb020;--cv-critical:#ff365e
+}
+.app-shell .brand{display:inline-flex;align-items:center;gap:8px;line-height:1;white-space:nowrap;color:var(--cv-white)}
+.brand img{display:block;flex:none;filter:drop-shadow(0 0 6px rgba(var(--theme-glow),.32))}
+.cv-word{display:grid;gap:3px;text-align:left;font:750 18px/1 var(--heading);letter-spacing:.14em}
+.cv-credit{display:block;font:500 10px/1.18 var(--heading);letter-spacing:.01em;color:#bfd0e8;text-transform:none}
+.cv-credit b{color:var(--cv-white);background:linear-gradient(100deg,color-mix(in srgb,var(--theme-secondary) 40%,var(--cv-cyan)),var(--cv-white));background-clip:text;-webkit-text-fill-color:transparent}
+.app-shell .site-footer{flex-wrap:wrap;gap:16px}
+.app-shell .site-footer .cv-signoff{display:block;font-size:14px;color:var(--cv-white);text-align:center;line-height:1.6;font-family:var(--heading);letter-spacing:0;text-transform:none}
+.cv-signoff small{display:block;color:#acc3de}
+.cv-loading{display:grid;place-items:center;min-height:96px;pointer-events:none}
+.scene-wrap>.cv-loading{position:absolute;inset:0}
+.onboarding-card{max-height:90dvh;overflow:auto}
+.cv-intro{display:grid;gap:12px;padding:12px 0 20px;background:radial-gradient(ellipse at 18% 40%,rgba(var(--theme-glow),.14),transparent 70%)}
+.cv-intro strong{font:550 15px/1.4 var(--heading);color:var(--cv-white)}
+.cv-intro+.onboarding-icon{display:none}
+.cv-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;position:relative;margin:20px auto 0;width:min(100%,1440px);border-radius:18px;padding:16px 22px;color:var(--cv-white);border:1px solid rgba(var(--theme-glow),.24);box-shadow:inset 0 1px #fff1,0 12px 34px #0002;background:linear-gradient(115deg,rgba(var(--theme-glow),.16),transparent 60%,#ffffff05),var(--cv-navy)}
+:is(.focus-mode,.cinematic-mode) .cv-banner{display:none}
+.cv-product{display:flex;align-items:center;gap:14px;min-width:0;overflow-wrap:anywhere}
+.cv-banner strong,.cv-product strong{display:block;font:650 clamp(18px,2vw,25px)/1.2 var(--heading);letter-spacing:-.035em}
+.cv-product span,.cv-meta{font:500 12px/1.5 var(--heading);color:#c5d9f1}
+.cv-meta{text-align:right}
+.cv-meta .cv-credit{font-size:12px;margin-top:4px}
+.cv-banner p,.cv-product p{margin:3px 0 0;font:400 14px/1.4 var(--heading);color:#a9c1de}
+.cv-symbol{flex:none;width:38px;height:38px;stroke:currentColor;overflow:visible;color:var(--cv-accent,var(--cv-mint))}
+.cv-symbol circle{color:var(--cv-cyan)}
+[data-product=Intelligence],[data-product=Nexus]{--cv-accent:#b59aff}
+[data-product=Trace],[data-product=Verify]{--cv-accent:var(--cv-white)}
+[data-product=Arena]{--cv-accent:#ffcf74}
+[data-product=Studio],[data-product=Labs]{--cv-accent:#a7afff}
+.cy-card .cy-row .cv-symbol{color:var(--cv-accent,var(--cv-mint))}
+@media(max-width:600px){
+ .cv-meta{text-align:left}
+ .cv-banner{padding:14px;gap:8px}
+ .cv-product{gap:10px}
+ .cv-symbol{width:30px;height:30px}
+ .app-shell .site-footer{justify-content:center}
+ .app-shell .navbar .brand img{width:28px;height:28px}
+ .app-shell .navbar .brand{gap:5px}
+ .navbar .cv-word{font-size:16px}
+ .app-shell .navbar{column-gap:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+ [data-motion=full][data-paused=false] :is(.cv-loading,.cv-intro) img{animation:cv-form .55s cubic-bezier(.2,.78,.24,1.2) both}
+ [data-motion=full][data-paused=false] .cv-intro .cv-word{animation:cv-in .36s .24s both}
+ [data-motion=full][data-paused=false] .cv-intro strong{animation:cv-in .35s .42s both}
+ [data-motion=full][data-paused=false] .cv-intro .cv-credit{animation:cv-in .35s .62s both}
+ [data-motion=full][data-paused=false] .cv-visible path{animation:cv-line 1.3s ease-out both}
+ [data-motion=full][data-paused=false] .cv-visible circle{animation:cv-core 2.4s ease-in-out 2}
+ [data-motion=full][data-paused=false] .cv-visible[data-product=Atlas]{animation:cv-turn 12s linear 1}
+ [data-motion=full][data-paused=false] .cv-visible[data-product=Pulse] path{animation:cv-line 2s ease-in-out 3}
+ [data-motion=full][data-paused=false] .brand img{transition:transform .36s cubic-bezier(.2,1.8,.4,1)}
+ [data-motion=full][data-paused=false] .brand:hover img{transform:rotate(-6deg) scale(1.06)}
+}
+@keyframes cv-form{from{clip-path:inset(50%);transform:scale(.62) rotate(-24deg)}to{clip-path:inset(-25%);transform:none}}
+@keyframes cv-in{from{opacity:0;translate:0 4px}to{opacity:1;translate:none}}
+@keyframes cv-line{from{stroke-dasharray:3 100;stroke-dashoffset:12}to{stroke-dasharray:100 0;stroke-dashoffset:0}}
+@keyframes cv-core{50%{opacity:.45;transform:translateY(-1px)}}
+@keyframes cv-turn{to{transform:rotate(360deg)}}
