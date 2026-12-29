@@ -27,6 +27,10 @@ export const categories=[
  ['Cloud security','I want to understand how identities and permissions work across cloud services.']]}
 ];
 export const projects=[
+ {name:'CYVORA by Anuj Goyal',cat:'Cybersecurity',icon:'shield',status:'Live',color:'#75eaff',tech:['React','Three.js','Supabase'],
+ desc:'Explore public security advisories, monitor service health and build interactive 3D scenes.',
+ story:'I built CYVORA around a live advisory feed and a creative studio. Visitors can explore both without signing in.',
+ focus:'Try the Liquid Glass controls on Home, then open Security to explore the latest advisories.',link:'https://cyvora-anuj-goyal.vercel.app/',cta:'Launch CYVORA'},
  {name:'CYVORA · NEXUS 3D',cat:'Cybersecurity',icon:'globe',status:'In development',color:'#42f59a',tech:['Canvas','3D UI','Web Crypto'],
  desc:'An interactive 3D workspace for exploring cybersecurity concepts through motion and visualisation.',
  story:'I started with a creative 3D playground. I’m now using it to explore how a security interface could show connections and events without burying the viewer in text.',
