@@ -1,0 +1,106 @@
+/* No timers per card. The shared observer owns data-in-view. */
+.nx-trace,.nx-head {opacity:0;pointer-events:none}
+.nx-subject {transform-origin:center;transform-box:fill-box}
+[data-art] {--period:calc(var(--cycle) / var(--motion-speed,1))}
+[data-art]:is([data-art=spin],[data-art=spiral],[data-art=tick]) {--ease:linear}
+[data-art]:is([data-art=orbit],[data-art=electron],[data-art=binary],[data-art=field]) .nx-trace {
+ stroke-width:4;stroke-dasharray:.6 99.4
+}
+[data-art=disk] .nx-trace {stroke-dasharray:26 74}
+[data-art=signal] .nx-trace {stroke-dasharray:4 46}
+.fd-simulation .nx-trace {stroke-dasharray:2 23}
+.app-shell[data-paused=true],.app-shell[data-paused=true] *,
+.app-shell[data-paused=true] *::before,.app-shell[data-paused=true] *::after {
+ animation-play-state:paused!important;transition-duration:0s!important
+}
+@media (prefers-reduced-motion:no-preference){
+ /* In the light budget, only the preview being used can move. */
+ .app-shell[data-motion=light][data-icons=true]:not(.tab-hidden,[data-liquid="Static Glass"])
+ :is(.fd-card[data-in-view]:is(:hover,:focus-within,:active),button:is(:hover,:focus-visible,:active) .nx-thumb[data-in-view]) .nx-subject {
+  animation:var(--action) var(--period) var(--ease,ease-in-out) 1
+ }
+ .app-shell[data-motion=full][data-icons=true]:not(.tab-hidden,[data-liquid="Static Glass"]) {
+  & :is(.fd-card,.nx-thumb)[data-in-view] .nx-subject {
+   animation:var(--action) var(--period) var(--ease,ease-in-out) infinite
+  }
+  & :is(.fd-card,.nx-thumb)[data-in-view] :is([data-art=orbit],[data-art=electron],[data-art=disk],[data-art=binary],[data-art=signal],[data-art=field]) .nx-trace,
+  & .nx-thumb[data-in-view]:is([data-art=orbit],[data-art=electron],[data-art=disk],[data-art=binary],[data-art=signal],[data-art=field]) .nx-trace {
+   opacity:.76;animation:art-stream var(--period) linear infinite
+  }
+  & .fd-card[data-in-view] .nx-head {opacity:.85;animation:art-scrub var(--period) ease-in-out infinite}
+  & .fd-card[data-in-view] .fd-art {transition:scale var(--motion-card) cubic-bezier(.25,1.5,.36,1),transform var(--motion-card) ease-out,translate var(--motion-card) ease-out}
+  & .fd-card[data-in-view] .fd-main:is(:hover,:focus-visible,[data-lit]) .fd-art {
+   scale:calc(1 + .036 * var(--hover-level));translate:var(--gl-dx,0px) var(--gl-dy,0px)
+  }
+  & .fd-card[data-in-view] .fd-main:active .fd-art {scale:.96;transition-duration:var(--motion-press)}
+  & .fd-card[data-in-view]:is(:hover,:focus-within,:active,:has([data-lit])) .fd-art .nx-trace,
+  & :is(button,article):is(:hover,:focus-within,:active) .nx-thumb[data-in-view] .nx-trace {
+   opacity:1;stroke:var(--theme-secondary);animation:art-stream calc(2s / var(--motion-speed)) linear infinite
+  }
+  & .fd-card[data-in-view]:is(:hover,:focus-within,:active,:has([data-lit])) .fd-symbol .nx-subject>:last-child {
+   animation:art-ink calc(1.65s / var(--motion-speed)) ease-in-out infinite
+  }
+  & .feature-card[data-in-view] .feature-icon-wrap svg {animation:art-spin calc(20s / var(--motion-speed)) linear infinite}
+  & .feature-card.feature-purple[data-in-view] .feature-icon-wrap svg {animation:art-turn calc(7s / var(--motion-speed)) ease-in-out infinite}
+  & .feature-card.feature-cyan[data-in-view] .feature-icon-wrap svg {animation:art-spark calc(5s / var(--motion-speed)) ease-in-out infinite}
+ }
+ .app-shell[data-motion=full]:not(.tab-hidden) {
+  & .fd-category-tabs button[aria-pressed=true] {animation:art-tab var(--motion-card) ease-out}
+  & :is(.fd-input,.v4 input,.v4 select,.v4 textarea,summary,progress) {transition:box-shadow var(--motion-control),border-color var(--motion-control)}
+  & .fd-input:focus-within {border-color:var(--theme-secondary);box-shadow:inset 0 0 15px rgba(var(--theme-glow),.1)}
+  & .fd-input:focus-within>svg {animation:art-scan var(--motion-page) ease-out}
+  & details[open]>:not(summary) {animation:nx-open var(--motion-menu) ease-out}
+  & .v4 article img {transition:scale var(--motion-card) ease-out}
+  & .v4 article:is(:focus-within,:hover) img {scale:1.025}
+  & :is(select,input,textarea,summary,.v4 article)[data-lit] {
+   border-color:color-mix(in srgb,var(--theme-secondary) 55%,transparent)
+  }
+ }
+}
+@keyframes art-stream {to{stroke-dashoffset:-100}}
+@keyframes art-scrub {50%{translate:58px 0}}
+@keyframes art-ink {50%{stroke:var(--theme-secondary);opacity:.53}}
+@keyframes art-tab {from{box-shadow:inset 0 -2px var(--theme-secondary)}}
+@keyframes art-compass {30%{rotate:16deg}65%{rotate:-9deg}}
+@keyframes art-spin {to{rotate:360deg}}
+@keyframes art-signal {40%{opacity:.72}60%{opacity:1}}
+@keyframes art-tick {50%{rotate:9deg}}
+@keyframes art-split {50%{scale:1.1 .98}}
+@keyframes art-scan {30%{translate:-2px 1px}70%{translate:2px -1px}}
+@keyframes art-spark {45%{scale:.95;opacity:.78}65%{scale:1.08;rotate:5deg}}
+@keyframes art-type {40%,60%{scale:.91 1;opacity:.8}}
+@keyframes art-light {50%{color:var(--theme-secondary);opacity:.79;rotate:3deg}}
+@keyframes art-lift {50%{translate:0 -2px;rotate:2deg}}
+@keyframes art-turn {50%{transform:perspective(170px) rotateY(29deg) rotateX(8deg)}}
+@keyframes art-grow {50%{scale:1.07}}
+@keyframes art-shine {48%{opacity:.78}62%{color:var(--theme-secondary);translate:0 -1px}}
+@keyframes art-tint {33%{color:var(--theme-secondary)}66%{color:var(--theme-primary)}}
+@keyframes art-zoom {45%,60%{scale:.91}}
+@keyframes art-scatter {50%{scale:1.12;opacity:.8}}
+@keyframes art-rise {55%{translate:0 -3px;scale:1 1.05}}
+@keyframes art-blink {47%,57%{scale:1}52%{scale:1 .6}}
+@keyframes art-send {40%{translate:-1px 1px}65%{translate:2px -1px}}
+@keyframes art-playhead {50%{opacity:.74}}
+@keyframes art-sweep {50%{translate:3px 0}}
+@keyframes art-bounce {0%,100%{animation-timing-function:ease-out}40%{translate:0 -3px;animation-timing-function:ease-in}75%{scale:1.06 .94}}
+@keyframes art-pan {25%{translate:2px -1px}75%{translate:-2px 1px}}
+@keyframes art-pulse {50%{opacity:.69;scale:.95}}
+@keyframes art-grab {25%{scale:.94}60%{translate:2px -2px;rotate:6deg}}
+@keyframes art-wave {25%{scale:1 .86}50%{scale:1 1.06}75%{scale:1 .93}}
+@keyframes art-drop {40%{translate:0 -1px}65%{translate:0 2px}}
+@keyframes art-flash {50%{opacity:.72}62%{scale:1.06}}
+@keyframes art-flow {25%{transform:skewX(-4deg) translateX(-2px)}75%{transform:skewX(4deg) translateX(2px)}}
+@keyframes art-lock {50%{scale:1.03}60%{scale:.96 1}}
+@keyframes art-helix {25%{transform:rotateX(46deg) skewX(4deg)}75%{transform:rotateX(-46deg) skewX(-4deg)}}
+@keyframes art-spiral {from{transform:scaleY(.63) rotate(0deg) scaleY(1.59)}to{transform:scaleY(.63) rotate(360deg) scaleY(1.59)}}
+@keyframes art-electron {50%{rotate:5deg}}
+@keyframes art-melt {33%{transform:skew(5deg,3deg) scale(.94,1.05)}66%{transform:skew(-3deg,-6deg) scale(1.06,.95)}}
+@keyframes art-disk {50%{scale:1.025;rotate:1deg}}
+@keyframes art-orbit {50%{rotate:-3deg}}
+@keyframes art-roll {50%{rotate:10deg;translate:0 -2px}}
+@keyframes art-field {50%{scale:1.06 .96}}
+@keyframes art-funnel {33%{transform:skewX(6deg) scaleX(.94)}66%{transform:skewX(-6deg)}}
+@keyframes art-binary {50%{rotate:-6deg;scale:.96}}
+@keyframes art-drift {50%{translate:5px -3px}}
+@keyframes art-spring {32%{translate:3px 0;scale:1.09 .94}48%{translate:-1px 0}62%{translate:.5px 0}}
+@keyframes art-curtain {0%,100%{color:var(--sky)}50%{color:var(--theme-secondary);transform:translateY(-5px) skewX(5deg) scaleY(1.08)}}

@@ -1,0 +1,163 @@
+/* Inherit interpolated color stops. The V3 theme and canvas never read these. */
+@property --lc-a {syntax:'<color>';inherits:true;initial-value:#2563ff}
+@property --lc-b {syntax:'<color>';inherits:true;initial-value:#00e5ff}
+@property --lc-c {syntax:'<color>';inherits:true;initial-value:#8b5cf6}
+.app-shell:is([data-look=liquid-glass],[data-look=liquid-crystal])[data-liquid] {
+  --lc-cast: 1;
+  --lc-hue: var(--lc-c);
+  --lc-shift: 0deg;
+  --lc-band: 49%;
+  --lc-depth: .10;
+  --lc-peak:  calc(var(--gl-light) * var(--gl-luma) * var(--lc-cast) * (1 + var(--audio-light,0)*.55));
+  --lc-power: calc(var(--lc-glow)*.25 + var(--audio-light,0)*.1);
+  --gl-color: color-mix(in srgb,var(--lc-b) 78%,var(--gl-tint));
+  --gl-body: rgb(6 13 29 / var(--glass));
+  --gl-border: color-mix(in srgb,var(--gl-color) calc(var(--gl-edge)*100%),transparent);
+  --lc-shadow: 0 4px 18px color-mix(in srgb,var(--lc-a) calc(100% * var(--lc-power)),transparent);
+  --gl-lip: inset 0 var(--gl-thickness) 1px -1px rgb(235 247 255 / var(--gl-edge)),
+    inset 1px 0 color-mix(in srgb,var(--lc-b) calc(var(--lc-iris)*46%),transparent),
+    inset -1px -1px color-mix(in srgb,var(--lc-hue) calc(var(--lc-iris)*50%),transparent);
+  --gl-shine: linear-gradient(calc(var(--lc-angle) + var(--lc-shift)),
+    color-mix(in srgb,var(--lc-a) calc(var(--lc-depth)*100%),transparent),
+    color-mix(in srgb,var(--lc-b) calc(var(--lc-peak)*49%),transparent) var(--lc-band),
+    transparent calc(var(--lc-band) + 13%),
+    color-mix(in srgb,var(--lc-hue) calc(var(--lc-depth)*94%),transparent)),
+    linear-gradient(164deg,rgb(242 251 255 / calc(var(--lc-peak)*.65)),transparent 22%,transparent 78%,rgb(203 221 255 / calc(var(--lc-peak)*.34)));
+  --lc-fill: linear-gradient(var(--lc-angle),var(--lc-a),var(--lc-b) var(--lc-band),var(--lc-hue));
+  --lc-ice: color-mix(in srgb,var(--lc-b) 32%,#fff);
+  --lc-key: linear-gradient(#030a2470,#030a2470), linear-gradient(var(--lc-angle),
+    color-mix(in srgb,var(--lc-a) 74%,#051137),
+    color-mix(in srgb,var(--lc-hue) 68%,#0a1031));
+  --muted: #c3d1e6;
+  &:is(.dynamic-glass){transition:--lc-a .45s ease,--lc-b .45s ease,--lc-c .45s ease}
+  &[data-liquid="Aurora"] {--lc-band:32%;--lc-shift:35deg;--lc-depth:.14;--lc-cast:1.12}
+  &[data-liquid="Iridescent"] {--lc-band:63%;--lc-depth:.12;--lc-hue:color-mix(in srgb,var(--lc-c),#f9bae8 28%);--lc-cast:1.2}
+  &[data-liquid="Holographic"] {--lc-shift:-45deg;--lc-band:40%;--lc-depth:.135}
+  &[data-liquid="Reactive"] {--lc-depth:.075;--lc-cast:1.15}
+  &[data-liquid="Cinematic"] {--lc-depth:.062;--lc-band:68%;--lc-cast:.72;--gl-body:rgb(4 7 19 / var(--glass))}
+  &[data-liquid="Static Glass"] {--lc-depth:.085}
+  &:is([data-graphics-mode=performance],[data-graphics-mode=battery-saver]) {--lc-depth:.08;--lc-power:0;--lc-cast:.7}
+  &.high-contrast {--lc-depth:0;--lc-peak:0;--gl-body:#05091a;--gl-border:#97afcc;--lc-ice:#fff;--muted:#fff;--lc-key:linear-gradient(#132952,#0b204e)}
+  & :is(.navbar,.controls-panel,.v4,.workspace-bar,.command-palette,.audio-popover,.performance-popover,.creator-dock,.nav-open,.nexus-toast,.onboarding-card,.LiquidGlassDock) {
+    background:var(--gl-shine),var(--gl-body);
+    box-shadow:var(--gl-lip),var(--lc-shadow),0 12px 34px #00041642;
+  }
+  &.compact-glass .navbar {background-color:#060b1def}
+  & :is(.command-palette,.audio-popover,.performance-popover,.onboarding-card,.nav-open,.nexus-toast){background-color:#071021f7}
+  & :is(.workspace-links a[aria-current],.v4 a,.nav-links a:hover,.futuristic-range output,.futuristic-toggle-state) {color:var(--lc-ice)}
+  & .nav-links a::after {background:var(--lc-fill)}
+  & :is(.feature-card,.v4 article,.v4 details,.v4 textarea,.v4 select,.v4 input:not([type=range],[type=checkbox],[type=color]),.command-search,.futuristic-select) {
+    background:var(--gl-shine),#060e21e8;
+    border-color:var(--gl-border);
+    box-shadow:var(--gl-lip);
+  }
+  & :is(.button-primary,.futuristic-primary,button.active,button[aria-pressed=true],.command-option.active,.v4 button.primary) {
+    color:white;
+    background:var(--gl-shine),var(--lc-key);
+    border-color:var(--gl-color);
+    box-shadow:var(--gl-lip),var(--lc-shadow);
+    text-shadow:0 1px 4px #040917;
+  }
+  & :is(.button-primary,.liquid-preview,.creator-dock) {position:relative}
+  & :is(.futuristic-button-sheen,.futuristic-ripple) {display:none}
+  & .v4 .liquid-editor .futuristic-toggle-copy {font-size:12px}
+  & .v4 .liquid-editor .futuristic-range-heading {font-size:12px;color:#d9e5ff}
+  & .v4 .liquid-editor input::placeholder {color:#aebfd7}
+  & .futuristic-button::before {display:none}
+  & .futuristic-button:not(.futuristic-primary,[aria-pressed=true],.active) {background-color:#081229;color:#e2eaff}
+  & :is(.futuristic-toggle-track,input[type=range]) {accent-color:var(--lc-b)}
+  & .futuristic-toggle input:checked ~ .futuristic-toggle-track {
+    border-color:var(--lc-b); background:var(--lc-key); box-shadow:var(--gl-lip),var(--lc-shadow);
+  }
+  & .futuristic-toggle input:checked ~ .futuristic-toggle-track i {background:var(--lc-ice);box-shadow:0 0 8px var(--lc-b)}
+  & .futuristic-range input[type=range] {
+    background:var(--lc-fill) left center / var(--range-progress) 100% no-repeat,#31405a;
+    box-shadow:var(--lc-shadow);
+  }
+  & .futuristic-range input[type=range]::-webkit-slider-thumb {background:var(--lc-ice);box-shadow:var(--gl-lip),0 0 9px var(--lc-b)}
+  & .futuristic-range input[type=range]::-moz-range-thumb {background:var(--lc-ice);box-shadow:var(--gl-lip),0 0 9px var(--lc-b)}
+  & :is(button,.hero-actions a) {transition:scale 120ms cubic-bezier(.22,1.45,.5,1),translate .18s ease-out,border-color .18s,box-shadow .18s}
+  & [data-lit] {
+    --lc-reflection: radial-gradient(ellipse calc(42% + 60% * var(--lc-warp)) 138% at var(--gl-x,50%) var(--gl-y,50%),
+      rgb(246 253 255 / calc(var(--lc-peak)*var(--lc-input))),transparent 68%),
+      linear-gradient(calc(var(--lc-angle) + var(--bend,0deg)),
+      transparent 16%,color-mix(in srgb,var(--lc-b) calc(66% * var(--lc-peak) * var(--lc-input)), transparent) 52%,transparent 76%);
+  }
+  &.dynamic-glass [data-lit]:not(.navbar,.liquid-preview,.futuristic-toggle,[type=range],[type=color],[type=checkbox],.button-primary,.futuristic-primary,[aria-pressed=true],.active) {
+    background-image:var(--lc-reflection),var(--gl-shine);
+    border-color:var(--gl-color);
+  }
+  & :is(.button-primary,.futuristic-primary,[aria-pressed=true],.active)[data-lit] {background-image:var(--lc-reflection),var(--gl-shine),var(--lc-key)}
+  & .navbar[data-lit] {background-image:var(--lc-reflection),var(--gl-shine)}
+  &.dynamic-glass :is(button,.hero-actions a):not(:disabled):is(:focus-visible,[data-lit]) {
+    border-color:color-mix(in srgb,var(--lc-b) 60%,var(--lc-c));
+    box-shadow:var(--gl-lip),var(--lc-shadow),inset 0 -1px var(--lc-hue);
+  }
+  &.dynamic-glass :is(button,.hero-actions a):not(:disabled):active {
+    scale:1;
+  }
+  & .fd :is(.fd-category-tabs,.fd-view-modes) button:is([aria-selected=true],[aria-pressed=true]) {
+    background:var(--lc-reflection,linear-gradient(transparent,transparent)),var(--gl-shine),var(--lc-key);
+    border-color:var(--gl-color);
+    color:white;
+  }
+  & .more-mega button:focus-visible {outline:2px solid var(--lc-ice);outline-offset:-2px}
+  & .liquid-preview[data-lit] {background-image:var(--lc-reflection),var(--gl-shine),var(--lc-key)}
+  & .hero-actions .button-quiet {box-shadow:none}
+  & .futuristic-toggle[data-lit] .futuristic-toggle-track {border-color:var(--gl-color);box-shadow:var(--gl-lip),var(--lc-shadow)}
+  &[data-magnetic=false] :is(.magnetic-button,.futuristic-button) {transform:none!important}
+  & [data-flux]::after {
+    content:""; position:absolute; inset:0 26%; border-radius:inherit; pointer-events:none;
+    opacity:var(--pulse); transform:var(--drift);
+    border-top:1px solid color-mix(in srgb,var(--lc-b) calc(var(--lc-iris)*52%),transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 34%,#000 66%,transparent);
+    background:radial-gradient(ellipse 74% 135% at 43% -8%,color-mix(in srgb,var(--lc-b) calc(var(--lc-peak)*122%),transparent),transparent 70%),
+      radial-gradient(ellipse 52% 110% at 62% 110%,color-mix(in srgb,var(--lc-hue) calc(var(--lc-peak)*96%),transparent),transparent),
+      linear-gradient(calc(var(--lc-angle) + 30deg),transparent 38%,rgb(251 253 255 / calc(var(--lc-peak)*.56)),transparent 64%);
+  }
+  &[data-liquid="Holographic"] :is(.navbar,.liquid-preview,.creator-dock) {
+    background-image:repeating-linear-gradient(0deg,transparent 0 3px,#a3e1ff0b 4px),var(--gl-shine);
+  }
+  &.dynamic-glass :is(.audio-popover,.performance-popover,.nav-open,.command-palette) {transform-origin:top;animation:liquid-open .22s ease-out}
+}
+@keyframes liquid-open {from{opacity:0;scale:.985 .96;translate:0 -4px}}
+.liquid-sparks {position:fixed;inset:0;pointer-events:none;overflow:clip;z-index:9999}
+.liquid-sparks div {position:absolute;inset:0;overflow:hidden;border-radius:8px}
+.liquid-sparks i {position:absolute;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,var(--lc-ice),var(--lc-b) 18%,transparent 72%)}
+.liquid-sparks .liquid-wave {background:radial-gradient(circle,transparent 20%,color-mix(in srgb,var(--lc-b) 44%,transparent) 51%,#fff9 62%,transparent 69%)}
+
+.workspace .v4 .liquid-editor {margin-block:16px;min-width:0}
+.liquid-preview {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  padding:18px 16px;min-height:90px;isolation:isolate;overflow:hidden;
+  background:var(--gl-shine),var(--lc-key);border:1px solid var(--gl-border);
+  border-radius:12px;box-shadow:var(--gl-lip),var(--lc-shadow);
+}
+.workspace .v4 .liquid-preview small {color:var(--lc-ice);margin-bottom:4px}
+.liquid-preview strong {font:600 16px/1.35 var(--heading);color:white}
+.liquid-preview span {display:flex;padding-left:8px}
+.liquid-preview i {width:32px;height:32px;margin-left:-8px;border-radius:50%;background:var(--lc-a);box-shadow:inset 0 1px 2px #ffffff82,0 2px 9px #05091a66}
+.liquid-preview i:nth-child(2){background:var(--lc-b)}
+.liquid-preview i:last-child{background:var(--lc-c)}
+.liquid-pair,.liquid-pickers {display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.liquid-pickers {grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.workspace .v4 .liquid-pickers label {margin:0;min-width:0;font-size:12px;text-transform:capitalize}
+.workspace .v4 .liquid-pickers small {text-transform:uppercase;font-size:clamp(9px,2.65vw,11px)}
+.workspace .v4 .liquid-save input {flex:1 1 130px}
+.workspace .v4 .liquid-editor .futuristic-range {margin:14px 0}
+.workspace .v4 .liquid-editor .futuristic-toggle-copy {flex:1;min-width:0}
+.workspace .v4 .liquid-editor .futuristic-toggle input {min-height:1px;padding:0}
+/* Existing compact toolbar slots fit the original icons. Keep their names accessible. */
+@media (min-width:901px) {
+ .app-shell[data-liquid] .navbar :is(.performance-trigger,.nav-icon-control) .futuristic-button-label {
+   position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+ }
+ .app-shell[data-liquid] .navbar :is(.performance-trigger,.nav-icon-control)>svg {flex-shrink:0}
+}
+@media (max-width:340px){
+ html:has(.app-shell[data-liquid]),body:has(.app-shell[data-liquid]) {min-width:0}
+}
+@media (max-width:380px){
+ .workspace .v4 .liquid-pickers label {font-size:10px}
+ .workspace .v4 .liquid-editor .futuristic-toggle-state {display:none}
+}

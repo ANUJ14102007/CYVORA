@@ -1,0 +1,106 @@
+/* Motion is scoped to the existing controls. The hit box never follows a highlight. */
+.motion-panel .tiles label {display:flex;align-items:center;gap:9px;font-size:13px}
+.motion-panel .tiles input[type=checkbox] {width:18px;height:18px;accent-color:var(--theme-secondary)}
+.motion-preview {height:46px;margin:10px 0;display:grid;place-items:center;background:linear-gradient(90deg,transparent,rgba(var(--theme-glow),.12),transparent)}
+.motion-preview i {width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 25%,white,var(--theme-secondary),var(--theme-primary));box-shadow:0 0 14px rgba(var(--theme-glow),.4)}
+.app-shell .scene-wrap canvas {cursor:grab}
+.app-shell .scene-wrap canvas:active {cursor:grabbing}
+.custom-cursor:is([data-state=text],[data-state=disabled]) {visibility:hidden}
+.custom-cursor[data-state=hover]{width:26px;height:26px;margin:-4px;background:rgba(var(--theme-glow),.1)}
+.custom-cursor:is([data-state=press],[data-state=drag]){width:12px;height:12px;margin:3px;background:var(--theme-secondary)}
+.custom-cursor[data-state=grab]{border-style:dotted}
+.custom-cursor[data-state=loading]{border-top-color:transparent}
+main.app-shell[data-motion] :is(.magnetic-button,.fd-card,.feature-card,.futuristic-button,.nav-links a):is(:hover,:active) {
+ transform:none; translate:none; scale:1
+}
+main.app-shell[data-motion] :is(button,.hero-actions a)[data-lit] {translate:none;scale:1}
+.app-shell:not([data-liquid]) .liquid-sparks {--lc-ice:white;--lc-b:var(--theme-secondary)}
+.app-shell:is(.motion-off,.tab-hidden) .custom-cursor {display:none}
+.app-shell.tab-hidden *,.app-shell.tab-hidden *::before,.app-shell.tab-hidden *::after {animation-play-state:paused!important}
+.app-shell.motion-off :is(button,.fd-card,.ambient,.nav-links a,.v4,.nav-drawer,.more-mega,.feature-card,.button-primary,.feature-icon-wrap,.fd-art,.section-heading,.motion-preview i) {animation:none!important;transition:none!important}
+@media (pointer:coarse){.app-shell .custom-cursor{display:none!important}}
+@media (prefers-reduced-motion:no-preference){
+ .app-shell:not(.motion-off) {
+  & :is(button,a,summary,select,input,textarea):focus-visible {outline:2px solid var(--theme-secondary);outline-offset:2px}
+  & :is(button,.hero-actions a):not(:disabled):active {box-shadow:inset 0 2px 6px #02071991,inset 0 0 0 1px rgba(var(--theme-glow),.52);scale:1}
+  & :is(.futuristic-button-label,.button-primary span,.fd-symbol,button>svg,.feature-icon-wrap,.more-trigger svg,.futuristic-toggle-track i) {
+   transition:translate var(--motion-control) ease-out,scale var(--motion-card) cubic-bezier(.2,1.55,.45,1),transform var(--motion-card) cubic-bezier(.2,1.25,.45,1)
+  }
+  & :is(button,.hero-actions a):active :is(.futuristic-button-label,.fd-symbol,svg,span[aria-hidden=true]) {scale:.96;transition-duration:var(--motion-press)}
+  & .motion-preview[data-in-view] i {animation:nx-float calc(2s / var(--motion-speed)) ease-in-out infinite alternate}
+  & .more-trigger[aria-expanded=true] svg {rotate:180deg}
+  & .nav-open,.nav-drawer:not(:has(.nav-links:not(.nav-open))),.audio-popover,.performance-popover {animation:nx-open var(--motion-menu) ease-out}
+  & .nav-links a::after {transition:transform var(--motion-nav),opacity var(--motion-nav)}
+  & .ambient {transition:translate .45s ease-out}
+  & .v4 {animation:nx-open var(--motion-page) ease-out}
+  & .futuristic-range input,.futuristic-toggle-track,input[type=color],input:focus,select:focus {transition:box-shadow var(--motion-control),border-color var(--motion-control),background-size var(--motion-control)}
+  & :is(input,select,textarea):focus-visible {box-shadow:0 0 12px rgba(var(--theme-glow),.2)}
+ }
+ .app-shell[data-motion=full] {
+  & :is(button,.hero-actions a)[data-lit=mouse]>:is(svg,.feature-icon-wrap,.futuristic-button-sheen,span[aria-hidden=true]) {translate:var(--gl-dx,0px) var(--gl-dy,0px)}
+  & .fd-art {transition:transform var(--motion-card) cubic-bezier(.17,.84,.32,1.14)}
+  &[data-tilt=true] .fd-card[data-in-view] .fd-main:is([data-lit=mouse],:hover,:focus-visible) .fd-art {
+   transform:perspective(620px) translateY(calc(-3px * var(--hover-level))) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))
+  }
+  & .fd-card[data-in-view]:is(:hover,:focus-within,:has(.fd-main[data-lit=mouse])) {box-shadow:var(--lip),var(--gl-dx,0px) 8px 22px rgba(var(--theme-glow),.14)}
+  &[data-scroll=true] :is(.fd-card,.section-heading,.feature-card)[data-in-view] {animation:nx-reveal var(--motion-card) ease-out}
+  &[data-icons=true] .fd-card[data-in-view]:is(:hover,:focus-within,:has(.fd-main[data-lit=mouse])) {
+   & .fd-kind {text-shadow:0 0 10px rgba(var(--theme-glow),.65)}
+  }
+ }
+}
+@keyframes nx-float {from{translate:calc(-70px * var(--motion-intensity)) 3px}to{translate:calc(70px * var(--motion-intensity)) -3px}}
+@keyframes nx-open {from{opacity:.45;translate:0 4px}}
+@keyframes nx-reveal {from{opacity:.75;translate:0 calc(6px * var(--motion-intensity))}}
+
+.app-shell[data-motion=full][data-tilt=true] .feature-card[data-in-view] .feature-icon-wrap {
+ transform:perspective(320px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+}
+.app-shell[data-motion=full] .navbar {transition:background-color var(--motion-nav),box-shadow var(--motion-nav),border-radius var(--motion-nav)}
+.app-shell[data-motion=full].compact-glass .navbar {border-radius:12px;box-shadow:inset 0 1px #ebf9ff17,0 4px 14px #0003}
+.app-shell[data-motion=full]:not([data-liquid]) :is(button,.button-primary,.nav-links a)[data-lit] {
+ border-color:rgba(var(--theme-glow),.6);
+ box-shadow:inset 0 1px #d8eeff24,var(--gl-dx,0px) 3px 14px rgba(var(--theme-glow),.13)
+}
+.app-shell[data-motion=full]:not([data-liquid]) :is(button,.nav-links a)[data-lit]:not(.fd-main,.theme-swatch,.futuristic-primary,.active,[aria-pressed=true]){
+ background-image:radial-gradient(ellipse at var(--gl-x,50%) var(--gl-y,50%),rgba(var(--theme-glow),.16),transparent 70%)
+}
+.app-shell[data-motion=full]:not([data-liquid]) .futuristic-button-sheen {pointer-events:none}
+.app-shell[data-motion=off] .feature-card {opacity:1!important;transform:none!important}
+.app-shell[data-motion=light] .fd-card:hover,.app-shell[data-motion=off] .fd-card:hover {transform:none}
+.app-shell[data-motion=off] .fd-card svg {animation:none!important;transition:none!important}
+.app-shell[data-motion=full] .fd-card:not([data-in-view]) * {animation-play-state:paused!important}
+
+@media (prefers-reduced-motion:no-preference){
+ .app-shell[data-motion=full] .feature-icon-wrap {transition:transform var(--motion-card) ease-out}
+ .app-shell[data-motion=full] .futuristic-toggle-track i {transition:transform var(--motion-card) cubic-bezier(.18,1.4,.36,1)}
+ .app-shell[data-motion=full] input[type=color]:focus-visible {box-shadow:0 0 0 3px var(--theme-secondary),0 0 16px rgba(var(--theme-glow),.3)}
+ .app-shell[data-motion=full] input:user-invalid {outline:1px solid #ff8797}
+ .app-shell[data-motion=full] .fd-main[data-lit=mouse] .fd-kind {color:var(--theme-secondary)}
+}
+.app-shell[data-motion] .fd-main:active .fd-art {scale:.98}
+.app-shell[data-motion] .fd-main .fd-art {transition-property:transform,scale}
+.app-shell.motion-off .fd-main:active .fd-art {scale:1}
+
+/* Only the decorative layer moves. Visibility comes from bindLiquid. */
+.motion-mark {display:inline-flex;vertical-align:middle;pointer-events:none;flex:none}
+.app-shell :is(summary,h2) > .motion-mark {color:var(--theme-secondary)}
+@media (prefers-reduced-motion:no-preference) {
+ .app-shell[data-motion=full][data-icons=true]:not(.tab-hidden,.high-contrast) {
+  & .motion-mark[data-in-view] svg {
+   animation:var(--action) calc(var(--cycle) / var(--motion-speed,1)) ease-in-out infinite;
+   transform-origin:center;
+  }
+  & .feature-blue .motion-mark svg {animation-timing-function:linear}
+  & button:disabled .motion-mark svg {animation:none}
+  & .motion-mark {transition:scale var(--motion-card) cubic-bezier(.18,1.5,.4,1)}
+  & :is(button:enabled,summary):is(:hover,:focus-visible) .motion-mark {scale:calc(1 + .07 * var(--hover-level))}
+  & :is(button:enabled,summary):active .motion-mark {scale:.94}
+ }
+ .app-shell[data-motion]:not([data-motion=off],.high-contrast) {
+  & :where(button:enabled,summary,a[href]) {transition:border-color var(--motion-control),box-shadow var(--motion-control),color var(--motion-control)}
+  & :where(button:enabled,summary,a[href]):is(:hover,:focus-visible) {border-color:var(--gl-border,var(--theme-secondary))}
+  & :where(summary,a[href]):active {box-shadow:inset 0 2px 5px #0004}
+  & details[data-model-tool][open] > p:first-of-type {animation:nx-open var(--motion-menu) ease-out}
+ }
+}

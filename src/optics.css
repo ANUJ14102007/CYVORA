@@ -1,0 +1,100 @@
+/* Material overrides share the interpolated liquid palette. No nested blur layers. */
+.app-shell[data-liquid][data-finish]:not(.high-contrast) {
+ --lens-a:color-mix(in srgb,var(--lc-b) 35%,#fff);
+ --lens-b:color-mix(in srgb,var(--lc-c) 76%,var(--lc-a));
+ --lens-strength:clamp(0,var(--gl-light),.32);
+ --lens-glint:linear-gradient(164deg,rgb(255 255 255 / var(--lens-strength)),transparent 14%,transparent 83%,color-mix(in srgb,var(--lens-b) 8%,transparent));
+ --lens-edge:inset 0 1px color-mix(in srgb,var(--lens-a) calc(100% * var(--gl-edge)),transparent),
+  inset 1px 0 color-mix(in srgb,var(--lc-b) calc(20% * var(--lc-iris)),transparent),
+  inset -1px -1px color-mix(in srgb,var(--lens-b) calc(48% * var(--lc-iris)),transparent),
+  inset 0 calc(-1 * var(--gl-thickness)) 5px #0002;
+ &[data-finish="Clear Glass"] {--lc-depth:.045;--gl-body:rgb(5 14 30 / max(.72,calc(var(--glass) - .1)))}
+ &[data-finish="Frosted Glass"] {--gl-body:rgb(13 22 44 / max(.8,var(--glass)))}
+ &[data-look="liquid-crystal"] {--lc-depth:.125;--lc-shift:19deg;--lc-band:38%}
+ &[data-finish="Liquid Crystal"] {--lc-cast:1.24;--lc-depth:.135;--lc-band:36%;--lc-shift:24deg}
+ &[data-finish="Holographic Glass"] {--lc-hue:color-mix(in srgb,var(--lc-c),#f4d2ff 24%);--lc-band:67%;--lc-shift:-52deg;--lc-depth:.15}
+ &[data-finish="Dark Obsidian Glass"] {--gl-body:rgb(3 6 15 / max(.93,var(--glass)));--lc-depth:.037;--lc-cast:.68}
+ &[data-finish="Aurora Glass"] {--lc-hue:color-mix(in srgb,var(--lc-c),#40ffbd 25%);--lc-shift:46deg;--lc-depth:.16;--lc-band:28%}
+ & :is(.navbar,.nav-open,.audio-popover,.performance-popover,.v4,.command-palette,.nexus-toast,.onboarding-card,.liquid-preview,.creator-dock,.futuristic-select-menu) {
+  background:var(--lens-glint),var(--gl-shine),var(--gl-body);
+  box-shadow:var(--lens-edge),0 9px 24px #01081640;
+ }
+ &.dynamic-glass .navbar .nav-links a[aria-current=page]::after {background:linear-gradient(90deg,transparent,var(--lc-b),var(--lc-c),transparent)}
+ & :is(.fd-card,.feature-card,.v4 article,.v4 details,.fd-input,.fd-pin-dock,.fd-quick) {
+  background:var(--lens-glint),var(--gl-shine),var(--gl-body);
+  box-shadow:var(--lens-edge),0 6px 15px #01061838;
+  border-color:var(--gl-border);
+ }
+ & .fd-card .fd-art {background-image:radial-gradient(ellipse at var(--gl-x,42%) var(--gl-y,30%),color-mix(in srgb,var(--lc-b) 9%,transparent),transparent 70%)}
+ & .fd-card .fd-symbol {color:var(--lens-a);box-shadow:var(--lens-edge)}
+ & :is(button,.hero-actions a):not(.theme-swatch,.fd-main,.range-stepper,.unstyled) {
+  box-shadow:var(--lens-edge),0 3px 9px #01061133;
+  transition:box-shadow var(--motion-control),border-color var(--motion-control),background-color var(--motion-control);
+ }
+ & :is(button,a,summary):focus-visible {outline:2px solid var(--lens-a);outline-offset:3px}
+ & :is(button,a)[aria-busy=true] {cursor:progress}
+ & .futuristic-range input[type=range]::-webkit-slider-thumb {
+  background:radial-gradient(circle at 35% 22%,white 5%,var(--lc-ice) 32%,var(--lc-b) 68%,var(--lc-c));
+  border:1px solid #edfaffaa;
+ }
+ & :is(input[type=color],.theme-swatch)[aria-pressed=true] {outline:2px solid var(--lens-a);outline-offset:2px}
+ & .futuristic-toggle-track i {background-image:var(--lens-glint)}
+ &.dynamic-glass {
+  & :is(button,.hero-actions a,.nav-links a):not(:disabled,.theme-swatch):is([data-lit],:focus-visible){
+   box-shadow:var(--lens-edge),inset 0 -1px var(--lc-b),var(--gl-dx,0px) 4px 14px color-mix(in srgb,var(--lc-a) 16%,transparent);
+   border-color:color-mix(in srgb,var(--lc-b),var(--lc-c));
+  }
+  & :is(button,.hero-actions a):not(:disabled):active {
+   box-shadow:inset 0 3px 8px #0106178a,inset 0 -2px color-mix(in srgb,var(--lc-b) 42%,transparent);
+   transition-duration:100ms;
+  }
+  & .fd-card:has(.fd-main[data-lit]) {border-color:var(--gl-color);box-shadow:var(--lens-edge),0 9px 20px color-mix(in srgb,var(--lc-a) 15%,transparent)}
+ }
+ &[data-motion=light],&[data-motion=off] {--lens-glint:linear-gradient(156deg,#edfaff0e,transparent 26%);--lens-edge:inset 0 1px #def4ff21}
+}
+.optical-control {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.optical-control .futuristic-range {flex:1 1 210px;min-width:0}
+.optical-control .futuristic-range-heading {flex-wrap:wrap}
+.v4 .optical-control>button {min-width:36px;min-height:36px;padding:5px;font-size:17px}
+.app-shell :is(.fd-input,.fd-main,.v4 [data-entry],.section-heading,.controls-panel summary) {scroll-margin-block-start:130px}
+.app-shell[data-trim]:not([data-trim="0"]) .ambient {animation-play-state:paused}
+@media(prefers-reduced-motion:no-preference){
+ .app-shell[data-liquid][data-motion=full]:not(.tab-hidden) {
+  &[data-tilt=true] .fd-card[data-in-view] .fd-main:is(:focus-visible,[data-lit=touch]) .fd-art {transform:perspective(600px) rotateX(2deg) translateY(-2px)}
+  & .fd-card[data-in-view] .fd-main:is(:focus-visible,:hover,[data-lit]) .fd-art>.fd-shape>g {translate:var(--gl-dx,0px) var(--gl-dy,0px)}
+  & .fd-card .fd-art>.fd-shape>g {transition:translate var(--motion-card) cubic-bezier(.16,.86,.28,1.18)}
+  & .fd-grid,.more-mega,.futuristic-select-menu {animation:nx-open var(--motion-menu) cubic-bezier(.16,.8,.28,1.12)}
+  & .ambient-blue {background-image:radial-gradient(ellipse at 44% 47%,color-mix(in srgb,var(--lc-a) 19%,transparent),transparent 67%)}
+  & .ambient-purple {background-image:radial-gradient(ellipse at 56% 40%,color-mix(in srgb,var(--lc-c) 15%,transparent),transparent 68%)}
+ }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+ .app-shell[data-motion=full][data-icons=true]:not(.tab-hidden,[data-liquid="Static Glass"]) .fd-card[data-in-view] {
+  & .nx-beam {transform-origin:27px 20px;animation:optical-beam var(--period) ease-in-out infinite alternate}
+  & .nx-gloss {animation:optical-sweep var(--period) ease-in-out infinite alternate}
+  &[data-feature=paths] .nx-trace {stroke-width:5;stroke-dasharray:1 99}
+  &[data-feature=obj-blackhole] .nx-trace {stroke:var(--theme-secondary);stroke-width:3}
+  &[data-feature=sim-tornado] .nx-seeds {animation:optical-scatter var(--period) ease-in-out infinite}
+  &[data-feature=reactive] .nx-trace {opacity:.7;transform-box:fill-box;transform-origin:center;animation:optical-bars 1.4s ease-in-out infinite alternate}
+ }
+}
+@keyframes optical-beam {from{rotate:-14deg}to{rotate:14deg}}
+@keyframes optical-sweep {from{translate:-4px 3px}to{translate:7px -2px}}
+@keyframes optical-scatter {0%,100%{scale:.58;opacity:.42}58%{scale:1.45;opacity:1}}
+@keyframes optical-bars {from{scale:1 .48}to{scale:1 1.06}}
+
+@media(prefers-reduced-motion:no-preference) {
+ @supports (view-transition-name: nexus-panel) {
+  html:has(main.workspace[data-motion=full]:is([data-graphics-mode=high],[data-graphics-mode=ultra])) {view-transition-name:none}
+  main.workspace[data-motion=full]:is([data-graphics-mode=high],[data-graphics-mode=ultra]) .hero-section>.v4:not(.workspace-bar,.v4 ~ .v4) {view-transition-name:nexus-panel}
+  ::view-transition,::view-transition-group(nexus-panel) {pointer-events:none}
+  ::view-transition-group(nexus-panel) {animation-duration:320ms}
+  ::view-transition-old(nexus-panel) {animation:panel-out 160ms ease-in both}
+  ::view-transition-new(nexus-panel) {animation:panel-in 310ms ease-out both}
+ }
+}
+@keyframes panel-out {to{opacity:0;transform:translateY(-5px)}}
+@keyframes panel-in {from{opacity:0;transform:translateY(7px)}}
+.app-shell[data-liquid] .hero-actions .button-quiet:not([data-lit]):not(:focus-visible) {box-shadow:none;background-image:none}
+.app-shell[data-motion=off] .optical-control * {transition:none}

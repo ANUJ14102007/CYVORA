@@ -1,0 +1,55 @@
+.nx-hub {--hub-light:var(--theme-secondary);min-width:0}
+.nx-hub[data-task=chat] {--hub-light:var(--theme-accent)}
+.nx-hub[data-task=device] {--hub-light:var(--theme-primary)}
+.nx-hub .creator-dock {position:relative;isolation:isolate}
+.nx-hub .creator-dock::before {
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at var(--gl-x,16%) var(--gl-y,8%),color-mix(in srgb,var(--hub-light) 12%,transparent),transparent 68%);
+}
+.workspace .nx-hub label.hub-consent {display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.workspace .nx-hub .hub-consent input {flex:none;width:18px;height:18px;min-height:0;padding:0;accent-color:var(--hub-light)}
+.nx-hub .hub-result {white-space:pre-wrap;overflow-wrap:anywhere}
+.nx-hub :is(article,form,select,textarea,label) {min-width:0;max-width:100%}
+.nx-hub h1 {overflow-wrap:anywhere}
+.workspace .nx-hub select{position:relative;z-index:1;pointer-events:auto;cursor:pointer;width:100%;min-height:44px;color-scheme:dark}
+.workspace .nx-hub select:disabled{cursor:not-allowed}
+.workspace .nx-hub option{background:#07111f;color:#e8f1ff}
+.workspace .nx-hub option:disabled{color:#97a9be}
+.nx-hub .hub-result{max-height:46vh;overflow:auto}
+.voice-panel {container-type:inline-size;overflow-wrap:anywhere}
+.voice-panel button {font:inherit;color:inherit;background:color-mix(in srgb,var(--hub-light) 9%,transparent);border:1px solid color-mix(in srgb,var(--hub-light) 35%,transparent);border-radius:14px;min-height:44px;padding:9px 14px;margin:4px;transition:transform .2s,background .2s}
+.voice-panel button:enabled:hover{background:color-mix(in srgb,var(--hub-light) 24%,transparent)}
+.voice-panel button:active{transform:scale(.97)}
+.voice-panel button:focus-visible{outline:2px solid var(--hub-light)}
+.voice-panel button:disabled{opacity:.5}
+.speech-tools [hidden]{display:none!important}
+.speech-tools pre{white-space:pre-wrap}
+.speech-tools output{display:block;padding:8px;border-left:2px solid var(--hub-light);min-height:24px}
+.speech-tools select,.speech-tools button{max-width:100%}
+.speech-wave{display:flex;align-items:center;height:30px;gap:5px}
+.speech-wave i{background:var(--hub-light);width:4px;height:6px;border-radius:5px}
+@media(prefers-reduced-motion:no-preference){
+.voice-panel:has(.listening) .speech-wave i{animation:voicePulse .7s alternate infinite}
+@keyframes voicePulse{to{transform:scaleY(4)}}
+}
+.voice-panel .nx-orbit {
+ width:min(44%,122px);aspect-ratio:1;margin:26px auto;position:relative;
+ transform:scale(calc(1 + var(--nx-level,0)*.16));border-radius:50%;
+ background:radial-gradient(circle at 32% 19%,#fff9,transparent 18%),radial-gradient(circle at 58% 64%,#074078,#03142d 44%,var(--hub-light) 92%);
+ box-shadow:inset -6px -8px 19px #020819c9,inset 2px 1px 4px #dbffffad,0 0 28px color-mix(in srgb,var(--hub-light) 28%,transparent);
+}
+.voice-panel .nx-orbit.expanded{width:min(65%,248px)}
+.nx-orbit i{position:absolute;inset:-12%;border-radius:50%;border:1px solid var(--hub-light);transform:rotate(32deg) scaleY(.37);box-shadow:0 0 8px var(--hub-light)}
+.nx-orbit i:nth-of-type(2){transform:rotate(-32deg) scaleY(.37)}
+.nx-orbit i:last-child{inset:29%;background:radial-gradient(#fff,var(--hub-light) 20%,transparent 70%);transform:none}
+@media(prefers-reduced-motion:no-preference){
+ .app-shell[data-motion=full]:not(.tab-hidden,.motion-off) .voice-panel:is(:has(.listening),[data-mode=Speaking],[data-mode=Processing]) .nx-orbit i{animation:nxSpin 8s linear infinite}
+ .app-shell .voice-panel .nx-orbit i:nth-of-type(2){animation-direction:reverse}
+ @keyframes nxSpin{to{rotate:360deg}}
+}
+.app-shell:is(.motion-off,.tab-hidden) .speech-wave i{animation:none!important}
+@media(prefers-reduced-motion:reduce){.voice-panel .nx-orbit{transform:none}}
+
+.nx-hub .metal-control details label{display:flex;align-items:center;justify-content:space-between;text-transform:capitalize;gap:8px;flex-wrap:wrap;margin:.45rem 0}
+.nx-hub .metal-control details input{width:7rem;max-width:100%;min-height:20px;padding:0}
+.nx-hub .metal-control details input[type=checkbox]{width:18px}

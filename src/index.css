@@ -1,0 +1,882 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --heading: 'Space Grotesk', Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #e8f1ff;
+  background: #02040d;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: #02040d;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(32, 63, 132, 0.13), transparent 49%),
+    #02040d;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 4px;
+}
+
+::selection {
+  color: #fff;
+  background: rgba(37, 99, 235, 0.68);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ==================================================================
+   CYVORA liquid glass system
+   ================================================================== */
+@property --lg-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes lg-border-spin {
+  to { --lg-angle: 360deg; }
+}
+
+@keyframes cyber-grid-pan {
+  to { background-position: 28px 28px, 28px 28px; }
+}
+
+@keyframes cyber-scan-sweep {
+  0% { transform: translateY(-130%); opacity: 0; }
+  15% { opacity: 0.8; }
+  85% { opacity: 0.35; }
+  100% { transform: translateY(420%); opacity: 0; }
+}
+
+@keyframes hero-badge-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.82); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+.liquid-glass {
+  --lg-x: 50%;
+  --lg-y: 0%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0) 34%),
+    radial-gradient(120% 95% at var(--lg-x) var(--lg-y), rgba(34, 211, 238, 0.1), transparent 50%),
+    rgba(8, 10, 18, 0.55);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -1px 1px rgba(34, 211, 238, 0.06),
+    0 20px 55px rgba(0, 2, 10, 0.45);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: border-color 240ms ease, box-shadow 260ms ease;
+}
+
+/* Animated liquid-mercury ring painted inside the 1px border. */
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--lg-angle),
+    rgba(255, 255, 255, 0.08) 0deg,
+    rgba(34, 211, 224, 0.95) 46deg,
+    rgba(255, 255, 255, 0.24) 92deg,
+    rgba(245, 158, 11, 0.72) 152deg,
+    rgba(255, 255, 255, 0.06) 214deg,
+    rgba(34, 211, 238, 0.85) 292deg,
+    rgba(255, 255, 255, 0.08) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.72;
+  animation: lg-border-spin 9s linear infinite;
+  transition: opacity 240ms ease;
+}
+
+/* Mouse-tracked specular highlight. */
+.liquid-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(ellipse 46% 62% at var(--lg-x) var(--lg-y),
+    rgba(255, 255, 255, 0.24),
+    rgba(34, 211, 238, 0.08) 38%,
+    transparent 68%);
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 280ms ease;
+}
+
+.liquid-glass:hover::before,
+.liquid-glass:focus-visible::before {
+  opacity: 1;
+}
+
+.liquid-glass:hover::after,
+.liquid-glass:focus-visible::after {
+  opacity: 0.9;
+}
+
+/* ---------- Magnetic liquid-glass buttons ---------- */
+
+.app-shell .futuristic-button {
+  transform: translate3d(var(--magnet-x, 0px), var(--magnet-y, 0px), 0);
+  transition:
+    transform 240ms cubic-bezier(0.2, 1.35, 0.4, 1),
+    scale 120ms cubic-bezier(0.22, 1.45, 0.5, 1),
+    translate 180ms ease-out,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+  will-change: transform;
+}
+
+main.app-shell[data-look][data-motion] .hero-actions .futuristic-button.hero-cta {
+  position: relative;
+  min-height: 46px;
+  padding: 0 22px;
+  gap: 9px;
+  overflow: hidden;
+  color: #f2f9ff;
+  font: 600 11px/1 var(--heading);
+  letter-spacing: 0.015em;
+  text-decoration: none;
+  border-radius: 999px;
+  clip-path: none;
+  transform: translate3d(var(--magnet-x, 0px), var(--magnet-y, 0px), 0);
+  transition:
+    transform 260ms cubic-bezier(0.2, 1.4, 0.4, 1),
+    scale 140ms cubic-bezier(0.22, 1.45, 0.5, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease,
+    color 200ms ease;
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.26), 0 14px 34px rgba(0, 2, 10, 0.4);
+}
+
+main.app-shell[data-look][data-motion] .hero-actions .futuristic-button.futuristic-liquid {
+  color: #f6fcff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 40%),
+    radial-gradient(120% 160% at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(34, 211, 238, 0.34), transparent 60%),
+    linear-gradient(112deg, rgba(16, 78, 138, 0.82), rgba(12, 32, 82, 0.8) 58%, rgba(92, 56, 170, 0.78));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.3),
+    0 16px 44px rgba(8, 145, 178, 0.26),
+    0 0 0 1px rgba(34, 211, 224, 0.12);
+}
+
+main.app-shell[data-look][data-motion] .hero-actions .futuristic-button.futuristic-glass {
+  color: #e6f2ff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 42%),
+    radial-gradient(120% 150% at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(34, 211, 238, 0.16), transparent 62%),
+    rgba(8, 10, 18, 0.54);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    0 12px 34px rgba(0, 2, 10, 0.36);
+}
+
+main.app-shell[data-look][data-motion] .hero-actions .futuristic-button.hero-cta:hover {
+  border-color: rgba(34, 211, 224, 0.5);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.32),
+    0 18px 46px rgba(8, 145, 178, 0.3),
+    0 0 26px rgba(34, 211, 224, 0.18);
+}
+
+main.app-shell[data-look][data-motion] .hero-actions .futuristic-button.hero-cta:active {
+  scale: 0.97;
+}
+
+.hero-actions .futuristic-button.hero-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--lg-angle, 0deg),
+    rgba(255, 255, 255, 0.05),
+    rgba(34, 211, 224, 0.9) 80deg,
+    rgba(255, 255, 255, 0.2) 140deg,
+    rgba(245, 158, 11, 0.6) 220deg,
+    rgba(255, 255, 255, 0.05) 320deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.85;
+  animation: lg-border-spin 7s linear infinite;
+}
+
+.hero-cta-arrow {
+  display: inline-block;
+  color: #9ff3ff;
+  font-size: 14px;
+  line-height: 1;
+  transition: transform 220ms cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.futuristic-liquid:hover .hero-cta-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ==================================================================
+   Home flagship hero: full-bleed 3D scene behind floating copy
+   ================================================================== */
+
+.app-shell.home-shell .cyber-hero {
+  display: block;
+  min-height: 690px;
+  padding: 0;
+  overflow: visible;
+}
+
+/* Left + bottom vignette keeps the hero copy crisp over the WebGL scene. */
+.app-shell.home-shell .cyber-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(2, 4, 13, 0.92) 0%, rgba(2, 4, 13, 0.74) 28%, rgba(2, 4, 13, 0.2) 54%, rgba(2, 4, 13, 0) 74%),
+    linear-gradient(180deg, rgba(2, 4, 13, 0.55) 0%, rgba(2, 4, 13, 0) 18%, rgba(2, 4, 13, 0) 74%, #02040d 100%);
+}
+
+.app-shell.home-shell .cyber-hero .hero-copy {
+  position: relative;
+  z-index: 3;
+  max-width: 640px;
+  min-height: 690px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 78px 0 104px 6px;
+}
+
+.app-shell.home-shell .cyber-hero .hero-description {
+  color: #a9b9cf;
+  font-size: 13.5px;
+  text-shadow: 0 1px 14px rgba(2, 4, 13, 0.92);
+}
+
+.app-shell.home-shell .cyber-hero .hero-proof {
+  flex-wrap: wrap;
+  row-gap: 0;
+  margin-top: 30px;
+}
+
+.hero-proof-note {
+  flex-basis: 100%;
+  margin-top: 14px;
+  color: #8296b3;
+  font: 500 8px/1.5 var(--mono);
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Live status badges ---------- */
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 20px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 25px;
+  padding: 0 10px;
+  color: #a9bedd;
+  font: 500 7.5px/1 var(--mono);
+  letter-spacing: 0.13em;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 999px;
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.01)),
+    rgba(8, 10, 18, 0.55);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+
+.hero-badge-live {
+  color: #d9f8ff;
+  border-color: rgba(34, 211, 224, 0.35);
+}
+
+.hero-badge-live i {
+  width: 5px;
+  height: 5px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #22d3e0;
+  box-shadow: 0 0 9px #22d3e0;
+  animation: hero-badge-pulse 1.9s ease-in-out infinite;
+}
+
+.hero-badge-live[data-state='paused'] i,
+.hero-badge-live[data-state='standby'] i {
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+  animation: none;
+}
+
+.hero-badge-live[data-state='reduced'] i {
+  background: #94a3b8;
+  box-shadow: none;
+  animation: none;
+}
+
+.hero-badge-secure svg {
+  color: #22d3e0;
+}
+
+.app-shell.home-shell .cyber-hero .hero-actions {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+/* ---------- Scene layer ---------- */
+
+.app-shell.home-shell .cyber-hero .visual-stage {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  align-self: auto;
+  justify-self: auto;
+  z-index: auto;
+  animation: none;
+  pointer-events: none;
+}
+
+.app-shell.home-shell .cyber-hero .scene-wrap {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 84%, transparent 100%);
+}
+
+.app-shell.home-shell .cyber-hero .scene-wrap::before,
+.app-shell.home-shell .cyber-hero .scene-wrap::after,
+.app-shell.home-shell .cyber-hero .scan-beam,
+.app-shell.home-shell .cyber-hero .scene-label,
+.app-shell.home-shell .cyber-hero .scene-caption {
+  display: none;
+}
+
+.app-shell.home-shell .cyber-hero .scene-wrap canvas {
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.app-shell.home-shell .cyber-hero .scene-topline {
+  position: absolute;
+  z-index: 4;
+  top: 16px;
+  right: 6px;
+  left: auto;
+  display: flex;
+  gap: 14px;
+  padding: 8px 12px;
+  color: #9db2d0;
+  font-size: 7.5px;
+  letter-spacing: 0.13em;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 999px;
+  background: rgba(8, 10, 18, 0.5);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+
+.app-shell.home-shell .cyber-hero .scene-topline span:last-child {
+  color: #9db2d0;
+  font-size: 7.5px;
+}
+
+.app-shell.home-shell .cyber-hero .scene-status {
+  position: absolute;
+  z-index: 4;
+  right: 6px;
+  bottom: 16px;
+  left: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 14px;
+  color: #a3b8d6;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0)),
+    rgba(8, 10, 18, 0.55);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 16px 44px rgba(0, 2, 10, 0.4);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  pointer-events: auto;
+}
+
+.app-shell.home-shell .cyber-hero .scene-tool {
+  border-radius: 8px;
+}
+
+.app-shell.home-shell .cyber-hero .scroll-cue {
+  z-index: 4;
+  bottom: 72px;
+  color: #93a9c8;
+}
+
+.app-shell.home-shell .cyber-hero .scroll-cue span:last-child {
+  animation: scroll-bob 1.7s ease-in-out infinite;
+}
+
+/* ==================================================================
+   Feature cards: LiquidGlass cyber modules
+   ================================================================== */
+
+.feature-reveal {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+}
+
+.feature-reveal > .feature-card {
+  flex: 1;
+  width: 100%;
+}
+
+.feature-card .cyber-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    linear-gradient(var(--card-grid, rgba(34, 211, 224, 0.2)) 1px, transparent 1px),
+    linear-gradient(90deg, var(--card-grid, rgba(34, 211, 224, 0.2)) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 95% 92% at 50% 18%, #000 12%, transparent 82%);
+  mask-image: radial-gradient(ellipse 95% 92% at 50% 18%, #000 12%, transparent 82%);
+  transform: perspective(720px) rotateX(12deg) scale(1.16);
+  transition: opacity 320ms ease;
+}
+
+.feature-card:hover .cyber-grid,
+.feature-card:focus-visible .cyber-grid {
+  opacity: 1;
+  animation: cyber-grid-pan 5s linear infinite;
+}
+
+.feature-card .cyber-scan {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 32%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(to bottom, transparent, var(--card-specular, rgba(34, 211, 224, 0.14)), transparent);
+  transform: translateY(-130%);
+}
+
+.feature-card:hover .cyber-scan,
+.feature-card:focus-visible .cyber-scan {
+  opacity: 1;
+  animation: cyber-scan-sweep 2.8s ease-in-out infinite;
+}
+
+.feature-card > :not(.cyber-grid):not(.cyber-scan) {
+  position: relative;
+  z-index: 1;
+}
+
+.app-shell .feature-card.liquid-glass,
+main.app-shell[data-look][data-motion] .feature-grid .feature-card.liquid-glass {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0) 36%),
+    radial-gradient(120% 95% at var(--lg-x, 50%) var(--lg-y, 0%), var(--card-specular, rgba(34, 211, 224, 0.16)), transparent 54%),
+    rgba(8, 10, 18, 0.55);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -1px 1px rgba(34, 211, 238, 0.05),
+    0 22px 60px rgba(0, 2, 10, 0.48);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  transition: border-color 240ms ease, box-shadow 260ms ease;
+}
+
+.app-shell .feature-card.liquid-glass:hover,
+.app-shell .feature-card.liquid-glass:focus-visible,
+main.app-shell[data-look][data-motion] .feature-grid .feature-card.liquid-glass:hover,
+main.app-shell[data-look][data-motion] .feature-grid .feature-card.liquid-glass:focus-visible {
+  border-color: rgba(255, 255, 255, 0.26);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    0 26px 64px rgba(0, 2, 10, 0.55),
+    0 0 34px var(--card-shadow, rgba(34, 211, 238, 0.12));
+}
+
+.feature-card.feature-cyan.liquid-glass {
+  --card-specular: rgba(34, 211, 224, 0.18);
+  --card-grid: rgba(34, 211, 224, 0.2);
+  --card-shadow: rgba(34, 211, 224, 0.14);
+  --icon-color: #67e8f9;
+}
+
+.feature-card.feature-purple.liquid-glass {
+  --card-specular: rgba(139, 92, 246, 0.2);
+  --card-grid: rgba(167, 139, 250, 0.2);
+  --card-shadow: rgba(139, 92, 246, 0.16);
+  --icon-color: #c4b5fd;
+}
+
+.feature-card.feature-blue.liquid-glass {
+  --card-specular: rgba(59, 130, 246, 0.2);
+  --card-grid: rgba(96, 165, 250, 0.2);
+  --card-shadow: rgba(59, 130, 246, 0.16);
+  --icon-color: #93c5fd;
+}
+
+/* ==================================================================
+   Home hero responsive
+   ================================================================== */
+
+@media (max-width: 900px) {
+  .app-shell.home-shell .cyber-hero {
+    min-height: 790px;
+  }
+
+  .app-shell.home-shell .cyber-hero::before {
+    background:
+      linear-gradient(180deg, rgba(2, 4, 13, 0.94) 0%, rgba(2, 4, 13, 0.78) 32%, rgba(2, 4, 13, 0.14) 60%, rgba(2, 4, 13, 0) 78%, rgba(2, 4, 13, 0.55) 100%),
+      linear-gradient(180deg, transparent 76%, #02040d 100%);
+  }
+
+  .app-shell.home-shell .cyber-hero .hero-copy {
+    max-width: 100%;
+    min-height: 790px;
+    justify-content: flex-start;
+    padding: 52px 0 128px;
+  }
+
+  .app-shell.home-shell .cyber-hero .scene-topline {
+    top: 8px;
+    right: 0;
+    left: 0;
+    justify-content: space-between;
+    padding: 7px 10px;
+    font-size: 7px;
+    border-radius: 999px;
+  }
+
+  .app-shell.home-shell .cyber-hero .scene-status {
+    right: 0;
+    bottom: 8px;
+    left: 0;
+    padding: 8px 11px;
+  }
+
+  .app-shell.home-shell .cyber-hero .scroll-cue {
+    bottom: 62px;
+  }
+}
+
+@media (max-width: 680px) {
+  .app-shell.home-shell .cyber-hero {
+    min-height: 800px;
+  }
+
+  .app-shell.home-shell .cyber-hero .hero-copy {
+    min-height: 800px;
+    padding: 40px 0 128px;
+  }
+
+  .app-shell.home-shell .cyber-hero .hero-badges {
+    margin-top: 16px;
+  }
+
+  .app-shell.home-shell .cyber-hero .hero-description {
+    font-size: 12.5px;
+  }
+
+  .app-shell.home-shell .cyber-hero .hero-proof {
+    margin-top: 22px;
+  }
+
+  .app-shell.home-shell .cyber-hero .scene-topline {
+    gap: 8px;
+    padding: 8px 10px;
+    font-size: 6.5px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .app-shell.home-shell .cyber-hero .scene-topline span:last-child {
+    font-size: 6.5px;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* ==================================================================
+   Home hero: studio live preview, cinematic and focus modes
+   ================================================================== */
+
+@media (min-width: 901px) {
+  .app-shell.home-shell.studio-live .cyber-hero .visual-stage {
+    position: fixed;
+    z-index: 12;
+    inset: auto;
+    top: 50%;
+    left: max(52px, calc(50vw - 610px));
+    width: min(calc(46vw - 78px), 540px);
+    height: auto;
+    margin: 0;
+    padding: 18px;
+    transform: translateY(-50%);
+    animation: none;
+    pointer-events: auto;
+    background:
+      radial-gradient(ellipse at 50% 48%, rgba(var(--theme-glow), 0.15), transparent 70%),
+      rgba(8, 10, 18, 0.72);
+    border: 1px solid rgba(var(--theme-glow), 0.35);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px #01030bb3;
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+  }
+
+  .app-shell.home-shell.studio-live .cyber-hero::before {
+    display: none;
+  }
+
+  .app-shell.home-shell.studio-live .cyber-hero .hero-copy {
+    min-height: 0;
+    padding-bottom: 60px;
+  }
+
+  .app-shell.home-shell.studio-live .cyber-hero .scene-wrap {
+    position: relative;
+    inset: auto;
+    height: min(58vh, 430px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    background:
+      radial-gradient(ellipse at 50% 48%, rgba(var(--theme-glow), 0.18), transparent 72%),
+      rgba(4, 9, 20, 0.55);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .app-shell.home-shell.studio-live .cyber-hero .scene-topline {
+    position: static;
+    display: flex;
+    padding: 0 0 12px;
+    color: #afc3e4;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .app-shell.home-shell.studio-live .cyber-hero .scene-status {
+    position: static;
+    inset: auto;
+    padding: 12px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .app-shell.home-shell.studio-live .cyber-hero .scroll-cue {
+    display: none;
+  }
+}
+
+.app-shell.home-shell.cinematic-mode .cyber-hero,
+.app-shell.home-shell.focus-mode .cyber-hero {
+  width: 100%;
+  min-height: 0;
+  height: 100vh;
+  display: block;
+  padding: 0;
+}
+
+.app-shell.home-shell.cinematic-mode .cyber-hero::before,
+.app-shell.home-shell.focus-mode .cyber-hero::before {
+  display: none;
+}
+
+.app-shell.home-shell.cinematic-mode .cyber-hero .visual-stage,
+.app-shell.home-shell.focus-mode .cyber-hero .visual-stage {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.app-shell.home-shell.cinematic-mode .cyber-hero .visual-stage {
+  animation: cinema-arrive 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.app-shell.home-shell.cinematic-mode .cyber-hero .scene-wrap,
+.app-shell.home-shell.focus-mode .cyber-hero .scene-wrap {
+  position: absolute;
+  inset: 0;
+  height: 100vh;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(var(--theme-glow), 0.14), transparent 64%),
+    #02040d;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.app-shell.home-shell.cinematic-mode .cyber-hero .scene-topline,
+.app-shell.home-shell.focus-mode .cyber-hero .scene-topline {
+  display: none;
+}
+
+.app-shell.home-shell.cinematic-mode .cyber-hero .scene-status,
+.app-shell.home-shell.focus-mode .cyber-hero .scene-status {
+  position: fixed;
+  z-index: 5;
+  right: 28px;
+  bottom: 22px;
+  left: 28px;
+  background: rgba(5, 10, 23, 0.62);
+}
+
+/* ==================================================================
+   Reduced motion, constrained graphics and contrast fallbacks
+   ================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass::before,
+  .feature-card .cyber-grid,
+  .feature-card .cyber-scan,
+  .hero-badge-live i,
+  .hero-actions .futuristic-button.hero-cta::after {
+    animation: none !important;
+  }
+
+  .liquid-glass,
+  .app-shell .futuristic-button,
+  main.app-shell[data-look][data-motion] .hero-actions .futuristic-button.hero-cta {
+    transform: none !important;
+  }
+}
+
+.app-shell.reduce-motion .liquid-glass::before,
+.app-shell.reduce-motion .feature-card:hover .cyber-grid,
+.app-shell.reduce-motion .feature-card:hover .cyber-scan,
+.app-shell.reduce-motion .feature-card:focus-visible .cyber-grid,
+.app-shell.reduce-motion .feature-card:focus-visible .cyber-scan,
+.app-shell.reduce-motion .hero-badge-live i,
+.app-shell.reduce-motion .hero-actions .futuristic-button.hero-cta::after {
+  animation: none !important;
+}
+
+.app-shell.reduce-motion .liquid-glass,
+.app-shell.reduce-motion .futuristic-button {
+  transform: none !important;
+}
+
+.app-shell:is([data-graphics-mode=performance], [data-graphics-mode=battery-saver]) .liquid-glass,
+.app-shell:is([data-graphics-mode=performance], [data-graphics-mode=battery-saver]) .hero-badge,
+.app-shell:is([data-graphics-mode=performance], [data-graphics-mode=battery-saver]) .cyber-hero .scene-topline,
+.app-shell:is([data-graphics-mode=performance], [data-graphics-mode=battery-saver]) .cyber-hero .scene-status,
+.app-shell:is([data-graphics-mode=performance], [data-graphics-mode=battery-saver]) .hero-actions .futuristic-button.hero-cta {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.app-shell.high-contrast .liquid-glass,
+.app-shell.high-contrast .hero-badge {
+  border-color: rgba(241, 245, 255, 0.5);
+}

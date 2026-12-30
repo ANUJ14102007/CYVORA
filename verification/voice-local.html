@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CYVORA speech verification</title>
+<style>:root{color-scheme:dark;font:16px system-ui;background:#080d19;color:#e4f3ff}body{max-width:720px;padding:0 14px}main{background:linear-gradient(145deg,#12233b,#0c1326);border:1px solid #34516e;border-radius:22px}h1{color:#c6f8ff}label:not([hidden]),output{display:block;margin:16px 0}button,select{font:inherit;padding:12px;border:1px solid #4c6e91;background:#182b43;color:#edfaff;border-radius:10px;margin:5px 4px 5px 0}:focus-visible{outline:2px solid #5df5eb}button:disabled{opacity:.5}p{line-height:1.55}pre{white-space:pre-wrap}small{color:#b8cfdf}
+</style><style>
+*{box-sizing:border-box}body{margin:24px auto}main{padding:clamp(14px,4vw,28px);overflow-wrap:anywhere}select,button{max-width:100%;transition:transform .18s,background .2s}button:enabled:hover{background:#215071}button:enabled:active{transform:scale(.97)}#start:enabled{background:#60ebde;color:#071722}output{padding:10px;background:#06132688;border-radius:10px}pre{overflow-wrap:anywhere} @media(prefers-reduced-motion:reduce){*{transition:none}}
+</style><main>
+<h1>CYVORA speech verification</h1>
+<p>Use sample phrases only. CYVORA keeps transcripts on this page until cleared or reloaded. No commands run.</p>
+<label>Test language <select id="locale"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi (India)</option><option value="mixed">Hinglish (experimental)</option><option value="en-US">English (US)</option></select></label>
+<label>Recognition engine <select id="engine"><option value="local">On device only</option><option value="browser">Browser service · may send audio online</option></select></label>
+<p id="engines"></p><small>Local STT backend and cloud STT provider are not configured. Neither receives audio.</small>
+<output id="pack"></output><button id="fallback" hidden>Choose browser service</button>
+<button id="check">Recheck availability</button><button id="install" disabled>Install selected local pack</button><button id="cancelPack" disabled>Stop waiting</button>
+<p id="download"></p>
+<p id="secure"></p><p id="devices"></p><label>Input test microphone<select id="micChoice"><option value="">System default</option></select></label><small>Recognition uses browser settings.</small><output id="signalState"></output><button id="deviceTest">Test input for 5 seconds</button><meter id="level" min="0" max="255" aria-label="Input amplitude"></meter><output id="inputResult" aria-live="polite"></output>
+<p id="permission">Microphone permission unknown</p>
+<p id="phrase"></p>
+<label id="notice" hidden><input id="consent" type="checkbox" autocomplete="off"> I agree to this one sample being processed by my browser’s speech service, which may send audio to its provider online. Internet access may be required.</label>
+<button id="start" disabled>Start microphone</button><button id="stop" disabled>Stop microphone</button><button id="cancel" disabled>Cancel</button>
+<output id="recognitionStats"></output><output id="status" role="status">Checking capabilities…</output>
+Live transcript<output id="live"></output>Final transcript<output id="final"></output>
+<button id="clear">Clear transcripts</button>
+<details><summary>Diagnostic events · no transcript or audio</summary><pre id="evidence"></pre></details>
+<button id="export">Download results JSON</button>
+<p><small>To check the separate English-only app controls, try “Pause animation” in navigation and “Create a rotating blue galaxy” in Create. These require on-device US English.</small></p>
+</main><script type="module">import {mountSpeech} from './voice-local.js';mountSpeech(document.querySelector('main'))</script></html>

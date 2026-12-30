@@ -1,0 +1,38 @@
+--- a/dist/data.js
++++ b/dist/data.js
+@@ -30,7 +30,15 @@
+  {name:'CYVORA by Anuj Goyal',cat:'Cybersecurity',icon:'shield',status:'Live',color:'#75eaff',tech:['React','Three.js','Supabase'],
+  desc:'Explore public security advisories, monitor service health and build interactive 3D scenes.',
+  story:'I built CYVORA around a live advisory feed and a creative studio. Visitors can explore both without signing in.',
+- focus:'Try the Liquid Glass controls on Home, then open Security to explore the latest advisories.',link:'https://cyvora-anuj-goyal.vercel.app/',cta:'Launch CYVORA'},
++ focus:'Try the Liquid Glass controls on Home, then open Security to explore the latest advisories.',link:'https://cyvora-v7-live.vercel.app/',cta:'Launch CYVORA'},
++ {name:'CYVORA Security Overview',cat:'Cybersecurity',icon:'shield',status:'Live',color:'#91e9c0',tech:['Security','Advisories'],
++ desc:'Explore the CYVORA security overview and public advisory information.',
++ story:'This security overview brings public vulnerability information and learning resources together.',
++ focus:'Open the overview to explore its current tools.',link:'https://anuj-goyal-cyvora.vercel.app/',cta:'Open overview'},
++ {name:'CYVORA Workspace',cat:'Cybersecurity',icon:'layers',status:'Live',color:'#8cc8ff',tech:['Workspace','3D','Learning'],
++ desc:'Open the CYVORA workspace for security tools, lessons and interactive scenes.',
++ story:'This workspace brings together security exploration, learning and visual tools.',
++ focus:'Open the workspace to browse its tools.',link:'https://anuj-goyal-cyvora.vercel.app/workspace/cyvora.html',cta:'Open workspace'},
+  {name:'CYVORA · NEXUS 3D',cat:'Cybersecurity',icon:'globe',status:'In development',color:'#42f59a',tech:['Canvas','3D UI','Web Crypto'],
+  desc:'An interactive 3D workspace for exploring cybersecurity concepts through motion and visualisation.',
+  story:'I started with a creative 3D playground. I’m now using it to explore how a security interface could show connections and events without burying the viewer in text.',
+--- a/dist/site.css
++++ b/dist/site.css
+@@ -240,3 +240,16 @@
+ }
+ @media(max-width:365px){.ag-links,.cy-intro nav{font-size:.67rem;gap:.64rem}}
+ @media(prefers-reduced-motion:reduce){.portrait b,#space:before,#space:after{animation:none}}
++
++/* Liquid-metal inspired edge for the CYVORA project links. */
++.project:has(a[href*="cyvora"]) .actions a.btn {
++  border-color: #b2f5e9;
++  background-image: linear-gradient(110deg,#0d2224 5%,#244744 35%,#315c58 49%,#172e30 58%,#071514 90%);
++  background-size: 240% 100%;
++  background-position: 100% 0;
++  color: #f1fffb;
++}
++@media (prefers-reduced-motion: no-preference) {
++  .project:has(a[href*="cyvora"]) .actions a.btn { transition: background-position .5s ease, transform .25s ease, box-shadow .25s ease; }
++  .project:has(a[href*="cyvora"]) .actions a.btn:is(:hover,:focus-visible) { background-position: 0 0; }
++}

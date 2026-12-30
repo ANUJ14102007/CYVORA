@@ -1,0 +1,21 @@
+.cy-grid .trace-board {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background-image: radial-gradient(ellipse at 94% 0%, color-mix(in srgb, currentColor 8%, transparent), transparent 56%);
+}
+.trace-board h2, .trace-board .cy-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+.trace-board .trace-current, .trace-edge {
+  margin-block:14px;
+  border:1px solid color-mix(in srgb,currentColor 22%,transparent);
+  padding:14px;
+  border-radius:18px;
+  background:linear-gradient(125deg,rgba(90,198,255,.09),transparent 74%);
+}
+.trace-board .trace-current input { width:100%; min-height:32px }
+.trace-nodes { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)) }
+.trace-board .trace-nodes button { white-space:normal; height:auto; text-align:start; justify-content:flex-start; padding:12px; overflow-wrap:anywhere }
+.trace-edge { display:grid; gap:12px; align-items:center; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto }
+.trace-edge strong { font-size:.8rem }
+.trace-board select { max-width:100% }
+@media(max-width:720px){.trace-edge {grid-template-columns:minmax(0,1fr)}}

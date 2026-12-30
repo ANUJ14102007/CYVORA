@@ -1,0 +1,34 @@
+.cyber .atlas{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px}
+.atlas nav{grid-column:1/-1}
+.cyber .atlas>section{background:radial-gradient(ellipse at 15% 0,rgba(var(--theme-glow),.14),transparent 45%),linear-gradient(135deg,#091932ed,#080e21f2);box-shadow:inset 0 1px #cafaff42,0 15px 40px #0003}
+.atlas .cy-map{display:block;aspect-ratio:1;height:auto;margin:16px auto;border:1px solid var(--edge);background:radial-gradient(circle,#071635 52%,#166597 62%,#0d234365 66%,#030918 78%),radial-gradient(#badaff66 .6px,transparent 1px) 0 0/27px 27px}
+.atlas summary{padding:11px 0;cursor:pointer;color:var(--mint);font-weight:600}
+.atlas details{border-top:1px solid var(--edge);margin-top:10px}
+.atlas table{width:100%;text-align:left}
+.atlas .at-source{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--edge)}
+.atlas small{color:#bed3ea}
+.atlas .at-record{border:1px solid var(--edge);padding:16px;border-radius:18px;background:linear-gradient(140deg,rgba(var(--theme-glow),.12),#915cff0c)}
+.atlas .at-record h3{font:600 20px/1.35 var(--heading);margin:9px 0}
+.atlas .at-ai{background:#915cff0d;padding:0 10px;border-radius:14px}
+.atlas .at-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.atlas input{width:100%;color-scheme:dark}
+.atlas .cy-row{margin:10px 0}
+.atlas button{font-size:13px}
+.atlas .intel-bars button{padding:2px}
+.atlas button[aria-pressed=true]{background-color:rgba(var(--theme-glow),.19);color:var(--mint)}
+@media(max-width:940px){.cyber .atlas{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:470px){.atlas .at-dates{grid-template-columns:1fr;gap:0}.cyber .atlas>section{padding:14px}.atlas .intel-bars{gap:2px}}
+
+.atlas .at-samples{max-height:180px;overflow:auto;padding:10px;background:#02081260;border-radius:12px}
+.atlas .at-samples small{display:block;padding:5px 0}
+.atlas .at-ai summary svg{vertical-align:middle}
+.atlas details progress{display:block;height:9px;margin:6px 0}
+.atlas .cy-message{overflow-wrap:anywhere}
+.atlas:fullscreen{overflow:auto}
+
+.atlas .at-loading{padding:14px;border-radius:14px;background:linear-gradient(105deg,#16325266,#21dfee22,#604bbe29,#16325266);background-size:220% 100%}
+@media(prefers-reduced-motion:no-preference){
+.atlas .at-loading:not(.at-static){animation:atlasLoad 1.4s ease-in-out 2 alternate}
+.atlas .intel-bars i{transition:height .3s ease}
+}
+@keyframes atlasLoad{to{background-position:100% 0}}
