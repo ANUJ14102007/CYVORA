@@ -13,6 +13,8 @@ export async function inspectCatalog(signal:AbortSignal):Promise<Availability>{
   return parseCatalog(await response.json())
 }
 export async function discoverLocal(signal:AbortSignal):Promise<string[]>{
+  // The hosted gateway cannot discover models on the visitor’s device.
+  if(hosted)return []
   const res=await fetch(studioBase+'/ollama',{...options,signal:AbortSignal.any([signal,AbortSignal.timeout(5500)])})
   if(!res.ok)throw Error(res.status===404?'Restart the updated API.':res.status===429?'Rate limited. Try later.':
     res.status===504?'Local discovery timed out.':'Ollama unavailable. Check the local service.')
