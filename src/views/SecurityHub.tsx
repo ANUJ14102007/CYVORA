@@ -8,6 +8,7 @@ import './cyber.css'
 
 const Reports=lazy(()=>import('./Reports'))
 const Awareness=lazy(()=>import('./Reports').then(m=>({default:m.Awareness})))
+const LearningLab=lazy(()=>import('./LearningLab'))
 const Path=lazy(()=>import('./Path'))
 const Scenario=lazy(()=>import('./Path').then(m=>({default:m.Scenario})))
 const Vault=lazy(()=>import('./Vault'))
@@ -79,7 +80,7 @@ export default function SecurityHub({motion,rich}:Motion){
     {key&&key!=='operations'&&<div className="soc-title"><div className="eyebrow"><span className="eyebrow-line"/> DEFENSIVE SECURITY</div>
     <h1>{titles[key]}</h1></div>}
     <Suspense fallback={<div style={{minHeight:"90svh"}} role="status">Opening workspace…</div>}>
-      {key==="academy"&&<Path/>}{key==="arena"&&<Scenario/>}
+      {key==="academy"&&<><Path/><LearningLab/></>}{key==="arena"&&<Scenario/>}
       {key==="phishing"&&<Inspect/>}
       {key==="verify"&&<Inspect qr/>}
       {key ? <Workspace tool={key} motion={motion} rich={rich}/> :

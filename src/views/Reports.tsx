@@ -1,3 +1,4 @@
+import Incidents from './Incidents'
 import { useState } from 'react'
 import { useSecurityFeed } from '../hooks/useSecurityFeed'
 import { stats } from '../utils/pulse'
@@ -109,6 +110,7 @@ export default function Reports() {
           {view.time ? new Date(view.time).toLocaleString() : 'Waiting for API'}
         </small>
       </header>
+      <Incidents/>
       <h2>Service and learning report</h2>
       <p>
         Includes the last {view.count} retained API events, your device progress

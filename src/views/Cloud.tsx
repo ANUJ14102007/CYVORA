@@ -1,30 +1,8 @@
 import StudioCloud from './StudioCloud'
 import type {Workspace} from '../hooks/useWorkspace'
 import { useState, useEffect } from 'react'
-import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-let connection: Promise<SupabaseClient> | undefined
-function connect() {
-  if (connection) return connection
-  connection = fetch('/cloud.json', { cache: 'no-store' })
-    .then(async (response) => {
-      if (!response.ok) throw Error('Cloud configuration unavailable.')
-      const { url, key } = await response.json()
-      if (!url || !key) throw Error('Cloud configuration incomplete.')
-      return createClient(url, key, {
-        auth: {
-          flowType: 'pkce',
-          storage: sessionStorage,
-          detectSessionInUrl: true,
-          storageKey: 'cyvora-cloud-v7',
-        },
-      })
-    })
-    .catch((error: unknown) => {
-      connection = undefined
-      throw error
-    })
-  return connection
-}
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { connectCloud } from '../utils/cloud'
 const callback = () => location.origin + '/'
 export default function Cloud({w}:{w:Workspace}) {
   const [providers,setProviders]=useState<Record<string,boolean>>({})
@@ -40,9 +18,19 @@ export default function Cloud({w}:{w:Workspace}) {
     [verified, verify] = useState(false)
   useEffect(() => {
     let active = true
-    connect()
+    let unsubscribe: (() => void) | undefined
+    connectCloud()
       .then(async (c) => {
+        if (!active) return
+        const subscription = c.auth.onAuthStateChange((event, session) => {
+          if (!active) return
+          user(session?.user.email || '')
+          if (!session) { verify(false); select(''); image('') }
+          if (event === 'PASSWORD_RECOVERY') say('Recovery link accepted. Set your new password below.')
+        })
+        unsubscribe = () => subscription.data.subscription.unsubscribe()
         const result = await c.auth.getSession()
+        if (result.error) throw result.error
         if (!active) return
         const assurance=await c.auth.mfa.getAuthenticatorAssuranceLevel()
         if(!active)return
@@ -62,6 +50,7 @@ export default function Cloud({w}:{w:Workspace}) {
       })
     return () => {
       active = false
+      unsubscribe?.()
     }
   }, [])
   async function run(action: string) {
@@ -263,7 +252,7 @@ export default function Cloud({w}:{w:Workspace}) {
               {button('registerKey', 'Register passkey')}
               {button('logout', 'Sign out of cloud')}
               <p>
-                Only completed lesson IDs and the save time transfer on request.
+                Learning progress and Studio scenes transfer only on request. Incident records have separate backup controls in Reports.
                 Your vault, messages and files remain separate.
               </p>
               {!verified &&
