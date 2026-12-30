@@ -27,10 +27,10 @@ export const categories=[
  ['Cloud security','I want to understand how identities and permissions work across cloud services.']]}
 ];
 export const projects=[
- {name:'CYVORA by Anuj Goyal',cat:'Cybersecurity',icon:'shield',status:'Live',color:'#75eaff',tech:['React','Three.js','Supabase'],
+ {name:'CYVORA 3D Globe · Featured',cat:'Cybersecurity',icon:'shield',status:'Live',color:'#75eaff',tech:['React','Three.js','Supabase'],
  desc:'Explore public security advisories, monitor service health and build interactive 3D scenes.',
  story:'I built CYVORA around a live advisory feed and a creative studio. Visitors can explore both without signing in.',
- focus:'Try the Liquid Glass controls on Home, then open Security to explore the latest advisories.',link:'https://cyvora-v7-live.vercel.app/',cta:'Launch CYVORA'},
+ focus:'Try the Liquid Glass controls on Home, then open Security to explore the latest advisories.',link:'https://cyvora-anuj-goyal.vercel.app/',cta:'Launch main 3D globe'},
  {name:'CYVORA Security Overview',cat:'Cybersecurity',icon:'shield',status:'Live',color:'#91e9c0',tech:['Security','Advisories'],
  desc:'Explore the CYVORA security overview and public advisory information.',
  story:'This security overview brings public vulnerability information and learning resources together.',

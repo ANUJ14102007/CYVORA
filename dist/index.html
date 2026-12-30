@@ -16,15 +16,7 @@
 <link rel="stylesheet" href="path.css">
   <link rel="stylesheet" href="legal.css">
   <meta name="copyright" content="© 2026 Anuj Goyal. All rights reserved.">
-<style>
-@media(max-width:760px){
-#home .heroactions,#home .ag-links{display:flex;flex-wrap:wrap;max-width:100%;gap:8px;overflow:visible;height:auto}
-#home .heroactions a:first-child{flex:1 0 100%}
-#home .heroactions a.btn{padding-inline:9px;min-width:0;justify-content:center}
-#home .heroactions a:not(:first-child){flex:1 1 auto}
-#home .bio{min-width:0;max-width:100%}
-}
-</style></head>
+</head>
 <body>
 <div class="intro" id="intro" aria-hidden="true">
   <div class="hello">
@@ -58,21 +50,21 @@
           <button type="button" class="portrait" aria-label="Switch to cyber portrait" title="Switch portrait"><img src="assets/posts/anuj.jpg" width="400" height="400" alt="Anuj Goyal" fetchpriority="high"><b></b><span><i data-icon="refresh"></i></span></button>
           <h1>Anuj<br><span>Goyal</span></h1>
         </div>
-        <p class="tagline">CYVORA <span class="glowtext">3D Cyber Globe</span></p>
-        <p class="aboutline">See the Unseen. Secure the Future.</p>
+        <p class="tagline">I build for the web. <span class="glowtext">I think about security.</span></p>
+        <div class="roles"><span><i data-icon="shield"></i>Cybersecurity</span><span><i data-icon="code"></i>Developer</span><span><i data-icon="cap"></i>Student</span></div>
+        <p class="aboutline">I study computer science at IITM College of Engineering, Janakpuri. My team’s AI career platform took second place at CircuitFeed’s Build Anything Hackathon 2026.</p>
         <div class="actions heroactions">
-          <a class="btn primary" href="https://cyvora-v7-live.vercel.app/">Explore CYVORA 3D <i data-icon="arrow"></i></a>
-          <a class="btn" href="https://anuj-goyal-cyvora.vercel.app/">Security Overview</a>
-          <a class="btn" href="https://anuj-goyal-cyvora.vercel.app/workspace/cyvora.html">CYVORA Workspace</a>
+          <a class="btn primary" href="https://cyvora-anuj-goyal.vercel.app/">Launch featured CYVORA 3D globe</a>
+          <a class="btn" href="#cyvora">Explore all three CYVORA sites</a>
+          <a class="btn" href="#projects">View projects</a>
+          <button class="btn terminal-btn" data-terminal><i data-icon="terminal"></i>Inspect system</button>
         </div>
-        <div class="ag-links">
-          <a href="https://www.linkedin.com/in/anuj-goyal-458a61434/" target="_blank" rel="noopener noreferrer"><i data-icon="linkedin"></i>LinkedIn</a>
-          <a href="#projects">All projects</a>
-          <button type="button" data-terminal><i data-icon="terminal"></i>Inspect system</button>
-        <a href="https://github.com/ANUJ14102007" target="_blank" rel="noopener noreferrer"><i data-icon="github"></i>GitHub</a>
-          <a href="#journal">Highlights <i data-icon="arrow"></i></a>
-          <button type="button" data-scene>✧ Aurora</button>
-        </div>
+        <nav class="ag-links cy-home-links" aria-label="Three CYVORA websites">
+          <a href="https://cyvora-anuj-goyal.vercel.app/">① Main 3D Globe · CYVORA ↗</a>
+          <a href="https://anuj-goyal-cyvora.vercel.app/">② Security Overview ↗</a>
+          <a href="https://anuj-goyal-cyvora.vercel.app/workspace/cyvora.html">③ Interactive Workspace ↗</a>
+        </nav>
+
       </div>
       <div id="scene">
         <div id="planet">
@@ -92,13 +84,14 @@
         <button type="button" id="ag-play" aria-pressed="false">Ⅱ &nbsp; Pause lens</button>
       </div>
       <div class="cy-intro">
-        <div class="eyebrow">Featured project &nbsp; / &nbsp; 3D Cyber Globe</div>
+        <div class="eyebrow">Featured project &nbsp; / &nbsp; CYVORA 3D Globe</div>
         <h2 id="cy-title">CYVORA</h2>
         <h3>See the Unseen. <span class="glowtext">Secure the Future.</span></h3>
         <p>How do you tell a real sign‑in page from a convincing fake? I built a cybersecurity workspace where you can practise decisions like this and see why they matter.</p>
         <div class="actions">
-          <a class="btn primary" href="https://cyvora-v7-live.vercel.app/#/security/globe">Open 3D globe <i data-icon="arrow"></i></a>
-          <a class="btn" href="https://cyvora-v7-live.vercel.app/#/studio">3D Studio</a>
+          <a class="btn primary" href="https://cyvora-anuj-goyal.vercel.app/">Open main 3D globe <i data-icon="arrow"></i></a>
+          <a class="btn" href="https://anuj-goyal-cyvora.vercel.app/">Security Overview</a>
+          <a class="btn" href="https://anuj-goyal-cyvora.vercel.app/workspace/cyvora.html">3D Studio</a>
         </div>
         <nav aria-label="CYVORA shortcuts">
           <a href="https://anuj-goyal-cyvora.vercel.app/workspace/cyvora.html#library"><i data-icon="book"></i>Field guide</a><a href="https://anuj-goyal-cyvora.vercel.app/workspace/cyvora.html#path"><i data-icon="network"></i>Skill map</a><a href="https://anuj-goyal-cyvora.vercel.app/workspace/cyvora.html#academy"><i data-icon="book"></i>Academy</a>
