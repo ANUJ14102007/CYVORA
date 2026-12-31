@@ -1,0 +1,1 @@
+import{o as e}from"./value-CsTNGF9k.js";var t=e(queueMicrotask,!1),n=t.schedule,r=t.cancel;export{n,r as t};

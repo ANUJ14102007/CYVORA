@@ -1,0 +1,1 @@
+import{a as e,c as t}from"./index-CUNwdgVc.js";var n=t(e(),1);function r(e){let t=(0,n.useRef)(null);return t.current===null&&(t.current=e()),t.current}var i=typeof window<`u`?n.useLayoutEffect:n.useEffect;export{r as n,i as t};

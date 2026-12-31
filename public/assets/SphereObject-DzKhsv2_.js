@@ -1,0 +1,1 @@
+import{t as e}from"./HolographicSphere-dCkXpbR4.js";import{t}from"./vendor-react-B7vOBIP-.js";var n=t();function r({motion:t,settings:r,theme:i,active:a,quality:o}){return(0,n.jsx)(e,{trim:t?.trim,rim:t?.lighting?t.intensity:0,settings:r,theme:i,active:a,quality:o})}export{r as default};

@@ -1,0 +1,1 @@
+var e=Object.defineProperty,t=(t,n)=>e(t,`name`,{value:n,configurable:!0});function n(e,t){let n=[...e],r=n.indexOf(t);return r!==-1&&n.splice(r,1),n}t(n,`arrayRemove`);function r(e,t,n){return[...e.slice(0,n),t,...e.slice(n)]}t(r,`arrayInsert`);function i(e,t){return!Number.isInteger(t)||t<0?[...e]:e.map((n,r)=>e[(t+r)%e.length])}t(i,`wrapArray`);export{i as n,n as t};

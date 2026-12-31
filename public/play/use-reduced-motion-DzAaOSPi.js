@@ -1,0 +1,1 @@
+import{S as e,b as t,x as n}from"./gestures-BsOG9zL9.js";import{a as r,c as i}from"./index-CUNwdgVc.js";var a=i(r(),1);function o(){!n.current&&t();let[r]=(0,a.useState)(e.current);return r}export{o as t};

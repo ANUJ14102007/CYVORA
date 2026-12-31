@@ -1,0 +1,16 @@
+{
+  "name": "CYVORA",
+  "short_name": "CYVORA",
+  "description": "AI-Powered Cybersecurity & Real-Time Intelligence",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020408",
+  "theme_color": "#07111F",
+  "icons": [
+    {
+      "src": "/cyvora-mobile.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

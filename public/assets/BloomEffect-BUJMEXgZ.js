@@ -1,0 +1,1 @@
+import{n as e,t}from"./vendor-postprocessing-DpB578Nz.js";import{t as n}from"./vendor-react-B7vOBIP-.js";var r=n();function i(){return(0,r.jsx)(e,{multisampling:0,children:(0,r.jsx)(t,{intensity:.32,luminanceThreshold:.72,luminanceSmoothing:.22,mipmapBlur:!0})})}export{i as default};
