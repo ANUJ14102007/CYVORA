@@ -49,7 +49,7 @@ export default function StudioCloud({client,w}:{client:SupabaseClient;w:Workspac
    if(r.error)throw r.error
    list(r.data)
    say((action==='backup'?'Saved. ':action==='delete'?'Deleted. ':'')+r.data.length+' recent snapshots')
-  }catch(e){say(e instanceof Error?e.message:'Transfer unavailable. Verify MFA and connectivity.')}
+  }catch(e){say(e && typeof e==='object' && 'message' in e && typeof e.message==='string'?e.message:'Transfer unavailable. Verify MFA and connectivity.')}
   finally{wait(false)}
  }
  return <fieldset disabled={busy}><legend>Studio cloud sync</legend>

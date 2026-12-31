@@ -196,7 +196,7 @@ export default function Cloud({w}:{w:Workspace}) {
       say('Done. Cloud progress requires a verified second factor.')
     } catch (e) {
       say(
-        e instanceof Error
+        e && typeof e === 'object' && 'message' in e && typeof e.message === 'string'
           ? e.message
           : 'Action failed. Check connection and provider configuration.',
       )
