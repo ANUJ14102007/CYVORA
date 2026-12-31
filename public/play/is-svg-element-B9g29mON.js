@@ -1,0 +1,1 @@
+import{A as e}from"./use-isomorphic-effect-CHLuUxEL.js";function t(t){return e(t)&&`ownerSVGElement`in t}export{t};

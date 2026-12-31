@@ -1,0 +1,1 @@
+import{s as e}from"./value-BigE9NXb.js";var t=e(queueMicrotask,!1),n=t.schedule,r=t.cancel;export{n,r as t};

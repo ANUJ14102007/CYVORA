@@ -1,0 +1,1 @@
+import{n,t}from"./vendor-postprocessing-B6MnNA4-.js";import{t as e}from"./vendor-react-hTeKhK4s.js";var r=e();function i(){return r.jsx(n,{multisampling:0,children:r.jsx(t,{intensity:.32,luminanceThreshold:.72,luminanceSmoothing:.22,mipmapBlur:!0})})}export{i as default};

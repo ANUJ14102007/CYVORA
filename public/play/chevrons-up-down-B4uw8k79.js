@@ -1,0 +1,1 @@
+import{t}from"./createLucideIcon-SzrhG3xB.js";var e={name:`chevrons-up-down`,size:24,node:[[`path`,{d:`m7 15 5 5 5-5`,key:`1hf1tw`}],[`path`,{d:`m7 9 5-5 5 5`,key:`sgt6xg`}]]};e.node;var n=t(e);export{n as t};

@@ -1,0 +1,1 @@
+import{a,o,s as n}from"./proxy-CICVDNYz.js";import{a as r,c as i}from"./index-BEYOFpp9.js";var e=i(r(),1);function t(){!o.current&&a();let[r]=e.useState(n.current);return r}export{t};
