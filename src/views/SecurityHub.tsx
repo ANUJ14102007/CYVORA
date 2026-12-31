@@ -8,6 +8,7 @@ import './cyber.css'
 
 const Reports=lazy(()=>import('./Reports'))
 const Awareness=lazy(()=>import('./Reports').then(m=>({default:m.Awareness})))
+const Blueprint=lazy(()=>import('./Blueprint'))
 const LearningLab=lazy(()=>import('./LearningLab'))
 const Path=lazy(()=>import('./Path'))
 const Scenario=lazy(()=>import('./Path').then(m=>({default:m.Scenario})))
@@ -53,7 +54,7 @@ function Workspace({tool,motion,rich}:Motion & {tool:SecurityKey}){
     case 'sentinel': return <Sentinel motion={motion} rich={rich}/>
     case 'cortex': return <><Cortex/><Practice tool="cortex"/></>
     case 'vault': return <><Vault/><Practice tool="vault"/></>
-    case 'labs': return <Practice key={tool} tool={tool}/>
+    case 'labs': return <><Blueprint/><Practice key={tool} tool={tool}/></>
   }
 }
 
