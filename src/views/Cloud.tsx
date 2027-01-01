@@ -15,6 +15,7 @@ export default function Cloud({w}:{w:Workspace}) {
     [code, setCode] = useState(''),
     [factor, select] = useState(''),
     [qr, image] = useState(''),
+    [setupKey, setSetupKey] = useState(''),
     [verified, verify] = useState(false)
   useEffect(() => {
     let active = true
@@ -25,7 +26,7 @@ export default function Cloud({w}:{w:Workspace}) {
         const subscription = c.auth.onAuthStateChange((event, session) => {
           if (!active) return
           user(session?.user.email || '')
-          if (!session) { verify(false); select(''); image('') }
+          if (!session) { verify(false); select(''); image(''); setSetupKey(''); setCode('') }
           if (event === 'PASSWORD_RECOVERY') say('Recovery link accepted. Set your new password below.')
         })
         unsubscribe = () => subscription.data.subscription.unsubscribe()
@@ -104,7 +105,7 @@ export default function Cloud({w}:{w:Workspace}) {
         if (r.error) throw r.error
         user('')
         select('')
-        image('')
+        image(''); setSetupKey(''); setCode('')
         verify(false)
         say('Signed out.')
         return
@@ -116,19 +117,25 @@ export default function Cloud({w}:{w:Workspace}) {
           say('Enter the current authenticator code.')
           return
         }
+        // Only discard unfinished enrollments; never remove a verified authenticator.
+        for (const pending of r.data.all.filter(f => f.factor_type === 'totp' && f.status === 'unverified')) {
+          const removed = await auth.mfa.unenroll({ factorId: pending.id })
+          if (removed.error) throw removed.error
+        }
         const add = await auth.mfa.enroll({
           factorType: 'totp',
           issuer: 'CYVORA',
         })
         if (add.error) throw add.error
         image(add.data.totp.qr_code)
+        setSetupKey(add.data.totp.secret)
         select(add.data.id)
         say('Scan the QR with your authenticator. Keep the setup private.')
         return
       } else if (action === 'verify') {
         const r = await auth.mfa.challengeAndVerify({ factorId: factor, code })
         if (r.error) throw r.error
-        image('')
+        image(''); setSetupKey(''); setCode('')
         select('')
       } else if (['upload', 'restore', 'remove'].includes(action)) {
         const u = await auth.getUser()
@@ -259,7 +266,17 @@ export default function Cloud({w}:{w:Workspace}) {
                 !factor &&
                 button('setup', 'Set up or verify authenticator')}
               {qr && (
-                <img width="180" src={qr} alt="Authenticator enrollment QR" />
+                <div>
+                  <img width="256" height="256" style={{background:'#fff',padding:16,maxWidth:'100%',height:'auto',boxSizing:'border-box'}} src={qr} alt="Authenticator enrollment QR" />
+                  {setupKey && <details>
+                    <summary>Can’t scan? Enter setup key manually</summary>
+                    <p>In your authenticator, choose Enter a setup key. Account name: CYVORA. Key type: Time based.</p>
+                    <label>Setup key (private)
+                      <input readOnly value={setupKey} autoComplete="off" spellCheck={false} onFocus={e=>e.currentTarget.select()} />
+                    </label>
+                    <p>Keep this key private. Enter the six-digit code below to finish setup.</p>
+                  </details>}
+                </div>
               )}
               {factor && (
                 <>
