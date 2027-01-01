@@ -1,3 +1,4 @@
+import {monitoring} from '../lib/monitoring.js'
 import {gpt} from '../lib/gpt.js'
 import {intelligence,enrichment,updates} from '../lib/server/intel.js'
 const intel=intelligence()
@@ -7,6 +8,7 @@ export default async function gateway(req,res){
  const route=req.query.route
  if(route==='providers'||route==='inference')return gpt(req,res)
  if(req.method!=='GET')return res.status(405).end()
+ if(route==='monitoring')return res.json(await monitoring())
  if(route==='health')return res.json({uptimeMs:Math.floor(process.uptime()*1000)})
  if(route==='runtime'){
  const {rss,heapUsed}=process.memoryUsage()

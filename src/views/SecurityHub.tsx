@@ -1,3 +1,4 @@
+const SiteMonitor=lazy(()=>import('./SiteMonitor'))
 import './prism.css'
 const Cortex=lazy(()=>import('./Pulse').then(m=>({default:m.Cortex})))
 import {lazy, Suspense, useLayoutEffect, useRef, useState, useSyncExternalStore} from 'react'
@@ -46,7 +47,7 @@ function Workspace({tool,motion,rich}:Motion & {tool:SecurityKey}){
     case 'reports':return <Reports/>
     case 'awareness':return <Awareness/>
     case 'intel': return <Intel/>
-    case 'operations': return <Center/>
+    case 'operations': return <><SiteMonitor/><Center/></>
     case 'phishing': return <Guard motion={motion} rich={rich}/>
     case 'forensics': case 'verify': return <Forensics key={tool} verify={tool==='verify'}/>
     case 'academy': case 'shield': return <Protection key={tool} academy={tool==='academy'}/>

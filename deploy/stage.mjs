@@ -12,3 +12,5 @@ copyFileSync('deploy/vercel.json',join(dir,'vercel.json'))
 writeFileSync(join(dir,'package.json'),JSON.stringify({private:true,type:'module'}))
 cpSync('dist',join(dir,'public'),{recursive:true,filter:file=>!file.endsWith('.gz')||file.endsWith('traineddata.gz')})
 console.log(dir)
+
+copyFileSync('deploy/monitoring.js',join(dir,'lib/monitoring.js'))
