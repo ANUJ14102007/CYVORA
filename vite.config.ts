@@ -4,6 +4,8 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  // The Gallery has its own build config; archived sites are not Vite entry points.
+  optimizeDeps: { entries: ['index.html'] },
   build: {
     rolldownOptions: {
       output: {

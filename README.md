@@ -35,14 +35,14 @@ Existing hosted websites may run older commits than this repository.
 | Creative Studio | Scene editing, animation, saved projects and configuration transfer |
 | Appearance | Liquid Glass palettes, finishes, backgrounds, motion settings and Liquid Metal controls |
 | Gallery | Component previews, animated icons, blocks, registry source, templates and saved scenes |
-| Accounts | Supabase sign-in UI, MFA and manual Academy/Studio cloud transfer code |
-| Additional source | Next.js incident board, record history, reports, learning, monitoring, assistant and voice pages |
+| Accounts | Supabase sign-in, MFA, Studio snapshots, incident sync and combined Academy/scenario/guide sync with conflict checks |
+| Combined workflows | Native incident board/history/reports, decision scenarios, multilingual guides, blueprint, website monitor and timezone handoff |
 
 ## Current readiness
 
 The three sites' sources are collected here. Their complete feature sets are still being merged into one runtime. The additional Next.js application is preserved under source-sites and is not automatically served by the root Vite application.
 
-Google OAuth configuration, complete real-user login and cross-device cloud restore tests remain pending. The last provider verification recorded GitHub/email enabled, Google disabled and GPT missing its production key. Credentials belong in provider dashboards.
+Google OAuth configuration, complete real-user login and cross-device cloud restore tests remain pending. The last provider verification recorded GitHub/email enabled, Google disabled and GPT reporting blocked access. Credentials belong in provider dashboards.
 
 The VengeanceUI catalog contains 81 components, 134 blocks, 121 icons and 109 other registry entries plus three template links. Preview availability is distinct from integration into a real CYVORA action.
 
@@ -60,11 +60,11 @@ For frontend development use `npm run dev`. Read SOURCE-RELEASE.md for backend a
 
 ## Verification
 
-Previous root builds and targeted browser checks passed. Recent checks covered Gallery shader containment, desktop/mobile-emulated navigation and reduced motion. TypeScript and a focused duplicate-name cloud merge check passed for the latest sync change. Full combined-site acceptance and physical-device testing remain open. See PHASE-STATUS.md for scope and limitations.
+Root production build, TypeScript, lint, 51 API tests and 360 registry dispatch checks passed. Combined-learning unit and database-policy checks passed. Targeted desktop/mobile emulation covers incidents and learning persistence; handoff conversion and Vengeance workflow icons have dedicated tests. Full combined-site acceptance and physical-device testing remain open. See PHASE-STATUS.md for scope and limitations.
 
 ## Publication
 
-This update publishes source on main. Vercel Git deployment is disabled in vercel.json. It does not create a GitHub Pages hosting deployment. The original submission archive remains available.
+Source is published on main and production deployment is authorized. Automatic Vercel Git deployment remains disabled; explicit releases use the connected Vercel project. This is not GitHub Pages hosting. See COMBINED-WEBSITE.md and the latest PROJECT_PROGRESS.md checkpoint.
 
 ## Licenses and contact
 

@@ -1,3 +1,4 @@
+import HandoffClock from './HandoffClock'
 import AtlasLearning from './AtlasLearning'
 import {useState,useEffect,useMemo,useRef} from 'react'
 import {atlas,type Country} from '../utils/atlas'
@@ -138,7 +139,7 @@ export default function CyberGlobe({motion,rich}:{motion:boolean;rich:boolean}){
     {mode==='Local telemetry'?<LocalTimeline motion={motion} onTime={time}/>:
       mode==='Simulation'?<><small>SIMULATION · Fictional exercise</small><h2>Compare two locations</h2>
       <p>Select a country, set the route origin and select another country. This connection illustrates geography only. Neither endpoint represents an attacker.</p>
-      <AtlasLearning simulation replay={()=>{engine.current?.reset();pick(undefined);link(undefined);filter('');findCountry('');scale(1);rotate(false)}}/>
+      <HandoffClock/><AtlasLearning simulation replay={()=>{engine.current?.reset();pick(undefined);link(undefined);filter('');findCountry('');scale(1);rotate(false)}}/>
       <details><summary>Can an advisory identify an attack origin?</summary><p>No. A public listing alone provides no location evidence. Leave the observation unmapped.</p></details></>:
       <AtlasDesk key={mode} mode={mode} onTime={time} motion={motion}/>}
     </section></div>

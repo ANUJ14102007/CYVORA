@@ -1,0 +1,7 @@
+.workflow-action svg { --move: 0; flex-shrink: 0; }
+.workflow-action svg * { transition: transform .35s ease, stroke-dashoffset .35s ease, opacity .2s ease; }
+.workflow-action:enabled:focus-visible svg, .workflow-action:enabled:active svg { --move: 1; }
+@media (hover: hover) { .workflow-action:enabled:hover svg { --move: 1; } }
+.reduce-motion .workflow-action svg, .motion-off .workflow-action svg { --move: 0 !important; }
+.reduce-motion .workflow-action svg *, .motion-off .workflow-action svg * { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .workflow-action svg { --move: 0 !important; } .workflow-action svg * { transition: none !important; } }

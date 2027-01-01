@@ -674,3 +674,20 @@ Moved the MetalAction button styles into its own stylesheet so Gallery and AI Hu
 
 ## Navigation icon integration — 29 December 2026
 Integrated six VengeanceUI icon adaptations into the real Settings button and five Home glass-dock destinations. Files: src/components/Navbar.tsx, src/views/StyleDeck.tsx, src/kit/navigation-icons.js, src/kit/navigation-icons.d.ts, src/kit/finish.css. Existing destination actions and the separate Gallery were preserved. Motion follows reduced-motion, application motion controls, hidden-tab and battery-saver settings. No dependency changes. Production build passed. Chromium at 1366 and emulated 390 CSS pixels checked icons and Gallery navigation by click/tap. Keyboard focus motion and reduced-motion static behavior passed at 1366. An initial test assumed all icons used the same internal state attribute; the test was corrected to check rendered SVGs. Physical-device and remaining VengeanceUI integrations remain open.
+
+
+## 2027-01-01 | Combined learning, Atlas handoff and workflow integration
+
+Current user scope authorizes merge, main-branch publication and production deployment; older no-deploy notes are superseded.
+
+- Started from remote main f2fa75f5503aa09ecd325b3245acbbe32aa077d0; preserved its MFA setup-key, Studio error and hosted-model discovery fixes.
+- Added src/utils/learningSync.ts, src/views/LearningCloud.tsx and deploy/learning.sql. The Supabase migration cyvora_combined_learning_sync succeeded. Owner/AAL2 policies verified; stale revision writes blocked by the client compare-and-swap filter. Local merge preserves progress and rejects conflicting scenario answers; export/import and rollback protect device data.
+- Added HandoffClock.tsx to CyberGlobe Simulation; browser testing caught datetime input updates not reaching rendered output. Changed to input-event handling and verified winter 07:00, summer 08:00 for 12:00 UTC in Washington, plus invalid input.
+- Added WorkflowButton.tsx/css and a ten-icon VengeanceUI subset to actual Cloud, LearningCloud and Incidents actions. No new animation loop or WebGL canvas. Gallery retained.
+- Corrected Vite dependency scanning to index.html so the separate showroom/source snapshot is not scanned as app entries. Root ESLint now excludes the archived Next.js source, whose rules differ from Vite; this is not a claim that the archived app passed its own checks.
+- Checks: TypeScript/lint; production build; 51 API tests; 360 registry dispatch checks; four learning-sync tests; isolated PostgreSQL owner/MFA/anonymous/malformed/CAS tests. Existing incidents-browser suite passed at 390 and 1366 pixels. Handoff clock manually tested through shared browser.
+- Files also changed: Cloud.tsx, LearningLab.tsx, Incidents.tsx, CyberGlobe.tsx, vite.config.ts, eslint.config.js, qa/learning-sync.mjs, qa/learning-db.mjs, qa/merge-browser.cjs, README.md, COMBINED-WEBSITE.md, VENGEANCEUI-STATUS.md and NEXT_STEPS.md.
+- External limits: Google remains disabled in public auth settings; shared Supabase dashboard showed sign-in. Real user OAuth/cloud cross-device testing remains unverified. Production OpenAI catalog reports blocked. No real inference success claimed.
+- Full three-site action parity, all VengeanceUI production integrations and all 34-phase acceptance are incomplete. No completion percentage is asserted without a complete acceptance denominator.
+- Local Vite test server: port 3000. No dependency versions changed. Next safe action: finish provider dashboard setup after shared login, run authenticated acceptance and reconcile remaining source action parity.
+

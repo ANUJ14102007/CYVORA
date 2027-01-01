@@ -1,3 +1,17 @@
+# Current continuation — 2027-01-01
+
+The latest user authorizes production deployment of CYVORA and portfolio. Historical no-deploy instructions below are superseded.
+
+Current code and acceptance: COMBINED-WEBSITE.md and the latest PROJECT_PROGRESS.md checkpoint. Reuse passing tests; rerun only affected checks.
+
+1. Resume the shared Supabase provider page after the user signs in there. Google is still disabled; configure OAuth with the correct project callback and production origins. Never put secrets into source/chat.
+2. Verify actual Google/GitHub login, MFA and combined learning/Studio/incident transfers across accounts/devices. PostgreSQL policy tests are not real-user acceptance.
+3. Complete source action parity and remaining VengeanceUI native workflows without changing the home globe/theme or removing Gallery.
+4. Check OpenAI provider configuration/allowance; current catalog says blocked. Do not claim real GPT works until an authorized inference succeeds.
+5. Continue 34-phase acceptance, including physical speech and target-hardware measurements.
+
+## Historical handovers
+
 Current local version 7.2. See RELEASE.md for the current gap list. Older instructions below are historical.
 
 ## 21 December 2026 | Phase 06 authorized and started

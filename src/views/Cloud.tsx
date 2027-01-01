@@ -1,3 +1,5 @@
+import WorkflowButton from '../components/WorkflowButton'
+import LearningCloud from './LearningCloud'
 import StudioCloud from './StudioCloud'
 import type {Workspace} from '../hooks/useWorkspace'
 import { useState, useEffect } from 'react'
@@ -214,9 +216,9 @@ export default function Cloud({w}:{w:Workspace}) {
     }
   }
   const button = (action: string, label: string) => (
-    <button type="button" disabled={busy} onClick={() => void run(action)}>
+    <WorkflowButton symbol={action==='logout'?'log-out':action==='upload'?'upload':action==='restore'?'download':['setup','verify','key','registerKey'].includes(action)?'key':'log-in'} disabled={busy} onClick={() => void run(action)}>
       {label}
-    </button>
+    </WorkflowButton>
   )
   return (
     <div className="prism">
@@ -297,7 +299,7 @@ export default function Cloud({w}:{w:Workspace}) {
                   {button('upload', 'Back up learning')}
                   {button('restore', 'Restore learning')}
                   {button('remove', 'Delete learning snapshot')}
-                  <StudioCloud key={account} client={client} w={w}/>
+                  <LearningCloud key={account+'-learning'} client={client}/><StudioCloud key={account} client={client} w={w}/>
                 </>
               )}
             </>

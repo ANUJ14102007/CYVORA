@@ -8,6 +8,8 @@ Inventory snapshot from CYVORA src/kit/list.json on the published release. Names
 - Home includes palette, finish, motion, intensity and background controls. These are CYVORA features and are not proof that every upstream component is integrated.
 - The design studio exposes source, documentation and previews for entries. A preview does not establish integration into a production workflow.
 
+- Ten additional VengeanceUI/Lucide icon adaptations support real account, learning-sync and incident-backup controls through WorkflowButton. The Gallery is retained. This does not mean every catalog item is a production workflow.
+
 ## Inventory and status
 
 - Components: 81 entries with showroom previews.

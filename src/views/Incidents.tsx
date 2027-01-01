@@ -1,3 +1,4 @@
+import WorkflowButton from '../components/WorkflowButton'
 import { useState } from 'react'
 import { connectCloud } from '../utils/cloud'
 import { addEntry, decodeIncidents, incidentReport, mergeIncidents, origins, severities, statuses, type Incident } from '../utils/incidents'
@@ -80,9 +81,9 @@ export default function Incidents() {
       <ol>{current.entries.map(e=><li key={e.id}><strong>{e.kind}</strong> · <time>{new Date(e.createdAt).toLocaleString()}</time><p className="incident-note">{e.body}</p></li>)}</ol>
       <button onClick={()=>act(()=>{download(new Blob([incidentReport(current)],{type:'text/plain'}),'CYVORA-incident-report.txt');say('Report prepared.')})}>Export incident report</button>
     </article>}
-    <fieldset disabled={busy}><legend>Backup and restore</legend><button onClick={exportData}>Export all records</button>
+    <fieldset disabled={busy}><legend>Backup and restore</legend><WorkflowButton symbol="file" onClick={exportData}>Export all records</WorkflowButton>
       <label>Import records (JSON, maximum 1 MB)<input type="file" accept=".json,application/json" onChange={async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;try{if(f.size>1000000)throw Error('File exceeds 1 MB.');const result=mergeIncidents(records,decodeIncidents(JSON.parse(await f.text())));save(result.records);say(`Imported records. ${result.conflicts} conflicting IDs kept their local version.`)}catch(err){say(err instanceof Error?err.message:'Import failed.')}}}/></label>
-      <button onClick={()=>void sync('read')}>Load cloud records</button><button onClick={()=>void sync('write')}>Save to cloud</button><a href="#/settings">Account and MFA settings</a>
+      <WorkflowButton symbol="download" onClick={()=>void sync('read')}>Load cloud records</WorkflowButton><WorkflowButton symbol="upload" onClick={()=>void sync('write')}>Save to cloud</WorkflowButton><a href="#/settings">Account and MFA settings</a>
     </fieldset><p role="status">{busy?'Transferring…':message}</p>
   </section>
 }

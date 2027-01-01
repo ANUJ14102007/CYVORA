@@ -1,43 +1,43 @@
-# CYVORA combined source workspace
+# CYVORA combined website — current implementation
 
-The root contains the React/Vite CYVORA release, which is the intended front and theme for integration. The separate Gallery remains available.
+The root React/Vite app preserves CYVORA’s 3D globe homepage, theme, navigation and separate Gallery. The two additional applications are preserved under `source-sites/security-overview` as well as the native integrations below. Source preservation is not proof of complete runtime parity.
 
-## Included websites
+## Native integrations
 
-| Website | Source in this branch | State |
+| Source capability | Actual root destination | Implementation |
 | --- | --- | --- |
-| cyvora-v7-live.vercel.app | Root src, server, public and showroom directories | Existing CYVORA implementation |
-| anuj-goyal-cyvora.vercel.app | source-sites/security-overview | Complete source snapshot of the Next.js application |
-| anuj-goyal-cyvora.vercel.app/workspace/cyvora.html | source-sites/security-overview/public/workspace | Static workspace source within the Next.js application |
+| Incident board, details and history | `#/security/reports` | Create/filter records, stages, append-only notes, JSON transfer and text reports; optional private owner/MFA cloud workspace |
+| Decision scenarios and glossary | `#/security/academy` | Three source scenarios, feedback/debrief, local answers, export/import and searchable glossary |
+| Multilingual field guide | `#/security/academy` | 31 guides and 18 lesson references, search, English/Hindi/Hinglish, bookmarks and permission checklist |
+| Application blueprint | `#/security/labs` | Six configurable design controls and simulation links |
+| Website monitoring | `#/security/operations` | Four fixed owned websites, observed HTTP status/latency/timestamps, bounded refresh and unavailable states |
+| Incident handoff clock | `#/security/globe` → Simulation | 14 reference countries, UTC conversion including daylight saving, official resource links; no fabricated geographic telemetry |
+| Combined learning cloud | `#/settings` → Cloud | Academy IDs, scenario answers and guide bookmarks; explicit load/merge/save, conflict detection, revision checks and export/import |
+| VengeanceUI workflow icons | Cloud account, learning and incident actions | Actual login, upload/download and backup buttons; keyboard/touch feedback and reduced-motion fallback |
 
-The Next.js snapshot is pinned to bd633aab67aa0432189a8e588d13a849a392d80d. The root source starts from f0845b72616f81ab292c06eb19bc01b21aafb209.
+Existing security, AI, Studio, animation, 3D, appearance and Gallery tools remain in the shared shell. See FEATURE_INVENTORY.md. The homepage directory remains 25 curated tools.
 
-## Integration status
+## Source preservation
 
-The sources are collected in one branch. The unified runtime remains incomplete. The Next.js incident board, incident history, report pages and backend need adaptation to the React/Vite shell. Source inclusion alone does not make those routes available in the root app.
+- Root: original CYVORA globe application.
+- `source-sites/security-overview`: Next.js Security Overview snapshot, originally pinned to `bd633aab67aa0432189a8e588d13a849a392d80d`.
+- `source-sites/security-overview/public/workspace`: legacy CYVORA workspace source.
+- Portfolio remains on `portfolio-vercel`; its homepage already features the globe website and all three original links.
 
-Existing root features include security advisory tools, AI workspaces, Studio, Gallery, appearance controls, cloud account UI and manual snapshot code. See FEATURE_INVENTORY.md for the root catalog and the reports below for acceptance gaps.
+## Authentication and real-service limits
 
-The static workspace includes Field guide, Skill map, Decision room, App blueprint, Academy, Verify, Atlas, Guard, Command, 3D Studio, Sentinel, Shield, Trace, Awareness, Vault, Cortex, AI Hub and Reports. Its complete registry is in source-sites/security-overview/public/workspace/directory.js.
+Latest public Supabase settings check: GitHub and email enabled; Google disabled. The shared dashboard browser still displayed Supabase sign-in, so Google provider credentials/configuration could not be completed. Do not treat dashboard sign-in as successful app OAuth acceptance.
 
-The Next.js application includes Overview, Incidents, incident details and reports, Learning Lab and lessons, Monitoring, Assistant and Voice. Its app and lib directories preserve their implementation details.
+Private learning/incident tables enforce owner identity and MFA. Migration and isolated PostgreSQL policy tests passed. Real signed-in, cross-device restore and account-switch journeys still require acceptance. OpenAI’s production provider endpoint currently reports `blocked`; an HTTP 200 catalog response is not successful inference.
 
-## Authentication and cloud
+## Remaining acceptance
 
-Latest recorded provider check had GitHub and email enabled, Google disabled and GPT reporting missing-key. A complete real-user OAuth callback and authenticated cross-device snapshot restore remain unverified. Production credentials must be configured through provider dashboards. No secrets are included in this report.
-
-## Validation
-
-Previous root changes passed production builds and targeted desktop/mobile-emulation tests. The combined runtime has not passed an end-to-end integration suite. All 34 phases retain open acceptance items. See PHASE-STATUS.md. The copied Next.js snapshot was not rebuilt in this publication.
+- Google provider setup and actual OAuth callback/login/logout tests.
+- Real authenticated cloud transfer across two devices/accounts, including disconnection and conflict recovery.
+- Action-by-action parity of every legacy and Next.js workflow, including lesson deep links, report formatting, assistant/voice behavior and remaining scene exports.
+- VengeanceUI’s entire upstream catalog is not integrated into business actions. Gallery demos and native workflow integrations are separate categories.
+- All 34 phases retain open acceptance; physical voice, accessibility breadth and target Ryzen/Vega hardware performance are not verified.
 
 ## Publication
 
-This branch disables Vercel Git deployments. No hosting deployment is requested. Portfolio cards were applied separately on portfolio-vercel at 2e49dff18211692b74096d04b42822f4fb8bdef5.
-
-## Remaining implementation
-
-1. Adapt incident storage, authorization, history and report flows to the main shell.
-2. Compare every static workspace action against its root counterpart and port missing behavior.
-3. Configure Google OAuth and validate login, logout, callback failures and account isolation.
-4. Test signed-in cloud backup and restore across accounts and devices.
-5. Complete component integration and accessibility/performance acceptance before calling the combined website ready.
+The user explicitly authorized GitHub main updates and Vercel production deployment. Earlier “do not deploy” notes are historical. Automatic Git deployments remain disabled; production releases are explicitly initiated and verified.
