@@ -12,7 +12,9 @@ The root React/Vite app preserves CYVORA’s 3D globe homepage, theme, navigatio
 | Application blueprint | `#/security/labs` | Six configurable design controls and simulation links |
 | Website monitoring | `#/security/operations` | Four fixed owned websites, observed HTTP status/latency/timestamps, bounded refresh and unavailable states |
 | Incident handoff clock | `#/security/globe` → Simulation | 14 reference countries, UTC conversion including daylight saving, official resource links; no fabricated geographic telemetry |
-| Combined learning cloud | `#/settings` → Cloud | Academy IDs, scenario answers and guide bookmarks; explicit load/merge/save, conflict detection, revision checks and export/import |
+| Original Workspace Academy | `#/security/academy?module=academy` | 18 lessons with quizzes, 12 practice cases, flashcards, safety checklists and local progress |
+| Skill map and Decision Room | `#/security/academy?module=path` and `?module=cases` | Six skill tracks, six three-decision cases, debrief, recommendations and persisted scores |
+| Combined learning cloud | `#/settings` → Cloud | Academy IDs, scenario answers, guide bookmarks, original lesson/case progress and decision scores; explicit load/merge/save, conflict detection, revision checks and export/import |
 | VengeanceUI workflow icons | Cloud account, learning and incident actions | Actual login, upload/download and backup buttons; keyboard/touch feedback and reduced-motion fallback |
 
 Existing security, AI, Studio, animation, 3D, appearance and Gallery tools remain in the shared shell. See FEATURE_INVENTORY.md. The homepage directory remains 25 curated tools.
@@ -34,7 +36,7 @@ Private learning/incident tables enforce owner identity and MFA. Migration and i
 
 - Google provider setup and actual OAuth callback/login/logout tests.
 - Real authenticated cloud transfer across two devices/accounts, including disconnection and conflict recovery.
-- Action-by-action parity of every legacy and Next.js workflow, including lesson deep links, report formatting, assistant/voice behavior and remaining scene exports.
+- Action-by-action parity of every legacy and Next.js workflow, including report formatting, assistant/voice behavior and remaining scene exports. Original Academy lesson deep links are now implemented and tested.
 - VengeanceUI’s entire upstream catalog is not integrated into business actions. Gallery demos and native workflow integrations are separate categories.
 - All 34 phases retain open acceptance; physical voice, accessibility breadth and target Ryzen/Vega hardware performance are not verified.
 

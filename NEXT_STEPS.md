@@ -2,6 +2,8 @@
 
 The latest user authorizes production deployment of CYVORA and portfolio. Historical no-deploy instructions below are superseded.
 
+Original Academy lessons/quizzes, practice cases, skill map, Decision Room, flashcards and exact Field Guide lesson links are now natively integrated. Both Academies and decision scores are included in combined backups/cloud payloads.
+
 Current code and acceptance: COMBINED-WEBSITE.md and the latest PROJECT_PROGRESS.md checkpoint. Reuse passing tests; rerun only affected checks.
 
 1. Resume the shared Supabase provider page after the user signs in there. Google is still disabled; configure OAuth with the correct project callback and production origins. Never put secrets into source/chat.

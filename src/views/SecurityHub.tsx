@@ -9,6 +9,7 @@ import './cyber.css'
 
 const Reports=lazy(()=>import('./Reports'))
 const Awareness=lazy(()=>import('./Reports').then(m=>({default:m.Awareness})))
+const LegacyLearning=lazy(()=>import('./LegacyLearning'))
 const FieldGuide=lazy(()=>import('./FieldGuide'))
 const Blueprint=lazy(()=>import('./Blueprint'))
 const LearningLab=lazy(()=>import('./LearningLab'))
@@ -62,7 +63,7 @@ function Workspace({tool,motion,rich}:Motion & {tool:SecurityKey}){
 
 export default function SecurityHub({motion,rich}:Motion){
   const hash=useSyncExternalStore(subscribe,()=>location.hash)
-  const key=(Object.keys(securityProducts) as SecurityKey[]).find(id=>hash==='#/security/'+id)
+  const key=(Object.keys(securityProducts) as SecurityKey[]).find(id=>hash.split('?')[0]==='#/security/'+id)
   const root=useRef<HTMLElement>(null)
   const previous=useRef<SecurityKey | undefined>(undefined)
   const [group,select]=useState<Group>('All')
@@ -83,7 +84,7 @@ export default function SecurityHub({motion,rich}:Motion){
     {key&&key!=='operations'&&<div className="soc-title"><div className="eyebrow"><span className="eyebrow-line"/> DEFENSIVE SECURITY</div>
     <h1>{titles[key]}</h1></div>}
     <Suspense fallback={<div style={{minHeight:"90svh"}} role="status">Opening workspace…</div>}>
-      {key==="academy"&&<><Path/><LearningLab/><FieldGuide/></>}{key==="arena"&&<Scenario/>}
+      {key==="academy"&&<><LegacyLearning/><Path/><LearningLab/><FieldGuide/></>}{key==="arena"&&<Scenario/>}
       {key==="phishing"&&<Inspect/>}
       {key==="verify"&&<Inspect qr/>}
       {key ? <Workspace tool={key} motion={motion} rich={rich}/> :

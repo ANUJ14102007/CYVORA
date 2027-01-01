@@ -36,7 +36,7 @@ Existing hosted websites may run older commits than this repository.
 | Appearance | Liquid Glass palettes, finishes, backgrounds, motion settings and Liquid Metal controls |
 | Gallery | Component previews, animated icons, blocks, registry source, templates and saved scenes |
 | Accounts | Supabase sign-in, MFA, Studio snapshots, incident sync and combined Academy/scenario/guide sync with conflict checks |
-| Combined workflows | Native incident board/history/reports, decision scenarios, multilingual guides, blueprint, website monitor and timezone handoff |
+| Combined workflows | Native incident board/history/reports, both Academies, 18 legacy lessons, 12 practice cases, six Decision Room cases, skill map, flashcards, multilingual guides, blueprint, website monitor and timezone handoff |
 
 ## Current readiness
 

@@ -691,3 +691,15 @@ Current user scope authorizes merge, main-branch publication and production depl
 - Full three-site action parity, all VengeanceUI production integrations and all 34-phase acceptance are incomplete. No completion percentage is asserted without a complete acceptance denominator.
 - Local Vite test server: port 3000. No dependency versions changed. Next safe action: finish provider dashboard setup after shared login, run authenticated acceptance and reconcile remaining source action parity.
 
+
+
+## 2027-01-01 | Original Academy and Decision Room native merge
+
+- Ported original learn.js, path.js and missions.js into src/legacy with explicit cleanup of global module listeners and timers. Hidden-tab quiz timers suspend updates. Source data and original storage keys preserved.
+- Added LegacyLearning.tsx and scoped theme-based layout in legacy-learning.css, mounted in the existing Academy shell. The original homepage and Gallery are unchanged. Eighteen lessons/quizzes, twelve practice cases, flashcards, checklists, six skill tracks and six three-decision cases/debriefs now run inside the main site.
+- Added module/item hash parameters and exact Field Guide lesson links; unknown lesson IDs safely return to catalog. Updated SecurityHub query parsing without changing registered routes.
+- Combined learning payload includes cyvora.learn.v1 and cyvora.decisions.1, with validation and bounded data. Old snapshots still decode. Local completions are unioned; local decision scores and chosen track win conflicts. Added signed-out local combined JSON export/import; local write rollback remains in place.
+- Tests: five learning-sync unit tests; TypeScript; lint; root/showroom production build. Browser regression at 390 and 1366 pixels covers lesson deep link, quiz success, reload, flashcards, all six case links, decision/debrief, skill-map links, Field Guide deep link and horizontal layout. Targeted backup export checked.
+- A test initially read a grid before hash navigation finished; added a visible-element wait and both widths passed. No product failure was concealed.
+- Existing Google dashboard/login and real authenticated cross-device acceptance remain blocked/unverified. This does not close all 34 phases or every VengeanceUI integration.
+- Changed src/legacy/{learn.js,learn.d.ts,path.js,path.d.ts,missions.js}, src/views/{LegacyLearning.tsx,legacy-learning.css,SecurityHub.tsx,FieldGuide.tsx,LearningCloud.tsx}, src/utils/learningSync.ts, qa/{learning-sync.mjs,legacy-learning-browser.cjs}, README.md, COMBINED-WEBSITE.md and NEXT_STEPS.md. No dependency updates. Local Vite uses port 3000.

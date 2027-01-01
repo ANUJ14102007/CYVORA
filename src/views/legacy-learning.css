@@ -1,0 +1,14 @@
+.legacy-learning{--mint:var(--theme-primary,#66ddff);--cyan:var(--theme-primary,#66ddff);--soft:inherit;min-width:0;overflow-wrap:anywhere}
+.legacy-learning nav,.legacy-learning .cl-row,.legacy-learning .cl-filters,.legacy-learning .px-choices{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.legacy-learning a{color:var(--theme-primary,#66ddff)}
+.legacy-learning button,.legacy-learning nav a{min-height:44px;padding:.65rem .85rem}
+.legacy-learning :is(.cl-banner,.cl-body article,.cl-body details,.px-box,.px-grid>a){display:block;border:1px solid #8bcfff44;border-radius:18px;padding:clamp(.8rem,2vw,1.5rem);background:#0a172a88;min-width:0}
+.legacy-learning :is(.cl-grid,.px-grid,.px-split){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem;margin:1rem 0}
+.legacy-learning .cl-entry,.legacy-learning .px-list a,.legacy-learning .px-topics button{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;text-align:left;width:100%}
+.legacy-learning :is(.cl-label,.cl-note,.cl-results,.px-box small){display:block;font-size:.8rem;line-height:1.5}
+.legacy-learning .cl-ring{font-size:1.4rem;font-weight:bold}.legacy-learning .cl-flow{display:flex;flex-wrap:wrap;gap:1.4rem}
+.legacy-learning :is(input,select){max-width:100%;min-height:44px}.legacy-learning pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.legacy-learning .cl-quiz fieldset{display:grid;gap:.7rem}.legacy-learning .cl-feedback{margin:1rem 0}.legacy-learning .cl-reset{margin-top:1rem}
+.legacy-learning svg{display:block;margin:auto;width:min(100%,300px)}.legacy-learning polygon{stroke:var(--theme-primary);fill:transparent}.legacy-learning .px-area{fill:#44bfff22}.legacy-learning svg text{fill:currentColor}.legacy-learning svg circle{fill:var(--theme-primary)}
+.legacy-learning .right,.legacy-learning .cl-selected,.legacy-learning [aria-pressed=true]{outline:2px solid var(--theme-primary);outline-offset:2px}
+.legacy-learning :focus-visible{outline:2px solid var(--theme-primary);outline-offset:3px}
