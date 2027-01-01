@@ -58,7 +58,7 @@ const subscribe=(listener:()=>void)=>{
 const labels:Partial<Record<Route,string>>={'ai-studio':'AI Studio','ai-hub':'AI Hub',security:'Cybersecurity Hub',create:'Scene Creator',animation:'Animation Studio'}
 export function WorkspaceIdentity({route,available}:{route:Route;available:boolean}){
   const hash=useSyncExternalStore(subscribe,()=>location.hash)
-  const key=route==='security'?hash.slice(2):route
+  const key=route==='security'?hash.slice(2).split('?')[0]:route
   const id=destinations[key]
   const label=labels[route]??route[0].toUpperCase()+route.slice(1)
   const name=brand.name+(id?' '+id:'')

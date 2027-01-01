@@ -9,3 +9,5 @@
 .incident-workspace fieldset>button,.incident-workspace fieldset>a{margin:8px}
 @media(max-width:900px){.incident-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.incident-board{grid-template-columns:1fr}}
+
+.incident-report-preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:65vh;overflow:auto;font-size:.85rem;line-height:1.6;padding:1rem;border:1px solid #89cfff44;border-radius:12px}

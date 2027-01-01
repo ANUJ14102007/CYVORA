@@ -703,3 +703,15 @@ Current user scope authorizes merge, main-branch publication and production depl
 - A test initially read a grid before hash navigation finished; added a visible-element wait and both widths passed. No product failure was concealed.
 - Existing Google dashboard/login and real authenticated cross-device acceptance remain blocked/unverified. This does not close all 34 phases or every VengeanceUI integration.
 - Changed src/legacy/{learn.js,learn.d.ts,path.js,path.d.ts,missions.js}, src/views/{LegacyLearning.tsx,legacy-learning.css,SecurityHub.tsx,FieldGuide.tsx,LearningCloud.tsx}, src/utils/learningSync.ts, qa/{learning-sync.mjs,legacy-learning-browser.cjs}, README.md, COMBINED-WEBSITE.md and NEXT_STEPS.md. No dependency updates. Local Vite uses port 3000.
+
+
+## 2027-01-01 | Native incident report and conflict-recovery merge
+
+- Added incidentReports.ts and IncidentReportPanel.tsx. Reports include provenance, summary, history, timeline, origin-specific suggestions and blank human sign-off. They are explicitly assembled locally, not claimed as AI output. Up to ten immutable snapshots per record; oversized reports are rejected without truncation.
+- Added escaped Markdown and script-free printable HTML export. Snapshots survive local JSON/cloud payload roundtrips. Existing text export remains.
+- Added title/summary/severity/reference editing with previous values retained in history. The original source classification remains unchanged. Added explicit keep-both resolution and conflicting-cloud JSON export; cloud changes still require Save and a matching revision. Concurrent local edits are read from the latest records ref.
+- Cloud reads check for account changes before applying data. The local workspace save enforces its transfer size ceiling before writing.
+- Fixed product identity lookup for query-bearing Academy deep links in Brand.tsx.
+- Ten incident/report unit tests passed, including immutable snapshots, HTML escaping, bounded payloads and keep-both preservation. Browser checks passed at 390/1366 for metadata audit, saved report persistence, Markdown/HTML downloads and no horizontal overflow. An edit-summary accessible-label failure was reproduced and fixed with an explicit label. TypeScript, lint and production build checked.
+- Changed src/utils/{incidents.ts,incidentReports.ts}, src/views/{Incidents.tsx,IncidentReportPanel.tsx,incidents.css}, src/components/Brand.tsx, qa/{incidents.mjs,incident-reports.mjs,report-browser.cjs}, README.md, COMBINED-WEBSITE.md and NEXT_STEPS.md. No dependencies or database migrations required.
+- Real Google sign-in, authenticated cross-device sync, GPT availability, remaining source parity, full VengeanceUI usage and 34-phase acceptance remain open. No blanket completion claim.

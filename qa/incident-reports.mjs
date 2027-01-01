@@ -1,0 +1,9 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {addReport,buildReport,printableReport} from '../src/utils/incidentReports.ts'
+import {decodeIncidents,addEntry} from '../src/utils/incidents.ts'
+const make=()=>({id:crypto.randomUUID(),title:'Training record',summary:'Synthetic input',severity:'medium',status:'triage',origin:'training_simulation',advisoryUrl:'',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),entries:[]})
+test('snapshot retains provenance, history and signoff without inventing AI output',()=>{const r=addEntry(make(),'finding','Verified training fact');const report=buildReport(r,'2027-01-01T00:00:00.000Z');for(const text of ['SIMULATED','not AI-generated','Verified training fact','Review and sign-off','Suggested next steps'])assert.match(report,new RegExp(text))})
+test('saved snapshot remains immutable when record changes',()=>{const r=make(),next=addReport(r),body=next.reports[0].markdown;assert.equal(r.reports,undefined);const changed=addEntry({...next,summary:'Later summary'},'note','Later evidence');assert.equal(changed.reports[0].markdown,body);assert.deepEqual(decodeIncidents([changed])[0].reports,next.reports)})
+test('HTML export never executes imported markup',()=>{const html=printableReport('# Test\n</main><script>alert(1)</script><img src=x onerror=alert(2)>');assert(!html.includes('<script>'));assert(!html.includes('<img '));assert(html.includes('&lt;script&gt;'));assert(html.includes('default-src'))})
+test('bounded snapshots and malformed imports are rejected',()=>{let r=make();for(let i=0;i<10;i++)r=addReport(r);assert.throws(()=>addReport(r),/Ten report/);assert.throws(()=>decodeIncidents([{...make(),reports:[{id:'a',createdAt:'invalid',markdown:'x'}]}]));assert.throws(()=>decodeIncidents([{...make(),reports:[{id:'a',createdAt:new Date().toISOString(),markdown:'x'.repeat(180001)}]}]))})

@@ -6,7 +6,7 @@ The root React/Vite app preserves CYVORA’s 3D globe homepage, theme, navigatio
 
 | Source capability | Actual root destination | Implementation |
 | --- | --- | --- |
-| Incident board, details and history | `#/security/reports` | Create/filter records, stages, append-only notes, JSON transfer and text reports; optional private owner/MFA cloud workspace |
+| Incident board, details and history | `#/security/reports` | Create/filter records, stages, append-only notes, JSON transfer, metadata audit, immutable report snapshots, Markdown/printable HTML and text reports; optional private owner/MFA cloud workspace with keep-both conflict recovery |
 | Decision scenarios and glossary | `#/security/academy` | Three source scenarios, feedback/debrief, local answers, export/import and searchable glossary |
 | Multilingual field guide | `#/security/academy` | 31 guides and 18 lesson references, search, English/Hindi/Hinglish, bookmarks and permission checklist |
 | Application blueprint | `#/security/labs` | Six configurable design controls and simulation links |
@@ -36,7 +36,7 @@ Private learning/incident tables enforce owner identity and MFA. Migration and i
 
 - Google provider setup and actual OAuth callback/login/logout tests.
 - Real authenticated cloud transfer across two devices/accounts, including disconnection and conflict recovery.
-- Action-by-action parity of every legacy and Next.js workflow, including report formatting, assistant/voice behavior and remaining scene exports. Original Academy lesson deep links are now implemented and tested.
+- Action-by-action parity of every legacy and Next.js workflow, including assistant/voice behavior and remaining scene exports. Native report snapshots and print/Markdown export are now implemented. Original Academy lesson deep links are now implemented and tested.
 - VengeanceUI’s entire upstream catalog is not integrated into business actions. Gallery demos and native workflow integrations are separate categories.
 - All 34 phases retain open acceptance; physical voice, accessibility breadth and target Ryzen/Vega hardware performance are not verified.
 

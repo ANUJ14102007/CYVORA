@@ -7,6 +7,7 @@ export type Incident = {
   id: string; title: string; summary: string
   severity: typeof severities[number]; status: typeof statuses[number]
   origin: typeof origins[number]; advisoryUrl: string
+  reports?: {id:string;createdAt:string;markdown:string}[]
   createdAt: string; updatedAt: string
   entries: {id: string; kind: typeof kinds[number]; body: string; createdAt: string}[]
 }
@@ -22,6 +23,15 @@ export function decodeIncidents(value: unknown): Incident[] {
         (r.advisoryUrl && !/^https:\/\//i.test(r.advisoryUrl)) ||
         !validDate(r.createdAt) || !validDate(r.updatedAt) || !Array.isArray(r.entries) || r.entries.length > 200)
       throw Error('Invalid incident record. Existing records were preserved.')
+    let reports: Incident['reports']
+    if(r.reports!==undefined){
+      if(!Array.isArray(r.reports)||r.reports.length>10)throw Error('Invalid report snapshots.')
+      const reportIds=new Set<string>()
+      reports=r.reports.map(report=>{
+        if(!report||!text(report.id,64)||!report.id||reportIds.has(report.id)||!validDate(report.createdAt)||!text(report.markdown,180000))throw Error('Invalid report snapshot.')
+        reportIds.add(report.id);return {id:report.id,createdAt:report.createdAt,markdown:report.markdown}
+      })
+    }
     ids.add(r.id)
     const entryIds = new Set<string>()
     const entries = r.entries.map(e => {
@@ -31,7 +41,7 @@ export function decodeIncidents(value: unknown): Incident[] {
       return {id:e.id, kind:e.kind, body:e.body, createdAt:e.createdAt}
     })
     return {id:r.id, title:r.title, summary:r.summary, severity:r.severity, status:r.status,
-      origin:r.origin, advisoryUrl:r.advisoryUrl, createdAt:r.createdAt, updatedAt:r.updatedAt, entries}
+      origin:r.origin, advisoryUrl:r.advisoryUrl, ...(reports?{reports}:{}), createdAt:r.createdAt, updatedAt:r.updatedAt, entries}
   })
 }
 export function addEntry(record: Incident, kind: typeof kinds[number], body: string): Incident {
@@ -57,4 +67,13 @@ export function mergeIncidents(local: Incident[], incoming: Incident[]) {
   }
   const records = decodeIncidents([...map.values()])
   return {records, conflicts}
+}
+export function keepBothIncidents(local: Incident[], incoming: Incident[]) {
+  const originals=decodeIncidents(local),remote=decodeIncidents(incoming)
+  const byId=new Map(originals.map(r=>[r.id,r]))
+  const copies=remote.map(r=>{
+    if(!byId.has(r.id)||JSON.stringify(byId.get(r.id))===JSON.stringify(r))return r
+    return {...r,id:crypto.randomUUID(),title:r.title.slice(0,146)+' (cloud copy)'}
+  })
+  return mergeIncidents(originals,copies).records
 }
