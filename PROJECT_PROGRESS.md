@@ -715,3 +715,9 @@ Current user scope authorizes merge, main-branch publication and production depl
 - Ten incident/report unit tests passed, including immutable snapshots, HTML escaping, bounded payloads and keep-both preservation. Browser checks passed at 390/1366 for metadata audit, saved report persistence, Markdown/HTML downloads and no horizontal overflow. An edit-summary accessible-label failure was reproduced and fixed with an explicit label. TypeScript, lint and production build checked.
 - Changed src/utils/{incidents.ts,incidentReports.ts}, src/views/{Incidents.tsx,IncidentReportPanel.tsx,incidents.css}, src/components/Brand.tsx, qa/{incidents.mjs,incident-reports.mjs,report-browser.cjs}, README.md, COMBINED-WEBSITE.md and NEXT_STEPS.md. No dependencies or database migrations required.
 - Real Google sign-in, authenticated cross-device sync, GPT availability, remaining source parity, full VengeanceUI usage and 34-phase acceptance remain open. No blanket completion claim.
+
+## Native reference assistant continuation
+- Merged Security Overview local reference lookup into AI Hub using existing glossary/shared validated advisory feed. Source dates, missing-CVE handling, local processing label, text export, clear and mount cleanup; real WorkflowButton actions.
+- 3 unit tests, build, lint, 390px touch/1366px desktop interaction checks passed. No new renderer/dependency. No prompt transmission observed in tests.
+- Fresh provider settings: Google disabled; GitHub/email enabled. GPT catalog now configured (supersedes previous blocked observation), actual authorized inference unverified.
+- REMAINING_WORK.md orders source/Vengeance parity, Google, real cloud/GPT acceptance, full phase/hardware checks and release. These remain open; not a full-completion claim.

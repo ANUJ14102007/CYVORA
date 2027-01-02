@@ -1,3 +1,4 @@
+import OfflineExplainer from './OfflineExplainer'
 import MetalAction from './MetalAction'
 import Archive from './Archive'
 import Research from './Research'
@@ -226,5 +227,6 @@ export default function AIHub({w,command}:{w:Workspace,command:(text:string)=>vo
       {message&&<p className="hub-result" role="status">{message}</p>}
     </form>
     {engine==='device'&&<Assistant key={prompt} w={w} text={prompt}/>}
+    <OfflineExplainer/>
   </aside>
 }

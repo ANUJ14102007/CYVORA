@@ -6,12 +6,14 @@ Original Academy lessons/quizzes, practice cases, skill map, Decision Room, flas
 
 Incident report snapshots, metadata audit, Markdown/print export and explicit keep-both cloud conflict recovery are now implemented. Real authenticated cross-device acceptance remains open.
 
+The original local reference assistant is now native in AI Hub, with glossary/CISA lookup, freshness labels, download and explicit open/close cleanup. It does not substitute for GPT acceptance.
+
 Current code and acceptance: COMBINED-WEBSITE.md and the latest PROJECT_PROGRESS.md checkpoint. Reuse passing tests; rerun only affected checks.
 
 1. Resume the shared Supabase provider page after the user signs in there. Google is still disabled; configure OAuth with the correct project callback and production origins. Never put secrets into source/chat.
 2. Verify actual Google/GitHub login, MFA and combined learning/Studio/incident transfers across accounts/devices. PostgreSQL policy tests are not real-user acceptance.
 3. Complete source action parity and remaining VengeanceUI native workflows without changing the home globe/theme or removing Gallery.
-4. Check OpenAI provider configuration/allowance; current catalog says blocked. Do not claim real GPT works until an authorized inference succeeds.
+4. Check OpenAI provider configuration/allowance; current catalog says configured; authenticated inference remains unverified. Do not claim real GPT works until an authorized inference succeeds.
 5. Continue 34-phase acceptance, including physical speech and target-hardware measurements.
 
 ## Historical handovers

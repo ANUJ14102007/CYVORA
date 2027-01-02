@@ -43,3 +43,6 @@ Private learning/incident tables enforce owner identity and MFA. Migration and i
 ## Publication
 
 The user explicitly authorized GitHub main updates and Vercel production deployment. Earlier “do not deploy” notes are historical. Automatic Git deployments remain disabled; production releases are explicitly initiated and verified.
+
+## Native reference assistant continuation
+AI Hub now includes the original Security Overview local glossary/advisory explainer. It uses the shared validated CISA feed, labels snapshot dates and feed state, distinguishes missing identifiers from safety, exports plain text, and does not send the question to a model. Mounted only while open; no extra renderer or dependency. Source: `src/views/OfflineExplainer.tsx`, `src/utils/offlineExplainer.ts`. Three unit cases, 390/1366 browser interaction tests, build and lint pass. Google remains disabled. Latest OpenAI catalog is configured, but actual signed-in inference is unverified.

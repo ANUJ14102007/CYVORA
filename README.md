@@ -71,3 +71,6 @@ Source is published on main and production deployment is authorized. Automatic V
 Retain bundled third-party licenses, including VengeanceUI and shader attributions. See public/ui-kit and legal documents for package-specific terms.
 
 Copyright and privacy contact: aunjgoyal1410@gmail.com.
+
+### Local reference assistant
+Open **AI Hub → Open reference assistant** for defensive glossary explanations and validated CISA advisory lookup. Questions stay in the browser; public advisory refresh is separate. Download the explanation as text. This deterministic helper is labelled separately from GPT. See [ordered remaining work](REMAINING_WORK.md) for acceptance gaps.
